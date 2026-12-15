@@ -1,0 +1,43 @@
+{
+ "code_frozen": "2026-10-24",
+ "state_checkpoint": "2026-11-13",
+ "algorithm": "sha256",
+ "engines": [
+  {
+   "engine": "C1 \u00b7 US and European momentum",
+   "sha256": "f818d9ec1ca9e77a8b5cb39d77fadadfd7c8257450d7b0863799beebb8e92041",
+   "bytes": 187782
+  },
+  {
+   "engine": "Japan Core",
+   "sha256": "5cfa2afb6d379dd93ca912d42ab58f92205b3217d7e66c1e29ab7bf7ca4b81b9",
+   "bytes": 27034
+  },
+  {
+   "engine": "Western RT",
+   "sha256": "bdbeb1ffdacf343d8f8fdbe97f97d186c20521190dc2ca87f1098e03c3f9dd92",
+   "bytes": 29529
+  },
+  {
+   "engine": "Japan RT",
+   "sha256": "170749135385563c8e65ffb7db2bbe58c28293c55797a4b9803f751a56ce1026",
+   "bytes": 25210
+  },
+  {
+   "engine": "APAC RT",
+   "sha256": "acc57bae18067be7d48b0d5134c42e07e7bee1f3ecb77aaa8d87b1c48ab0db34",
+   "bytes": 28291
+  },
+  {
+   "engine": "LowCorr \u00b7 US sector ETFs",
+   "sha256": "177d13f5c765a98886d1eaa0132ab78ed0284f0ab9e51f37bc9caa0b21375c32",
+   "bytes": 11063
+  },
+  {
+   "engine": "Gold",
+   "sha256": "5c64ace4b28abd97a1bffd0ceafca7e7b2b0dd7bfbe73bb62e1b9926c1f4d865",
+   "bytes": 6152
+  }
+ ],
+ "note": "Each hash is the SHA-256 of the engine source file. The files are private; anyone given a file can check it against this list."
+}

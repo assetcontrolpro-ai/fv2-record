@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FV2 · public record</title><meta name="description" content="FV2: a systematic, unlevered equity allocation in EUR, tracked daily with a public, Bitcoin-timestamped record. Personal research by Loïck Culo.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body data-page="overview">
+<header><div class="in"><h1>FV2 · Systematic equity allocation</h1><span class="who">Loïck Culo · personal research</span>
+<nav><a href="index.html">Record</a><a href="method.html">Method</a><a href="proofs.html">Proofs and log</a></nav></div></header>
+<main>
+<div class="strip" id="status">Loading…</div>
+<p class="lead">FV2 combines seven rule-based engines (stock selection in the US, Europe, Japan and Asia-Pacific, US sector ETFs and gold) and sets the invested share of NAV between 0 and 100% from a risk budget. In calm markets it also holds a short position in equity index futures worth 5% of NAV. There is no leverage. Uninvested capital earns €STR, with up to 15% of NAV in USD AAA CLOs.</p>
+
+<div class="group">Live record · rules frozen on 13/11/2026</div>
+<div class="cards" id="live"></div>
+<div class="chart short"><canvas id="liveChart" aria-label="FV2 since the freeze"></canvas></div>
+<p class="src">A filled dot is a session whose value was published before the next session. A hollow dot was booked after the session, for example the sessions between the freeze and the start of daily publication.</p>
+
+<div class="group">Backtest · 02/12/2019 to 13/11/2026</div>
+<div class="cards" id="bt"></div>
+
+<h2>FV2 since 2019</h2>
+<p>FV2 against its benchmark, the euro short-term rate (€STR), which is what uninvested capital earns.</p>
+<div class="chart"><canvas id="navChart" aria-label="FV2 and €STR since 2019"></canvas></div>
+<p class="src">Source: FV2 daily record; €STR from the ECB.</p>
+
+<h2>Sensitivity to markets</h2>
+<p>How much FV2 moves with world, US and European equities, a global 60/40 portfolio and a hedge fund replication ETF, measured on monthly returns in EUR with dividends reinvested. Up capture and down capture compare FV2's average month with the index's average rising and falling month. The information ratio is FV2's average monthly return minus the index named on the same row, annualised and divided by the annualised standard deviation of that difference; each row uses its own index as the reference.</p>
+<div class="wrap"><table id="behTable"></table></div>
+<p class="small muted" id="behNote"></p>
+<p class="src">Index data: ETF prices from Financial Modeling Prep, converted to EUR. Index prices are licensed data, so only these statistics are published, not the index series.</p>
+
+<h2>Invested share</h2>
+<p>The overlay holds a small risk budget in normal markets and raises it only after a stress signal has fired. Most of the time, more than half of NAV is in cash and JAAA. The index futures short is not shown here; it appears in the holdings, published one month later.</p>
+<div class="chart short"><canvas id="expChart" aria-label="Invested share of NAV"></canvas></div>
+<p class="small muted" id="expNote"></p>
+
+<h2>Allocation</h2>
+<p>Where the capital sits, by asset class and region. Each sleeve is shown at its weight in NAV; the index futures short is shown below zero. Like the holdings, the allocation is published one month after the session.</p>
+<div class="chart"><canvas id="allocChart" aria-label="Allocation by asset class since 2019"></canvas></div>
+<p class="small muted" id="allocNote"></p>
+<div id="snap">
+<h3 id="snapTitle">Snapshot</h3>
+<div class="cards" id="snapCards"></div>
+<div class="sub">Share of NAV by asset class</div>
+<div class="chart strip1"><canvas id="bucketBar" aria-label="Share of NAV by asset class"></canvas></div>
+<div class="two">
+<div><div class="sub">Equity book by region and vehicle (% of NAV, shorts below zero)</div><div class="chart bars"><canvas id="regionChart" aria-label="Equity book by region"></canvas></div></div>
+<div><div class="sub">Currency exposure of the holdings (% of NAV)</div><div class="chart bars"><canvas id="ccyChart" aria-label="Currency exposure"></canvas></div></div>
+</div>
+<div class="two">
+<div><div class="sub">Long equities by country of listing (% of NAV)</div><div class="chart bars"><canvas id="ctryChart" aria-label="Long equities by country"></canvas></div></div>
+<div><div class="sub">Ten largest long positions</div><div class="wrap"><table id="topTable"></table></div></div>
+</div>
+<p class="src">Currency exposure counts each holding in its trading currency; futures are margined in cash and carry no currency exposure beyond their profit and loss. Positions held in two sleeves are added together.</p>
+</div>
+<p class="small muted" id="snapWait"></p>
+
+<h2>Calendar years</h2>
+<div class="wrap"><table id="annTable"></table></div>
+<p class="small muted">Yearly volatility and Sharpe from daily returns over €STR. The record column shows whether a year contains backtest, reconstructed or live sessions.</p>
+
+<h2>Monthly returns (%)</h2>
+<div class="wrap"><table id="monTable"></table></div>
+<p class="small muted">* month containing live sessions.</p>
+</main>
+<footer><div class="in">All performance up to 13/11/2026 is simulated: frozen rules applied to historical data, with no capital invested and with the benefit of hindsight in the design of the rules. After that date the model runs daily in shadow, without orders. No client or third-party money is managed. Nothing here is an offer, a solicitation or investment advice. Figures are in EUR, net of modelled trading and borrow costs, before any fees. Views are the author's own and not those of any employer.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/app.js"></script>
+</body></html>

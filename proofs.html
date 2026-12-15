@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FV2 · proofs and log</title><meta name="description" content="FV2: a systematic, unlevered equity allocation in EUR, tracked daily with a public, Bitcoin-timestamped record. Personal research by Loïck Culo.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body data-page="record">
+<header><div class="in"><h1>FV2 · Systematic equity allocation</h1><span class="who">Loïck Culo · personal research</span>
+<nav><a href="index.html">Record</a><a href="method.html">Method</a><a href="proofs.html">Proofs and log</a></nav></div></header>
+<main>
+<h2>Daily run log</h2>
+<p class="lead">One line per run, failures included. Each run publishes a manifest of hashes that covers the full private report (positions, orders, controls); the manifest is anchored in a Bitcoin block through OpenTimestamps.</p>
+<div class="wrap"><table id="journal"></table></div>
+
+<h2>How to verify a report</h2>
+<ol>
+<li>Given a private report file, compute <span class="mono">sha256sum &lt;file&gt;</span> and find the value in <span class="mono">reports/&lt;date&gt;/REPORT_MANIFEST.json</span>.</li>
+<li>Compute <span class="mono">sha256sum reports/&lt;date&gt;/REPORT_MANIFEST.json</span> and find it in <span class="mono">reports/&lt;date&gt;/MANIFEST.json</span>.</li>
+<li>Run <span class="mono">pip install opentimestamps-client</span> then <span class="mono">ots verify reports/&lt;date&gt;/MANIFEST.json.ots</span>, or drop both files on opentimestamps.org.</li>
+</ol>
+<p>The proven time is the time of the Bitcoin block. Git history alone can be rewritten; the Bitcoin anchor cannot. Private reports are shown on request.</p>
+
+<h2>Holdings, one month after the session</h2>
+<p>The full composition of the flagship model, as a share of NAV, is published one month after each session.</p>
+<div class="wrap"><table id="holdings"></table></div>
+
+<h2>Frozen engines</h2>
+<p class="small muted" id="enginesNote"></p>
+<div class="wrap"><table id="engines"></table></div>
+
+<h2>Governance log</h2>
+<p>Every change to the rules and every incident since the freeze, newest first.</p>
+<div class="wrap"><table>
+<tr><th class="l">Date</th><th class="l">Event</th></tr>
+<tr><td class="l">13/12/2026</td><td class="l">Fix in the NAV ledger: sessions booked late (Sundays 29/11 and 06/12, added by the first run after the rebase) had been given the latest NAV level instead of the previous day's, which drew a false dip and spike in the curves. NAV is now always 100 × the product of the booked returns in date order. No booked return changed; the final NAV is unchanged.</td></tr>
+<tr><td class="l">13/12/2026</td><td class="l">Public page shows the flagship only. Index curves are no longer published (licensed data); beta, correlation and captures against equity indices, a global 60/40 and a hedge fund replication ETF are.</td></tr>
+<tr><td class="l">13/12/2026</td><td class="l">Shadow variant added: calm-market short sized to the invested share. The flagship is unchanged.</td></tr>
+<tr><td class="l">13/12/2026</td><td class="l">First run after the data rebase published (as of 11/12); the sessions from 16/11 to 11/12 are booked after the fact and marked as reconstructed.</td></tr>
+<tr><td class="l">12/12/2026</td><td class="l">Data rebase: all market data re-downloaded under the author's personal data licence. Engine states rebuilt and checked against the frozen state; the NAV ledger is never rewritten (revised prices are logged, not applied). Two declared exceptions, rules unchanged: an end-of-backtest corporate-action check in one engine turned into a logged finding, and US class shares (such as BRK.B) now priced correctly from the rebase on.</td></tr>
+<tr><td class="l">06/12/2026</td><td class="l">Commitment: no change to the flagship model before 06/12/2027. Other variants keep running in shadow for comparison.</td></tr>
+<tr><td class="l">06/12/2026</td><td class="l">Calm-market index short (5% of NAV, S&amp;P 500 and Euro Stoxx 50 micro futures) becomes part of the flagship. One pre-set test criterion had failed and was waived by explicit decision. The model without it is kept as a comparison series.</td></tr>
+<tr><td class="l">05/12/2026</td><td class="l">Calm-market index short added as a shadow variant.</td></tr>
+<tr><td class="l">05/12/2026</td><td class="l">Overlay rebalancing band set at 10 points (flagship model); the 3-point version is kept as a comparison series.</td></tr>
+<tr><td class="l">05/12/2026</td><td class="l">Benchmark statistics against 13 indices in EUR added to the daily report.</td></tr>
+<tr><td class="l">05/12/2026</td><td class="l">Each daily report hashed and anchored in Bitcoin through OpenTimestamps.</td></tr>
+<tr><td class="l">05/12/2026</td><td class="l">Early Asian run: Japan and Asia-Pacific orders published before the Tokyo open.</td></tr>
+<tr><td class="l">04/12/2026</td><td class="l">Cap on the risk budget under single-factor markets set at 7%.</td></tr>
+<tr><td class="l">04/12/2026</td><td class="l">First complete daily run (as of 03/12): all seven engines reproduce the previous day.</td></tr>
+<tr><td class="l">03/12/2026</td><td class="l">Run as of 02/12 failed: server disk full. Clean-up added before each run.</td></tr>
+<tr><td class="l">02/12/2026</td><td class="l">Run as of 01/12 stopped by the safety gate: a data error and an engine state differing from the frozen state.</td></tr>
+<tr><td class="l">01/12/2026</td><td class="l">Run as of 30/11 stopped by the safety gate: an engine state differing from the frozen state, prices revised by the data provider.</td></tr>
+<tr><td class="l">30/11/2026</td><td class="l">Daily shadow runner live.</td></tr>
+<tr><td class="l">29/11/2026</td><td class="l">Checkpoint: timing signals and the seven engine states recomputed independently, zero differences against the frozen references.</td></tr>
+<tr><td class="l">13/11/2026</td><td class="l">Portfolio rules and state frozen.</td></tr>
+</table></div>
+</main>
+<footer><div class="in">All performance up to 13/11/2026 is simulated: frozen rules applied to historical data, with no capital invested and with the benefit of hindsight in the design of the rules. After that date the model runs daily in shadow, without orders. No client or third-party money is managed. Nothing here is an offer, a solicitation or investment advice. Figures are in EUR, net of modelled trading and borrow costs, before any fees. Views are the author's own and not those of any employer.</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

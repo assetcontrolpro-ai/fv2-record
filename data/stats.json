@@ -1,0 +1,248 @@
+{
+ "as_of": "2026-12-14",
+ "generated_utc": "2026-12-15T06:20:21Z",
+ "model": "FV2 flagship (B7, overlay band 10 points, calm-market index short 5%)",
+ "currency": "EUR",
+ "freeze": "2026-11-13",
+ "first_live_session": "2026-12-07",
+ "windows": {
+  "backtest": {
+   "start": "2019-11-29",
+   "end": "2026-11-13",
+   "sessions": 1853,
+   "cumulative": 2.13835316399883,
+   "annualised": 0.17868354494132221,
+   "max_drawdown": -0.059050189977793766,
+   "current_drawdown": -0.00724964287394303,
+   "cash_cumulative": 0.10317846936967201,
+   "months": 84,
+   "volatility_daily_ann": 0.06224202264504156,
+   "volatility": 0.06634063139909843,
+   "sharpe": 2.288823355830781,
+   "positive_months": 0.7976190476190477,
+   "best_month": 0.08030772512386797,
+   "worst_month": -0.01765027313596801,
+   "sharpe_note": null
+  },
+  "since_freeze": {
+   "start": "2026-11-13",
+   "end": "2026-12-14",
+   "sessions": 23,
+   "cumulative": -0.001041058899999947,
+   "annualised": null,
+   "max_drawdown": -0.010512945400000029,
+   "current_drawdown": -0.010053440314348072,
+   "cash_cumulative": 0.0021057258978791626,
+   "months": 1,
+   "volatility_daily_ann": 0.04746781322180347,
+   "sharpe_note": "Sharpe not published before 12 monthly observations"
+  },
+  "live": {
+   "start": "2026-12-06",
+   "end": "2026-12-14",
+   "sessions": 6,
+   "cumulative": -0.008474950534662962,
+   "annualised": null,
+   "max_drawdown": -0.008474950534662962,
+   "current_drawdown": -0.008474950534662962,
+   "cash_cumulative": 0.000543156804921896,
+   "months": 0,
+   "volatility_daily_ann": null,
+   "sharpe_note": "Sharpe not published before 12 monthly observations"
+  },
+  "full": {
+   "start": "2019-11-29",
+   "end": "2026-12-14",
+   "sessions": 1876,
+   "cumulative": 2.1350859535061057,
+   "annualised": 0.17617633962551915,
+   "max_drawdown": -0.059050189977793766,
+   "current_drawdown": -0.010053440314348072,
+   "cash_cumulative": 0.10550146084260636,
+   "months": 85,
+   "volatility_daily_ann": 0.06208332812736038,
+   "volatility": 0.06619045262745991,
+   "sharpe": 2.259861501825618,
+   "positive_months": 0.788235294117647,
+   "best_month": 0.08030772512386797,
+   "worst_month": -0.01765027313596801,
+   "sharpe_note": null
+  }
+ },
+ "behaviour": {
+  "MSCI World": {
+   "start": "2019-12",
+   "end": "2026-12",
+   "months": 85,
+   "beta": 0.23365655355507056,
+   "correlation": 0.5116530575231145,
+   "information_ratio": 0.3107117426568943,
+   "up_capture": 0.6040207552802481,
+   "down_capture": -0.07596988671491228,
+   "down_months": 29,
+   "fv2_avg_in_down_months": 0.0024167431953029395,
+   "fv2_positive_in_down_months": 0.5862068965517241
+  },
+  "S&P 500": {
+   "start": "2019-12",
+   "end": "2026-12",
+   "months": 85,
+   "beta": 0.2190269632557499,
+   "correlation": 0.5131808181096624,
+   "information_ratio": 0.16265638307839714,
+   "up_capture": 0.564058316918819,
+   "down_capture": -0.04410139109839817,
+   "down_months": 31,
+   "fv2_avg_in_down_months": 0.0013917011709852758,
+   "fv2_positive_in_down_months": 0.5483870967741935
+  },
+  "STOXX Europe 600": {
+   "start": "2019-12",
+   "end": "2026-12",
+   "months": 85,
+   "beta": 0.18416839579472846,
+   "correlation": 0.40401910073228553,
+   "information_ratio": 0.4765168998367392,
+   "up_capture": 0.5537437186687189,
+   "down_capture": -0.17727974247043607,
+   "down_months": 34,
+   "fv2_avg_in_down_months": 0.005482694566453221,
+   "fv2_positive_in_down_months": 0.6470588235294118
+  },
+  "Global 60/40 (AOR)": {
+   "start": "2019-12",
+   "end": "2026-12",
+   "months": 85,
+   "beta": 0.3625935623528409,
+   "correlation": 0.5230814097993653,
+   "information_ratio": 1.0493536559705148,
+   "up_capture": 0.9912928332483931,
+   "down_capture": -0.010432359721547874,
+   "down_months": 30,
+   "fv2_avg_in_down_months": 0.00021579043752923966,
+   "fv2_positive_in_down_months": 0.5
+  },
+  "Hedge fund replication (QAI)": {
+   "start": "2019-12",
+   "end": "2026-12",
+   "months": 85,
+   "beta": 0.46605831511408485,
+   "correlation": 0.46868925602922085,
+   "information_ratio": 1.7847160779392977,
+   "up_capture": 1.4635001157806244,
+   "down_capture": -0.0685907623234412,
+   "down_months": 32,
+   "fv2_avg_in_down_months": 0.0010154621242601351,
+   "fv2_positive_in_down_months": 0.46875
+  }
+ },
+ "annual": [
+  {
+   "year": 2019,
+   "fv2": 0.025037388275491512,
+   "max_drawdown": -0.013307050225495942,
+   "end": "2019-12-31",
+   "volatility": 0.08077468011622208,
+   "sharpe_daily": null,
+   "phases": [
+    "BACKTEST"
+   ]
+  },
+  {
+   "year": 2020,
+   "fv2": 0.22438356684167315,
+   "max_drawdown": -0.059050189977793766,
+   "end": "2020-12-31",
+   "volatility": 0.07343438244683714,
+   "sharpe_daily": 2.7761804606328173,
+   "phases": [
+    "BACKTEST"
+   ]
+  },
+  {
+   "year": 2021,
+   "fv2": 0.2581100600734829,
+   "max_drawdown": -0.02890874135549537,
+   "end": "2021-12-31",
+   "volatility": 0.07131526865606999,
+   "sharpe_daily": 3.249363918899381,
+   "phases": [
+    "BACKTEST"
+   ]
+  },
+  {
+   "year": 2022,
+   "fv2": 0.01832164284965776,
+   "max_drawdown": -0.03180516517441856,
+   "end": "2022-12-30",
+   "volatility": 0.05239729695428007,
+   "sharpe_daily": 0.3646314402305975,
+   "phases": [
+    "BACKTEST"
+   ]
+  },
+  {
+   "year": 2023,
+   "fv2": 0.1576188280412718,
+   "max_drawdown": -0.0379323013353029,
+   "end": "2023-12-29",
+   "volatility": 0.05727876944667349,
+   "sharpe_daily": 1.9526417952148962,
+   "phases": [
+    "BACKTEST"
+   ]
+  },
+  {
+   "year": 2024,
+   "fv2": 0.1866046145454745,
+   "max_drawdown": -0.05034900303694534,
+   "end": "2024-12-31",
+   "volatility": 0.06059951292736907,
+   "sharpe_daily": 2.063653420801521,
+   "phases": [
+    "BACKTEST"
+   ]
+  },
+  {
+   "year": 2025,
+   "fv2": 0.1703181632065749,
+   "max_drawdown": -0.012805937818597624,
+   "end": "2025-12-31",
+   "volatility": 0.045009027839936315,
+   "sharpe_daily": 2.5855444349886194,
+   "phases": [
+    "BACKTEST"
+   ]
+  },
+  {
+   "year": 2026,
+   "fv2": 0.21286673371899423,
+   "max_drawdown": -0.027532556714895073,
+   "end": "2026-12-14",
+   "volatility": 0.06822616646784092,
+   "sharpe_daily": 2.476749980274888,
+   "phases": [
+    "BACKTEST",
+    "LIVE",
+    "RECONSTRUCTED"
+   ]
+  }
+ ],
+ "exposure_average": {
+  "equities": 0.438391458883885,
+  "jaaa": 0.08457198097873288,
+  "cash": 0.47703656013738216
+ },
+ "exposure_latest": {
+  "date": "2026-12-14",
+  "equities": 0.3181690044455393,
+  "jaaa": 0.1637546040531123,
+  "cash": 0.5180763915013484
+ },
+ "conventions": {
+  "annualised": "calendar time",
+  "sharpe": "mean monthly excess return over \u20acSTR / standard deviation \u00d7 \u221a12",
+  "behaviour": "monthly returns in EUR, dividends reinvested, over the common window; index prices are licensed data and are not published",
+  "sessions": "union of the trading calendars of all sleeves"
+ }
+}

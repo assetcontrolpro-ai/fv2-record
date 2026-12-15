@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FV2 · method</title><meta name="description" content="FV2: a systematic, unlevered equity allocation in EUR, tracked daily with a public, Bitcoin-timestamped record. Personal research by Loïck Culo.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body data-page="method">
+<header><div class="in"><h1>FV2 · Systematic equity allocation</h1><span class="who">Loïck Culo · personal research</span>
+<nav><a href="index.html">Record</a><a href="method.html">Method</a><a href="proofs.html">Proofs and log</a></nav></div></header>
+<main>
+<h2>How the portfolio is built</h2>
+<p class="lead">Seven engines produce sleeve returns; portfolio layers decide how much of each sleeve to hold, how much of NAV to invest and when to hold a small index short. Selection rules and parameters are not published; the source of each engine is frozen and its hash is public.</p>
+<div class="wrap"><table>
+<tr><th class="l">Engine</th><th class="l">What it holds</th><th>Share of the invested portfolio</th></tr>
+<tr><td class="l">C1</td><td class="l">About 18 US and European large caps ranked on momentum, a VIX-futures ETF hedge, and a short basket of the weakest momentum names (up to 15% of the sleeve)</td><td>41%</td></tr>
+<tr><td class="l">Gold</td><td class="l">Gold, in EUR</td><td>19%</td></tr>
+<tr><td class="l">LowCorr</td><td class="l">4 of 11 US sector ETFs, chosen for trend and low correlation to the stock engines</td><td>18%</td></tr>
+<tr><td class="l">Japan Core</td><td class="l">4 Nikkei 225 stocks</td><td>7%</td></tr>
+<tr><td class="l">Western RT</td><td class="l">5 US and European stocks, concentrated selection</td><td>5%</td></tr>
+<tr><td class="l">Japan RT</td><td class="l">4 Nikkei 225 stocks, concentrated selection</td><td>5%</td></tr>
+<tr><td class="l">APAC RT</td><td class="l">4 stocks from the MSCI Australia, Hong Kong, Korea and Taiwan indices</td><td>4%</td></tr>
+</table></div>
+<p class="small muted">Average shares over the backtest. Universes are point in time. Engines are charged 15 bp per side on stocks, 5 bp on sector ETFs and 2% a year to borrow shorts; the portfolio layers are charged 10 bp per side.</p>
+<h3>Portfolio layers, in order</h3>
+<ol>
+<li><b>Sleeve weights.</b> Each sleeve is scaled by its downside risk, then reweighted every quarter on a recent risk estimate, with a drift band.</li>
+<li><b>Risk budget.</b> Small in normal markets. It rises after a volatility shock or a cross-asset correlation stress, so the portfolio adds risk after a sell-off rather than before it, and it is capped when the market is driven by a single factor.</li>
+<li><b>Invested share.</b> The budget divided by the forecast portfolio volatility, capped at 100%: there is no leverage. Rebalanced only when the gap exceeds a band.</li>
+<li><b>Calm-market index short.</b> When neither stress signal was active the previous day, the portfolio is short S&amp;P 500 and Euro Stoxx 50 futures for 5% of NAV, half each. The short is closed as soon as either signal fires. Margin comes out of cash.</li>
+<li><b>Uninvested capital.</b> Earns €STR. Up to 15% of NAV goes to JAAA (USD AAA CLOs, not hedged), and the sleeve closes when portfolio volatility rises above its long-run level.</li>
+</ol>
+<p>Every signal uses only prices published before the trade, and every trade is filled at a later closing price.</p>
+
+<h2>Research discipline</h2>
+<p>Every change is tested against criteria written before the results: it must improve both 2019-2022 and 2023-2026 without worsening the maximum drawdown. A change that passes a simple test must also pass a full replay in which every engine and signal is recomputed.</p>
+<p>The backtest Sharpe survives a correction for multiple testing (deflated Sharpe ratio, Bailey and López de Prado) up to about 39,000 independent trials on weekly returns. The correction covers selection among variants; it does not cover a design made with knowledge of 2020-2026, which only the live record can answer.</p>
+<div class="wrap"><table>
+<tr><th class="l">Idea tested (12/2026)</th><th class="l">Result</th><th class="l">Decision</th></tr>
+<tr><td class="l">Wider overlay rebalancing band</td><td class="l">Flat plateau from 4 to 10 points; monthly Sharpe 2.21 against 2.12, lower turnover</td><td class="l">Adopted at 10 points</td></tr>
+<tr><td class="l">Index short in calm markets (5% of NAV), cut by stress signals</td><td class="l">Sharpe 2.33 against 2.28 and maximum drawdown −5.95% against −6.45% (to 08/2026); positive in all 8 crises since 1999; costs about 0.1% a year in calm markets. One pre-set cost criterion failed (+2.4% a year of index return in calm sessions against +2.0% allowed)</td><td class="l">Shadow on 05/12, flagship on 06/12/2026, the failed criterion waived by explicit decision</td></tr>
+<tr><td class="l">Larger short leg in C1</td><td class="l">Passed a simple test, failed the full replay</td><td class="l">Rejected</td></tr>
+<tr><td class="l">Momentum shorts in Japan and Asia-Pacific</td><td class="l">Japan fails; Asia-Pacific marginal and hard to execute</td><td class="l">Rejected</td></tr>
+<tr><td class="l">Index short driven by trend or stress signals</td><td class="l">No improvement</td><td class="l">Rejected</td></tr>
+<tr><td class="l">Daily instead of weekly volatility signal</td><td class="l">Worse in 2019-2022</td><td class="l">Rejected</td></tr>
+<tr><td class="l">Downside-volatility cap on the satellite sleeves</td><td class="l">Cuts drawdown, misses rebounds</td><td class="l">Rejected</td></tr>
+<tr><td class="l">Gold outside the overlay</td><td class="l">Lower Sharpe, deeper drawdown</td><td class="l">Rejected</td></tr>
+<tr><td class="l">JAAA hedged to EUR</td><td class="l">Lower Sharpe</td><td class="l">Rejected</td></tr>
+<tr><td class="l">Option selling after volatility peaks</td><td class="l">+0.06% a year at an acceptable risk</td><td class="l">Rejected</td></tr>
+<tr><td class="l">Commodity trend, regime-based hedges, heavier LowCorr</td><td class="l">Help 2022, cost 2023-2026</td><td class="l">Rejected</td></tr>
+<tr><td class="l">Trend following on long-duration bonds, equity index shorts and commodities</td><td class="l">Better 2019-2022 and 2022, worse 2023-2026 in every version</td><td class="l">Rejected</td></tr>
+<tr><td class="l">Long-duration bonds bought only after rate shocks or in flight-to-quality episodes</td><td class="l">No improvement; buys duration too early in 2022</td><td class="l">Rejected</td></tr>
+<tr><td class="l">Calm-market short on unhedged Japan and Asia-Pacific equity ETFs</td><td class="l">Better than the flagship, but no better than a larger US and European short of the same size</td><td class="l">Rejected</td></tr>
+<tr><td class="l">Index short only when the satellite risk filter is active</td><td class="l">Arrives after the fall; worse 2019-2022</td><td class="l">Rejected</td></tr>
+<tr><td class="l">Calm-market short sized to the invested share</td><td class="l">Maximum drawdown −5.2% against −5.9% at the same average size; Sharpe 2023-2026 −0.03</td><td class="l">Shadow variant since 13/12/2026</td></tr>
+</table></div>
+
+<h2>Variants tracked in shadow</h2>
+<p>Only the flagship model is published. Alongside it, the daily run computes a set of variants with the same engines, the same data and the same costs. They never place orders and cannot replace the flagship before 06/12/2027. They exist for two reasons:</p>
+<ul>
+<li><b>Measure each addition live.</b> Each part added to the flagship is also run without it, for example the model without the calm-market short, or with the earlier 3-point overlay band. If an addition stops earning its place out of sample, the record will show it.</li>
+<li><b>Check that complexity pays.</b> Simpler versions and other risk budgets keep running, so that the flagship is compared every day with what a less elaborate design would have done.</li>
+</ul>
+<p>Since 13/12/2026 one variant sizes the calm-market short in proportion to the invested share instead of a fixed 5% of NAV. On the research bench it cut the maximum drawdown from −5.9% to −5.2% at the same average size, at the cost of a slightly lower Sharpe in 2023-2026, so it did not meet the pre-set criteria and is tracked rather than adopted.</p>
+
+<h2>What to expect out of sample</h2>
+<p>A backtest Sharpe above 2 should be read as 1.0 to 1.5 live. One year of live data cannot confirm a Sharpe of 2; it can only contradict it. In the first 12 to 18 months the useful evidence is fidelity: the live portfolio does what the model does, and behaves in stress as the backtest did.</p>
+<h3>Known limits</h3>
+<ul>
+<li>Seven years of history, with one sustained bear market (2022) and one crash (2020); no 2008 and no momentum crash such as spring 2009.</li>
+<li>Closing-price fills with no market impact; short borrow assumed always available at 2% a year.</li>
+<li>JAAA is in USD and unhedged: in EUR it lost up to 11.3% in 2025 on the dollar alone.</li>
+</ul>
+</main>
+<footer><div class="in">All performance up to 13/11/2026 is simulated: frozen rules applied to historical data, with no capital invested and with the benefit of hindsight in the design of the rules. After that date the model runs daily in shadow, without orders. No client or third-party money is managed. Nothing here is an offer, a solicitation or investment advice. Figures are in EUR, net of modelled trading and borrow costs, before any fees. Views are the author's own and not those of any employer.</div></footer>
+<script src="assets/app.js"></script>
+</body></html>
