@@ -1,0 +1,26 @@
+{
+ "repo": "assetcontrolpro-ai/fv2-record",
+ "mode": "public",
+ "asof": "2026-12-16",
+ "status": "COMPLETE",
+ "created_utc": "2026-12-17T06:43:16Z",
+ "algorithm": "sha256",
+ "files": {
+  ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "README.md": "91b24a976b4f8842956e298533106ab7eafb6aa59ab2ddd4fec00cf5065ad38d",
+  "VERIFY.md": "84d21506ea31c9aa5c5e1481cc4249363dfd89a6e20aa7ad21153c137513a986",
+  "assets/app.js": "f68a224fac045318e07faf3d9604c5d488a026858bb7c986707ab22169c009a8",
+  "assets/style.css": "8c30ccfba8694c44c163fd1a14ba66eabbcb965c7b1a110fa02cb91cddb85fff",
+  "data/allocation.json": "087e2ca8a65c0cf8de7cac8e8004654bb2f252866f8f09579d45aa039337d18e",
+  "data/exposure.csv": "9a967291fdac167a87513e5680c53476ff19830b54d54391eda4865e1ec5546e",
+  "data/journal.csv": "8d3e67c4add61e4c1f67c30c231c83e65a1bfd7db604cbfebfa46a1d9c1a6a7f",
+  "data/monthly.csv": "1c34765947b365ef35fe2e1bdc8fa73260b78dce06b595f70f41d428b0dcdab2",
+  "data/nav.csv": "12d9be495ccb6d0222a3554db75b43e38ff3fb9e7fb59212e32bc2c31e168804",
+  "data/stats.json": "39ba563f694a5803572aae2c23ab22429a63943698d0c8510011412cad320dfa",
+  "engines/FROZEN_ENGINES_SHA256.json": "9f164b12fb8759c46870dd76ba241580f1f79e13d2916878b65a69b1099e1337",
+  "index.html": "37dcb12836e422ebfd599382bcb3f3d6625993c60ff43338e66b8610fe8f1b52",
+  "method.html": "fe0d2274598533666b8f2b8237be9650dfa490623ab5ffac5b4249a0aa67b863",
+  "proofs.html": "15228b0a0d80d1d508ab4092350a13eb9de5179578f8d53c9219b80602486151"
+ },
+ "verify": "sha256 de chaque fichier = valeur ci-dessous ; puis ots verify <manifeste>.ots ou opentimestamps.org"
+}
