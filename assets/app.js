@@ -85,6 +85,19 @@ async function pageOverview() {
   const beh = st.behaviour || {};
   const rows = Object.keys(beh).filter(k => beh[k]).map(k => { const y = beh[k]; return `<tr><td class="l">${k}</td><td>${num(y.beta)}</td><td>${num(y.correlation)}</td><td>${num(y.information_ratio)}</td><td>${pct(y.up_capture, 0, false)}</td><td>${pct(y.down_capture, 0, false)}</td><td>${pct(y.fv2_avg_in_down_months, 2)}</td><td>${pct(y.fv2_positive_in_down_months, 0, false)}</td><td>${y.months}</td><td class="l">${y.start} to ${y.end}</td></tr>`; });
   $('behTable').innerHTML = `<tr><th class="l">Index, in EUR</th><th>FV2 beta</th><th>Correlation</th><th>Information ratio</th><th>Up capture</th><th>Down capture</th><th>FV2 in index down months</th><th>FV2 positive in those months</th><th>Months</th><th class="l">Window</th></tr>` + rows.join('');
+  const fe = st.factor_exposure && st.factor_exposure.windows;
+  if (fe && fe.length) {
+    const w0 = fe[0], w1 = fe[1], by1 = w1 ? Object.fromEntries(w1.factors.map(f => [f.key, f])) : {};
+    const tc = t => t == null ? '–' : `<span class="${Math.abs(t) >= 2 ? '' : 'muted'}">${t.toFixed(1)}</span>`;
+    $('facTable').innerHTML = `<tr><th class="l">Factor</th><th class="l">Measured as</th><th>Beta since ${w0.start.slice(0, 4)}</th><th>t</th>${w1 ? '<th>Beta, last 3 years</th><th>t</th>' : ''}</tr>` +
+      w0.factors.map(f => { const g = by1[f.key]; return `<tr><td class="l">${f.label}</td><td class="l muted">${f.definition}</td><td>${num(f.beta)}</td><td>${tc(f.t)}</td>${w1 ? `<td>${g ? num(g.beta) : '–'}</td><td>${g ? tc(g.t) : '–'}</td>` : ''}</tr>`; }).join('') +
+      `<tr><td class="l">Alpha, a year</td><td class="l muted">return not explained by the factors</td><td>${pct(w0.alpha_annual, 1)}</td><td>${tc(w0.alpha_t)}</td>${w1 ? `<td>${pct(w1.alpha_annual, 1)}</td><td>${tc(w1.alpha_t)}</td>` : ''}</tr>` +
+      `<tr><td class="l">R²</td><td class="l muted">share of weekly variance explained</td><td>${num(w0.r2)}</td><td></td>${w1 ? `<td>${num(w1.r2)}</td><td></td>` : ''}</tr>`;
+    $('facNote').textContent = `${w0.weeks} weeks from ${fdate(w0.start)} to ${fdate(w0.end)}${w1 ? `; last 3 years: ${w1.weeks} weeks` : ''}. Newey-West t-statistics. Backtest before 13/11/2026, shadow record after.`;
+    $('facBox').hidden = false;
+  }
+  renderAttribution(st);
+  renderRisk(st).catch(e => console.error(e));
   const sp = beh['S&P 500'];
   if (sp) $('behNote').textContent = `In the ${sp.down_months} months when the S&P 500 fell in EUR, FV2 averaged ${pct(sp.fv2_avg_in_down_months, 2)} and was positive in ${pct(sp.fv2_positive_in_down_months, 0, false)} of them. Monthly returns, dividends reinvested, over each index's own window.`;
   // annual
@@ -157,11 +170,115 @@ function renderAllocation(al) {
   const rb = eqb.map(k => (sn.buckets.find(b => b.label === k) || { weight: 0 }).weight).map((v, i) => ({ k: eqb[i], v })).filter(x => Math.abs(x.v) > 1e-6 || x.k.includes('short'));
   hbar($('regionChart'), rb.map(x => x.k), rb.map(x => x.v * 100), rb.map(x => bcol[x.k]), v => v.toFixed(1) + '%');
   hbar($('ccyChart'), sn.currencies.map(c => c.code), sn.currencies.map(c => c.weight * 100), sn.currencies.map(c => c.weight < 0 ? S(8) : S(1)), v => v.toFixed(1) + '%');
+  const sec = (sn.sectors || []).filter(x => Math.abs(x.net) > 1e-5 || Math.abs(x.short) > 1e-5).sort((a, b) => b.net - a.net);
+  if (sec.length) { $('sectorBox').hidden = false; hbar($('sectorChart'), sec.map(x => x.label), sec.map(x => x.net * 100), sec.map(x => x.net < 0 ? S(8) : S(1)), v => v.toFixed(Math.abs(v) >= 1 ? 1 : 2) + '%'); }
   const CN = { US: 'United States', JP: 'Japan', IT: 'Italy', DE: 'Germany', NL: 'Netherlands', GR: 'Greece', ES: 'Spain', TW: 'Taiwan', AT: 'Austria', GB: 'United Kingdom',
     NO: 'Norway', DK: 'Denmark', SE: 'Sweden', FI: 'Finland', FR: 'France', CH: 'Switzerland', BE: 'Belgium', PT: 'Portugal', IE: 'Ireland', KR: 'South Korea', AU: 'Australia', HK: 'Hong Kong' };
   const ct = sn.countries.slice(0, 12);
   hbar($('ctryChart'), ct.map(c => CN[c.code] || c.code), ct.map(c => c.weight * 100), ct.map(() => S(1)), v => v.toFixed(Math.abs(v) >= 1 ? 1 : 2) + '%');
   $('topTable').innerHTML = '<tr><th class="l">Position</th><th class="l">Type</th><th>% of NAV</th></tr>' + sn.top10.map(t => `<tr><td class="l">${t.name}</td><td class="l muted">${t.bucket}</td><td>${(t.weight * 100).toFixed(2)}</td></tr>`).join('');
+}
+
+function renderAttribution(st) {
+  const at = st.attribution; if (!at || !at.sleeves) return;
+  const pp = (x, d = 2) => x == null ? '–' : (x > 0 ? '+' : '') + (x * 100).toFixed(d);
+  const sh = x => x == null ? '–' : Math.round(x * 100) + '%';
+  const tr = at.sleeves.filter(x => Math.abs(x.contribution_total) > 1e-5 || Math.abs(x.share_of_risk) > 1e-4);
+  const tot = tr.reduce((a, x) => a + x.contribution_per_year, 0);
+  $('attrTable').innerHTML = '<tr><th class="l">Sleeve</th><th>Average weight, % of NAV</th><th>Contribution, points a year</th><th>Share of risk since 2019</th><th>Share of risk, last 12 months</th></tr>' +
+    tr.map(x => `<tr><td class="l">${x.label}</td><td>${x.average_weight == null ? '–' : (x.average_weight * 100).toFixed(1)}</td><td class="${x.contribution_per_year < 0 ? 'neg' : ''}">${pp(x.contribution_per_year)}</td><td class="${x.share_of_risk < 0 ? 'neg' : ''}">${sh(x.share_of_risk)}</td><td class="${x.share_of_risk_last_year < 0 ? 'neg' : ''}">${sh(x.share_of_risk_last_year)}</td></tr>`).join('') +
+    `<tr><td class="l"><b>Total</b></td><td>100.0</td><td><b>${pp(tot)}</b></td><td>100%</td><td>100%</td></tr>`;
+  const keys = tr.map(x => x.key), lab = Object.fromEntries(at.sleeves.map(x => [x.key, x.label]));
+  $('attrYears').innerHTML = `<tr><th class="l">Sleeve</th>${at.years.map(y => `<th>${y.year}</th>`).join('')}</tr>` +
+    keys.map(k => `<tr><td class="l">${lab[k]}</td>${at.years.map(y => `<td class="${y[k] < 0 ? 'neg' : ''}">${pp(y[k], 1)}</td>`).join('')}</tr>`).join('') +
+    `<tr><td class="l"><b>FV2</b></td>${at.years.map(y => `<td><b>${pp(y.total, 1)}</b></td>`).join('')}</tr>`;
+  $('attrNote').textContent = `${fdate(at.start)} to ${fdate(at.end)}. Contributions add up to the arithmetic sum of daily returns, which differs slightly from the compounded return shown in the FV2 row. Costs and rebalancing collects the overlay's trading costs and intraday drift.`;
+  $('attrSec').hidden = false;
+  const cm = st.sleeve_correlation;
+  if (cm && cm.labels) {
+    const acc = css('--accent'), bad = css('--bad');
+    const bg = (v, diag) => diag ? css('--surface') : `color-mix(in srgb, ${v >= 0 ? acc : bad} ${Math.round(Math.min(Math.abs(v), 1) * 70)}%, transparent)`;
+    $('corrTable').innerHTML = `<tr><th class="l"></th>${cm.labels.map(l => `<th>${l}</th>`).join('')}</tr>` +
+      cm.matrix.map((row, i) => `<tr><td class="l">${cm.labels[i]}</td>${row.map((v, j) => `<td style="background:${bg(v, i === j)}">${i === j ? '' : v.toFixed(2)}</td>`).join('')}</tr>`).join('');
+    $('corrNote').textContent = `${cm.weeks} weeks from ${fdate(cm.start)} to ${fdate(cm.end)}. FV2 is the flagship portfolio, after the overlay; its correlation with each sleeve also reflects that sleeve's weight.`;
+    $('corrBox').hidden = false;
+  }
+  const to = st.turnover;
+  if (to && to.engines && to.engines.length) {
+    $('toTable').innerHTML = '<tr><th class="l">Engine</th><th>Average lines</th><th>One-way turnover a year, % of the sleeve</th><th>New lines a year</th><th>Median holding, days</th><th>Turnover a year, % of NAV</th></tr>' +
+      to.engines.map(e => `<tr><td class="l">${e.label}</td><td>${e.average_positions}</td><td>${Math.round(e.turnover_per_year * 100)}%</td><td>${e.entries_per_year}</td><td>${e.median_holding_days == null ? '–' : e.median_holding_days}</td><td>${e.turnover_of_nav == null ? '–' : (e.turnover_of_nav * 100).toFixed(1) + '%'}</td></tr>`).join('');
+    $('toNote').textContent = `Since ${fdate('2019-12-02')}. Stock book of each engine (the VIX-futures hedge of C1 excluded). LowCorr rotates its sector ETFs once a month at most; gold is held throughout.` +
+      (to.portfolio_layers_of_nav != null ? ` Portfolio layers (sleeve weights, invested share, JAAA): ${Math.round(to.portfolio_layers_of_nav * 100)}% of NAV a year.` : '');
+    $('toBox').hidden = false;
+  }
+}
+
+async function renderRisk(st) {
+  const ro = await csv('data/rolling.csv'), dd = st.drawdowns || [];
+  if (!ro.length && !dd.length) return;
+  if (ro.length) {
+    const mk = (id, k, scale, yt, fmt) => { const o = baseOpts(yt); o.plugins.legend.display = false; o.plugins.tooltip.callbacks.label = c => fmt(c.parsed.y);
+      new Chart($(id), { type: 'line', data: { labels: ro.map(r => r.month), datasets: [{ data: ro.map(r => r[k] * scale), borderColor: css('--accent'), borderWidth: 2, pointRadius: 0 }] }, options: o }); };
+    mk('rollRet', 'return_12m', 100, '%', v => v.toFixed(1) + '%'); mk('rollSharpe', 'sharpe_12m', 1, 'Sharpe', v => v.toFixed(2));
+  }
+  if (dd.length) $('ddTable').innerHTML = '<tr><th>#</th><th class="l">Peak</th><th class="l">Trough</th><th class="l">Back to the peak</th><th>Depth</th><th>Days down</th><th>Days to recover</th></tr>' +
+    dd.map((d, i) => `<tr><td>${i + 1}</td><td class="l">${fdate(d.peak)}</td><td class="l">${fdate(d.trough)}</td><td class="l">${d.recovery ? fdate(d.recovery) : 'not yet'}</td><td class="neg">${pct(d.depth, 2, false)}</td><td>${d.days_to_trough}</td><td>${d.days_to_recover == null ? '–' : d.days_to_recover}</td></tr>`).join('');
+  $('riskSec').hidden = false;
+}
+
+const COUNTRY = { US: 'United States', JP: 'Japan', IT: 'Italy', DE: 'Germany', NL: 'Netherlands', GR: 'Greece', ES: 'Spain', TW: 'Taiwan', AT: 'Austria', GB: 'United Kingdom',
+  NO: 'Norway', DK: 'Denmark', SE: 'Sweden', FI: 'Finland', FR: 'France', CH: 'Switzerland', BE: 'Belgium', PT: 'Portugal', IE: 'Ireland', KR: 'South Korea', AU: 'Australia', HK: 'Hong Kong' };
+const SUFFIX = { T: 'JP', TW: 'TW', TWO: 'TW', KS: 'KR', KQ: 'KR', AX: 'AU', HK: 'HK', L: 'GB', DE: 'DE', F: 'DE', PA: 'FR', AS: 'NL', BR: 'BE', MI: 'IT', MC: 'ES', LS: 'PT',
+  SW: 'CH', VI: 'AT', ST: 'SE', CO: 'DK', HE: 'FI', OL: 'NO', AT: 'GR', IR: 'IE' };
+const marketOf = s => { const p = String(s).split('.'); return p.length > 1 ? (COUNTRY[SUFFIX[p[p.length - 1]]] || p[p.length - 1]) : 'United States'; };
+
+async function renderComposition() {
+  const idx = await csv('holdings/INDEX.csv'); const pub = idx.filter(r => r.positions > 0);
+  if (!pub.length) return;
+  const last = pub[pub.length - 1], rows = await csv(`holdings/${last.date}.csv`); if (!rows.length) return;
+  const SL = { C1: 'C1', GOLD: 'Gold', LOWCORR: 'LowCorr', JAPAN_CORE: 'Japan Core', WESTERN_RT: 'Western RT', JAPAN_RT: 'Japan RT', APAC_RT: 'APAC RT',
+    CALM_SHORT: 'Calm-market index short', OVERLAY: 'Cash and JAAA' };
+  const ETF = new Set(['GLD', 'JAAA']), FUT = { MES: 'Micro S&P 500 future', FSXE: 'Micro Euro Stoxx 50 future' };
+  const kind = r => r.symbol === 'CASH_ESTR' ? ['Cash at €STR', 'Euro area'] : r.symbol === 'CASH_POCHE_FV2' ? ['Cash held in the sleeve', 'Euro area'] :
+    FUT[r.symbol] ? [FUT[r.symbol], r.symbol === 'MES' ? 'United States' : 'Euro area'] : r.symbol === 'JAAA' ? ['USD AAA CLO ETF', 'United States'] : r.symbol === 'VOOL.DE' ? ['VIX-futures ETF (hedge)', 'Germany'] :
+    (ETF.has(r.symbol) || /^XL[A-Z]{1,2}$/.test(r.symbol)) ? ['ETF', marketOf(r.symbol)] : ['Stock', marketOf(r.symbol)];
+  const order = ['C1', 'WESTERN_RT', 'JAPAN_CORE', 'JAPAN_RT', 'APAC_RT', 'LOWCORR', 'GOLD', 'CALM_SHORT', 'OVERLAY'];
+  const groups = {}; rows.forEach(r => { if (Math.abs(r.weight_of_nav) < 5e-5) return; r.symbol = String(r.symbol).replace(/^SHORT:/, ''); (groups[r.sleeve] = groups[r.sleeve] || []).push(r); });
+  const keys = Object.keys(groups).sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
+  let html = '<tr><th class="l">Position</th><th class="l">Type</th><th class="l">Market</th><th>% of NAV</th></tr>', n = 0;
+  for (const k of keys) {
+    const g = groups[k].sort((a, b) => b.weight_of_nav - a.weight_of_nav), tot = g.reduce((a, r) => a + r.weight_of_nav, 0);
+    const longs = g.filter(r => r.weight_of_nav > 0), shorts = g.filter(r => r.weight_of_nav < 0);
+    const lg = longs.filter(r => kind(r)[0] === 'Stock').length;
+    const cnt = k === 'OVERLAY' ? '' : [lg ? lg + ' stock' + (lg > 1 ? 's' : '') : '', shorts.length ? shorts.length + ' short' + (shorts.length > 1 ? 's' : '') : ''].filter(Boolean).join(' · ');
+    html += `<tr><td class="l"><b>${SL[k] || k}</b></td><td class="l muted">${cnt}</td><td></td><td><b>${(tot * 100).toFixed(2)}</b></td></tr>`;
+    html += longs.map(r => { const [t, m] = kind(r); n++; return `<tr><td class="l">&nbsp;&nbsp;${String(r.symbol).startsWith('CASH') ? '–' : r.symbol}</td><td class="l muted">${t}</td><td class="l muted">${m}</td><td>${(r.weight_of_nav * 100).toFixed(2)}</td></tr>`; }).join('');
+    if (shorts.length) {   // panier short : une ligne, titres listés
+      n += shorts.length; const st = shorts.reduce((a, r) => a + r.weight_of_nav, 0);
+      const mk = [...new Set(shorts.map(r => kind(r)[1]))];
+      html += `<tr><td class="l">&nbsp;&nbsp;Short basket</td><td class="l muted">${shorts.map(r => r.symbol).sort().join(', ')}</td><td class="l muted">${mk.length > 3 ? mk.length + ' markets' : mk.join(', ')}</td><td class="neg">${(st * 100).toFixed(2)}</td></tr>`;
+    }
+  }
+  $('compTable').innerHTML = html;
+  $('compTitle').textContent = `Full composition on ${fdate(last.date)}`;
+  $('compNote').innerHTML = `${n} lines. Weights below 0.005% of NAV are not shown. File: <a href="holdings/${last.date}.csv">holdings/${last.date}.csv</a>; every published session is listed on the Proofs page.`;
+  $('compSec').hidden = false;
+}
+
+function renderTrades(tr) {
+  if (!tr || !tr.best || !tr.best.length) return;
+  const CN = { US: 'United States', JP: 'Japan', IT: 'Italy', DE: 'Germany', NL: 'Netherlands', GR: 'Greece', ES: 'Spain', TW: 'Taiwan', AT: 'Austria', GB: 'United Kingdom',
+    NO: 'Norway', DK: 'Denmark', SE: 'Sweden', FI: 'Finland', FR: 'France', CH: 'Switzerland', BE: 'Belgium', PT: 'Portugal', IE: 'Ireland', KR: 'South Korea', AU: 'Australia', HK: 'Hong Kong' };
+  const s = tr.summary;
+  $('tradeCards').innerHTML = card('Closed trades', s.closed, Object.entries(s.by_engine).map(([k, v]) => `${k} ${v}`).join(' · ')) +
+    card('Winning trades', Math.round(s.positive * 100) + '%', 'return above zero') + card('Median trade', pct(s.median, 1), `mean ${pct(s.mean, 1)}`) +
+    card('Median holding', s.median_days + ' days', 'buy to sell');
+  const head = '<tr><th>#</th><th class="l">Stock</th><th class="l">Market</th><th class="l">Engine</th><th class="l">Bought</th><th class="l">Sold</th><th>Days</th><th>Return</th></tr>';
+  const row = (t, i) => `<tr><td>${i + 1}</td><td class="l">${t.ticker}</td><td class="l muted">${CN[t.country] || t.country}</td><td class="l muted">${t.engine}</td><td class="l">${fdate(t.entry)}</td><td class="l">${fdate(t.exit)}</td><td>${t.days}</td><td class="${t.ret < 0 ? 'neg' : 'pos'}">${pct(t.ret, 1)}</td></tr>`;
+  $('bestTable').innerHTML = head + tr.best.map(row).join('');
+  if (tr.worst && tr.worst.length) { $('worstTable').innerHTML = head + tr.worst.map(row).join(''); $('worstBox').hidden = false; }
+  $('tradesNote').textContent = `Window ${fdate(tr.window.start)} to ${fdate(tr.window.end)}. Positions still open, or opened after the freeze, are not listed.`;
+  $('tradesSec').hidden = false;
 }
 
 async function pageRecord() {
@@ -183,5 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const p = document.body.dataset.page;
   document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href') === location.pathname.split('/').pop() || (p === 'overview' && a.getAttribute('href') === 'index.html')) a.classList.add('on'); });
   if (p === 'overview') pageOverview().catch(e => { $('status').textContent = 'Could not load the data: ' + e; });
+  if (p === 'overview') json('assets/trades.json').then(renderTrades).catch(e => console.error(e));
+  if (p === 'overview') renderComposition().catch(e => console.error(e));
   if (p === 'record') pageRecord().catch(e => console.error(e));
 });

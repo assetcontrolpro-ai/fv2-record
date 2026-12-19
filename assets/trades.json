@@ -1,0 +1,386 @@
+{
+ "window": {
+  "start": "2019-12-02",
+  "end": "2026-11-13"
+ },
+ "generated_utc": "2026-12-18T08:01:01Z",
+ "source": "frozen engines, production code, corrected data (backtest)",
+ "summary": {
+  "closed": 657,
+  "positive": 0.5464,
+  "median": 0.0155,
+  "mean": 0.1478,
+  "median_days": 63,
+  "by_engine": {
+   "APAC RT": 64,
+   "C1": 367,
+   "Japan Core": 109,
+   "Japan RT": 49,
+   "Western RT": 68
+  }
+ },
+ "best": [
+  {
+   "engine": "Japan RT",
+   "ticker": "5803.T",
+   "country": "JP",
+   "entry": "2024-06-03",
+   "exit": "2026-09-02",
+   "days": 821,
+   "ret": 8.465
+  },
+  {
+   "engine": "C1",
+   "ticker": "AVGO",
+   "country": "US",
+   "entry": "2023-02-16",
+   "exit": "2025-12-16",
+   "days": 1034,
+   "ret": 4.3903
+  },
+  {
+   "engine": "Western RT",
+   "ticker": "RR.L",
+   "country": "GB",
+   "entry": "2023-04-05",
+   "exit": "2024-12-03",
+   "days": 608,
+   "ret": 3.3422
+  },
+  {
+   "engine": "Japan Core",
+   "ticker": "5706.T",
+   "country": "JP",
+   "entry": "2025-09-02",
+   "exit": "2026-06-02",
+   "days": 273,
+   "ret": 3.2977
+  },
+  {
+   "engine": "Japan RT",
+   "ticker": "9107.T",
+   "country": "JP",
+   "entry": "2021-02-02",
+   "exit": "2022-04-04",
+   "days": 426,
+   "ret": 3.2664
+  },
+  {
+   "engine": "APAC RT",
+   "ticker": "2603.TW",
+   "country": "TW",
+   "entry": "2021-03-02",
+   "exit": "2022-01-03",
+   "days": 307,
+   "ret": 3.0815
+  },
+  {
+   "engine": "APAC RT",
+   "ticker": "012450.KS",
+   "country": "KR",
+   "entry": "2024-04-01",
+   "exit": "2025-09-01",
+   "days": 518,
+   "ret": 2.9564
+  },
+  {
+   "engine": "Japan Core",
+   "ticker": "9101.T",
+   "country": "JP",
+   "entry": "2021-03-02",
+   "exit": "2022-04-04",
+   "days": 398,
+   "ret": 2.8918
+  },
+  {
+   "engine": "Western RT",
+   "ticker": "PLTR",
+   "country": "US",
+   "entry": "2024-11-04",
+   "exit": "2026-01-16",
+   "days": 438,
+   "ret": 2.8715
+  },
+  {
+   "engine": "Western RT",
+   "ticker": "ENR.DE",
+   "country": "DE",
+   "entry": "2024-11-18",
+   "exit": "2026-07-16",
+   "days": 605,
+   "ret": 2.2726
+  },
+  {
+   "engine": "C1",
+   "ticker": "FICO",
+   "country": "US",
+   "entry": "2023-05-02",
+   "exit": "2024-11-18",
+   "days": 566,
+   "ret": 2.1892
+  },
+  {
+   "engine": "Japan Core",
+   "ticker": "7013.T",
+   "country": "JP",
+   "entry": "2024-08-02",
+   "exit": "2025-09-02",
+   "days": 396,
+   "ret": 1.8785
+  },
+  {
+   "engine": "Western RT",
+   "ticker": "BBWI",
+   "country": "US",
+   "entry": "2020-10-02",
+   "exit": "2022-01-04",
+   "days": 459,
+   "ret": 1.7511
+  },
+  {
+   "engine": "Japan RT",
+   "ticker": "7013.T",
+   "country": "JP",
+   "entry": "2024-09-02",
+   "exit": "2025-12-02",
+   "days": 456,
+   "ret": 1.6967
+  },
+  {
+   "engine": "C1",
+   "ticker": "NVDA",
+   "country": "US",
+   "entry": "2021-01-19",
+   "exit": "2021-12-02",
+   "days": 317,
+   "ret": 1.6492
+  },
+  {
+   "engine": "C1",
+   "ticker": "AAPL",
+   "country": "US",
+   "entry": "2020-03-17",
+   "exit": "2022-03-02",
+   "days": 715,
+   "ret": 1.6445
+  },
+  {
+   "engine": "Japan Core",
+   "ticker": "9107.T",
+   "country": "JP",
+   "entry": "2021-05-06",
+   "exit": "2022-04-04",
+   "days": 333,
+   "ret": 1.5846
+  },
+  {
+   "engine": "C1",
+   "ticker": "HEI.DE",
+   "country": "DE",
+   "entry": "2024-07-02",
+   "exit": "2026-02-03",
+   "days": 581,
+   "ret": 1.5356
+  },
+  {
+   "engine": "C1",
+   "ticker": "UCG.MI",
+   "country": "IT",
+   "entry": "2023-01-18",
+   "exit": "2024-04-02",
+   "days": 440,
+   "ret": 1.5314
+  },
+  {
+   "engine": "C1",
+   "ticker": "ANET",
+   "country": "US",
+   "entry": "2022-08-16",
+   "exit": "2025-03-04",
+   "days": 931,
+   "ret": 1.52
+  }
+ ],
+ "worst": [
+  {
+   "engine": "Western RT",
+   "ticker": "ENG",
+   "country": "US",
+   "entry": "2021-01-19",
+   "exit": "2021-07-02",
+   "days": 164,
+   "ret": -0.5848
+  },
+  {
+   "engine": "Japan Core",
+   "ticker": "6976.T",
+   "country": "JP",
+   "entry": "2026-07-02",
+   "exit": "2026-11-02",
+   "days": 123,
+   "ret": -0.5738
+  },
+  {
+   "engine": "APAC RT",
+   "ticker": "010130.KS",
+   "country": "KR",
+   "entry": "2024-12-02",
+   "exit": "2025-04-01",
+   "days": 120,
+   "ret": -0.4924
+  },
+  {
+   "engine": "Japan RT",
+   "ticker": "5541.T",
+   "country": "JP",
+   "entry": "2022-04-04",
+   "exit": "2022-08-02",
+   "days": 120,
+   "ret": -0.4815
+  },
+  {
+   "engine": "APAC RT",
+   "ticker": "006800.KS",
+   "country": "KR",
+   "entry": "2026-03-03",
+   "exit": "2026-08-03",
+   "days": 153,
+   "ret": -0.4784
+  },
+  {
+   "engine": "C1",
+   "ticker": "GLPG.AS",
+   "country": "NL",
+   "entry": "2020-03-04",
+   "exit": "2020-09-02",
+   "days": 182,
+   "ret": -0.4391
+  },
+  {
+   "engine": "Western RT",
+   "ticker": "SMCI",
+   "country": "US",
+   "entry": "2024-04-02",
+   "exit": "2024-08-16",
+   "days": 136,
+   "ret": -0.3917
+  },
+  {
+   "engine": "Western RT",
+   "ticker": "MRNA",
+   "country": "US",
+   "entry": "2021-09-02",
+   "exit": "2022-01-04",
+   "days": 124,
+   "ret": -0.3833
+  },
+  {
+   "engine": "C1",
+   "ticker": "AAL.L",
+   "country": "GB",
+   "entry": "2022-04-19",
+   "exit": "2022-07-18",
+   "days": 90,
+   "ret": -0.3801
+  },
+  {
+   "engine": "APAC RT",
+   "ticker": "001570.KS",
+   "country": "KR",
+   "entry": "2023-12-01",
+   "exit": "2024-02-01",
+   "days": 62,
+   "ret": -0.3732
+  },
+  {
+   "engine": "Japan RT",
+   "ticker": "2432.T",
+   "country": "JP",
+   "entry": "2025-03-03",
+   "exit": "2025-07-02",
+   "days": 121,
+   "ret": -0.3663
+  },
+  {
+   "engine": "Japan RT",
+   "ticker": "9107.T",
+   "country": "JP",
+   "entry": "2022-08-02",
+   "exit": "2022-10-03",
+   "days": 62,
+   "ret": -0.3631
+  },
+  {
+   "engine": "APAC RT",
+   "ticker": "3037.TW",
+   "country": "TW",
+   "entry": "2022-01-03",
+   "exit": "2022-07-01",
+   "days": 179,
+   "ret": -0.3591
+  },
+  {
+   "engine": "C1",
+   "ticker": "NUE",
+   "country": "US",
+   "entry": "2022-04-19",
+   "exit": "2022-07-05",
+   "days": 77,
+   "ret": -0.3571
+  },
+  {
+   "engine": "APAC RT",
+   "ticker": "2615.TW",
+   "country": "TW",
+   "entry": "2021-07-01",
+   "exit": "2022-01-03",
+   "days": 186,
+   "ret": -0.3549
+  },
+  {
+   "engine": "C1",
+   "ticker": "PAYC",
+   "country": "US",
+   "entry": "2020-02-18",
+   "exit": "2020-04-16",
+   "days": 58,
+   "ret": -0.3546
+  },
+  {
+   "engine": "Japan Core",
+   "ticker": "4062.T",
+   "country": "JP",
+   "entry": "2026-10-02",
+   "exit": "2026-11-02",
+   "days": 31,
+   "ret": -0.3317
+  },
+  {
+   "engine": "C1",
+   "ticker": "ASM.AS",
+   "country": "NL",
+   "entry": "2022-03-17",
+   "exit": "2022-07-04",
+   "days": 109,
+   "ret": -0.3303
+  },
+  {
+   "engine": "APAC RT",
+   "ticker": "047050.KS",
+   "country": "KR",
+   "entry": "2023-09-01",
+   "exit": "2024-02-01",
+   "days": 153,
+   "ret": -0.3301
+  },
+  {
+   "engine": "APAC RT",
+   "ticker": "247540.KQ",
+   "country": "KR",
+   "entry": "2022-08-01",
+   "exit": "2022-10-04",
+   "days": 64,
+   "ret": -0.3133
+  }
+ ]
+}

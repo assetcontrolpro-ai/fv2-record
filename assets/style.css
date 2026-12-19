@@ -27,3 +27,4 @@ a{color:var(--accent)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}@media (max-width:760px){.two{grid-template-columns:1fr}}
 .chart.bars{height:300px}.chart.strip1{height:86px}
 .sub{font-size:13px;font-weight:600;margin:16px 0 2px}
+table.heat td{text-align:center}table.heat td:first-child{text-align:left}table.heat th{text-align:center}table.heat th:first-child{text-align:left}

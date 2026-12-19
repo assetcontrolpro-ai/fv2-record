@@ -26,7 +26,45 @@
 <p>How much FV2 moves with world, US and European equities, a global 60/40 portfolio and a hedge fund replication ETF, measured on monthly returns in EUR with dividends reinvested. Up capture and down capture compare FV2's average month with the index's average rising and falling month. The information ratio is FV2's average monthly return minus the index named on the same row, annualised and divided by the annualised standard deviation of that difference; each row uses its own index as the reference.</p>
 <div class="wrap"><table id="behTable"></table></div>
 <p class="small muted" id="behNote"></p>
+<div id="facBox" hidden>
+<h3>Factor exposure</h3>
+<p>Weekly returns of FV2 over €STR regressed on eight factors at once. A beta of 0.10 on a factor means that FV2 gains about 0.1% when that factor gains 1%; a t-statistic above about 2 in absolute value means the exposure is unlikely to be noise. The style factors are long-short spreads of US ETFs against the S&amp;P 500, so they describe styles rather than the exact holdings, a large part of which are in Europe and Asia.</p>
+<div class="wrap"><table id="facTable"></table></div>
+<p class="small muted" id="facNote"></p>
+</div>
 <p class="src">Index data: ETF prices from Financial Modeling Prep, converted to EUR. Index prices are licensed data, so only these statistics are published, not the index series.</p>
+
+<div id="attrSec" hidden>
+<h2>Where the return and the risk come from</h2>
+<p>Each sleeve's contribution is its weight in NAV at the previous close times its return that day, added up over the period, in points of NAV. Its share of risk is the covariance of its weekly contribution with the weekly return of the portfolio, divided by the variance of the portfolio: the shares add up to 100%, and a sleeve that hedges the rest has a negative share.</p>
+<div class="wrap"><table id="attrTable"></table></div>
+<h3>Contribution by calendar year (points of NAV)</h3>
+<div class="wrap"><table id="attrYears"></table></div>
+<p class="small muted" id="attrNote"></p>
+<div id="corrBox" hidden>
+<h3>Correlation between sleeves</h3>
+<p>Correlation of weekly returns (Friday to Friday), each sleeve fully invested in its own strategy. Low correlations between the stock engines are what lets a small risk budget carry a high Sharpe.</p>
+<div class="wrap"><table id="corrTable" class="heat"></table></div>
+<p class="small muted" id="corrNote"></p>
+</div>
+<div id="toBox" hidden>
+<h3>Turnover</h3>
+<p>One-way turnover: half the sum of the absolute changes in weights each day, after letting the weights drift with prices, added up over a year. 100% means that the whole sleeve is replaced once a year.</p>
+<div class="wrap"><table id="toTable"></table></div>
+<p class="small muted" id="toNote"></p>
+</div>
+</div>
+
+<div id="riskSec" hidden>
+<h2>Drawdowns and rolling risk</h2>
+<div class="two">
+<div><div class="sub">Rolling 12-month return</div><div class="chart short"><canvas id="rollRet" aria-label="Rolling 12-month return"></canvas></div></div>
+<div><div class="sub">Rolling 12-month Sharpe over €STR</div><div class="chart short"><canvas id="rollSharpe" aria-label="Rolling 12-month Sharpe"></canvas></div></div>
+</div>
+<p class="src">Monthly returns, end of each month, from the daily record (backtest before 13/11/2026).</p>
+<div class="sub">Five deepest drawdowns</div>
+<div class="wrap"><table id="ddTable"></table></div>
+</div>
 
 <h2>Invested share</h2>
 <p>The overlay holds a small risk budget in normal markets and raises it only after a stress signal has fired. Most of the time, more than half of NAV is in cash and JAAA. The index futures short is not shown here; it appears in the holdings, published one month later.</p>
@@ -50,9 +88,18 @@
 <div><div class="sub">Long equities by country of listing (% of NAV)</div><div class="chart bars"><canvas id="ctryChart" aria-label="Long equities by country"></canvas></div></div>
 <div><div class="sub">Ten largest long positions</div><div class="wrap"><table id="topTable"></table></div></div>
 </div>
+<div id="sectorBox" hidden><div class="sub">Equity book by sector (% of NAV, longs and shorts netted)</div><div class="chart bars"><canvas id="sectorChart" aria-label="Equity book by sector"></canvas></div>
+<p class="src">Stocks held long or short and the US sector ETFs, by the data vendor's sector of each company. The VIX-futures hedge, gold, JAAA, cash and the index futures short are not included.</p></div>
 <p class="src">Currency exposure counts each holding in its trading currency; futures are margined in cash and carry no currency exposure beyond their profit and loss. Positions held in two sleeves are added together.</p>
 </div>
 <p class="small muted" id="snapWait"></p>
+
+<div id="compSec" hidden>
+<h2 id="compTitle">Full composition</h2>
+<p>Every line of the flagship model at the close of the session, grouped by sleeve, as a share of NAV. Published one month after the session, like the holdings files; shorts are shown below zero.</p>
+<div class="wrap"><table id="compTable"></table></div>
+<p class="small muted" id="compNote"></p>
+</div>
 
 <h2>Calendar years</h2>
 <div class="wrap"><table id="annTable"></table></div>
@@ -61,6 +108,16 @@
 <h2>Monthly returns (%)</h2>
 <div class="wrap"><table id="monTable"></table></div>
 <p class="small muted">* month containing live sessions.</p>
+
+<div id="tradesSec" hidden>
+<h2>Trades of the backtest</h2>
+<p>Every stock position opened and closed between 02/12/2019 and 13/11/2026 by the five stock engines, from the frozen engines run on the corrected data. The return is the stock's own return in EUR from the buy to the sell, at the modelled closing prices; it is not the contribution to the portfolio, where each line is a small share of NAV.</p>
+<div class="cards" id="tradeCards"></div>
+<h3>Best trades</h3>
+<div class="wrap"><table id="bestTable"></table></div>
+<div id="worstBox" hidden><h3>Worst trades</h3><div class="wrap"><table id="worstTable"></table></div></div>
+<p class="small muted" id="tradesNote"></p>
+</div>
 </main>
 <footer><div class="in">All performance up to 13/11/2026 is simulated: frozen rules applied to historical data, with no capital invested and with the benefit of hindsight in the design of the rules. After that date the model runs daily in shadow, without orders. No client or third-party money is managed. Nothing here is an offer, a solicitation or investment advice. Figures are in EUR, net of modelled trading and borrow costs, before any fees. Views are the author's own and not those of any employer.</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
