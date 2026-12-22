@@ -19,8 +19,37 @@
 
 <h2>FV2 since 2019</h2>
 <p>FV2 against its benchmark, the euro short-term rate (€STR), which is what uninvested capital earns.</p>
+<p class="small" id="benchPick" hidden><label for="benchSel">Compare with an index:</label> <select id="benchSel"><option value="">none</option></select></p>
 <div class="chart"><canvas id="navChart" aria-label="FV2 and €STR since 2019"></canvas></div>
-<p class="src">Source: FV2 daily record; €STR from the ECB.</p>
+<p class="src">Source: FV2 daily record; €STR from the ECB<span id="benchSrc" hidden>; indices: matching ETF with dividends reinvested, in EUR, from Yahoo Finance</span>.</p>
+
+<h2>Calendar years</h2>
+<div class="wrap"><table id="annTable"></table></div>
+<p class="small muted">Yearly volatility and Sharpe from daily returns over €STR. The record column shows whether a year contains backtest, reconstructed or live sessions.</p>
+
+<h2>Compared with equity indices</h2>
+<div id="outBox" hidden>
+
+<p>Annual return of FV2 and of each index over the same sessions, in EUR, and the gap in points. Index returns are those of the matching ETF with dividends reinvested, from Yahoo Finance.</p>
+<div class="wrap"><table id="outTable"></table></div>
+<div class="sub">Gap by calendar year (FV2 minus index, points)</div>
+<div class="wrap"><table id="outYears"></table></div>
+<p class="small muted" id="outNote"></p>
+</div>
+<div class="sub">How often FV2 beats each index</div>
+<p>Share of periods in which FV2 returned more than the index, in EUR. The information ratio, in the table of market sensitivity, measures the size of the lead relative to its variability.</p>
+<div class="wrap"><table id="aheadTable"></table></div>
+
+<div id="riskSec" hidden>
+<h2>Drawdowns and rolling risk</h2>
+<div class="two">
+<div><div class="sub">Rolling 12-month return</div><div class="chart short"><canvas id="rollRet" aria-label="Rolling 12-month return"></canvas></div></div>
+<div><div class="sub">Rolling 12-month Sharpe over €STR</div><div class="chart short"><canvas id="rollSharpe" aria-label="Rolling 12-month Sharpe"></canvas></div></div>
+</div>
+<p class="src">Monthly returns, end of each month, from the daily record (backtest before 13/11/2026).</p>
+<div class="sub">Five deepest drawdowns</div>
+<div class="wrap"><table id="ddTable"></table></div>
+</div>
 
 <h2>Sensitivity to markets</h2>
 <p>How much FV2 moves with world, US and European equities, a global 60/40 portfolio and a hedge fund replication ETF, measured on monthly returns in EUR with dividends reinvested. Up capture and down capture compare FV2's average month with the index's average rising and falling month. The information ratio is FV2's average monthly return minus the index named on the same row, annualised and divided by the annualised standard deviation of that difference; each row uses its own index as the reference.</p>
@@ -32,7 +61,7 @@
 <div class="wrap"><table id="facTable"></table></div>
 <p class="small muted" id="facNote"></p>
 </div>
-<p class="src">Index data: ETF prices from Financial Modeling Prep, converted to EUR. Index prices are licensed data, so only these statistics are published, not the index series.</p>
+<p class="src">Betas, correlations and captures use ETF prices from Financial Modeling Prep, converted to EUR; only these statistics are published from that source.</p>
 
 <div id="attrSec" hidden>
 <h2>Where the return and the risk come from</h2>
@@ -47,23 +76,6 @@
 <div class="wrap"><table id="corrTable" class="heat"></table></div>
 <p class="small muted" id="corrNote"></p>
 </div>
-<div id="toBox" hidden>
-<h3>Turnover</h3>
-<p>One-way turnover: half the sum of the absolute changes in weights each day, after letting the weights drift with prices, added up over a year. 100% means that the whole sleeve is replaced once a year.</p>
-<div class="wrap"><table id="toTable"></table></div>
-<p class="small muted" id="toNote"></p>
-</div>
-</div>
-
-<div id="riskSec" hidden>
-<h2>Drawdowns and rolling risk</h2>
-<div class="two">
-<div><div class="sub">Rolling 12-month return</div><div class="chart short"><canvas id="rollRet" aria-label="Rolling 12-month return"></canvas></div></div>
-<div><div class="sub">Rolling 12-month Sharpe over €STR</div><div class="chart short"><canvas id="rollSharpe" aria-label="Rolling 12-month Sharpe"></canvas></div></div>
-</div>
-<p class="src">Monthly returns, end of each month, from the daily record (backtest before 13/11/2026).</p>
-<div class="sub">Five deepest drawdowns</div>
-<div class="wrap"><table id="ddTable"></table></div>
 </div>
 
 <h2>Invested share</h2>
@@ -101,9 +113,12 @@
 <p class="small muted" id="compNote"></p>
 </div>
 
-<h2>Calendar years</h2>
-<div class="wrap"><table id="annTable"></table></div>
-<p class="small muted">Yearly volatility and Sharpe from daily returns over €STR. The record column shows whether a year contains backtest, reconstructed or live sessions.</p>
+<div id="toBox" hidden>
+<h2>Turnover</h2>
+<p>One-way turnover: half the sum of the absolute changes in weights each day, after letting the weights drift with prices, added up over a year. 100% means that the whole sleeve is replaced once a year.</p>
+<div class="wrap"><table id="toTable"></table></div>
+<p class="small muted" id="toNote"></p>
+</div>
 
 <h2>Monthly returns (%)</h2>
 <div class="wrap"><table id="monTable"></table></div>

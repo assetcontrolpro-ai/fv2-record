@@ -57,7 +57,20 @@ async function pageOverview() {
     borderDash: k === 'estr' ? [4, 3] : [], pointRadius: 0, spanGaps: false, order: k === 'fv2' ? 0 : 1 }));
   const o1 = baseOpts('Index, 100 = 29/11/2019 (log scale)', true);
   o1.plugins.tooltip.callbacks.label = c => `${c.dataset.label}: ${c.parsed.y == null ? '–' : c.parsed.y.toFixed(1)}`;
-  new Chart($('navChart'), { type: 'line', data: { labels, datasets: ds }, options: o1, plugins: [freezeLine(st.freeze)] });
+  const navCh = new Chart($('navChart'), { type: 'line', data: { labels, datasets: ds }, options: o1, plugins: [freezeLine(st.freeze)] });
+  csv('data/indices.csv').then(ix => {   // indice au choix du lecteur, même base 100, même échelle
+    if (!ix || !ix.length) return;
+    const names_ = Object.keys(ix[0]).filter(k => k !== 'date'); if (!names_.length) return;
+    const byDate = Object.fromEntries(ix.map(r => [r.date, r]));
+    $('benchSel').innerHTML = '<option value="">none</option>' + names_.map(n => `<option value="${n}">${n}</option>`).join('');
+    $('benchPick').hidden = false;
+    $('benchSel').addEventListener('change', e => {
+      const n = e.target.value; navCh.data.datasets = navCh.data.datasets.filter(d => !d._bench);
+      if (n) { navCh.data.datasets.push({ _bench: true, label: n, data: labels.map(d => byDate[d] && byDate[d][n] != null && byDate[d][n] !== '' ? +byDate[d][n] : null), borderColor: css('--grey'), borderWidth: 1.4, pointRadius: 0, spanGaps: true, order: 2 }); $('benchSrc').hidden = false; }
+      else $('benchSrc').hidden = true;
+      navCh.update();
+    });
+  }).catch(() => {});
   // since the freeze
   const i0 = labels.indexOf(st.freeze);
   if (i0 >= 0) {
@@ -85,6 +98,21 @@ async function pageOverview() {
   const beh = st.behaviour || {};
   const rows = Object.keys(beh).filter(k => beh[k]).map(k => { const y = beh[k]; return `<tr><td class="l">${k}</td><td>${num(y.beta)}</td><td>${num(y.correlation)}</td><td>${num(y.information_ratio)}</td><td>${pct(y.up_capture, 0, false)}</td><td>${pct(y.down_capture, 0, false)}</td><td>${pct(y.fv2_avg_in_down_months, 2)}</td><td>${pct(y.fv2_positive_in_down_months, 0, false)}</td><td>${y.months}</td><td class="l">${y.start} to ${y.end}</td></tr>`; });
   $('behTable').innerHTML = `<tr><th class="l">Index, in EUR</th><th>FV2 beta</th><th>Correlation</th><th>Information ratio</th><th>Up capture</th><th>Down capture</th><th>FV2 in index down months</th><th>FV2 positive in those months</th><th>Months</th><th class="l">Window</th></tr>` + rows.join('');
+  const op = st.outperformance && st.outperformance.indices;
+  if (op && Object.keys(op).length) {
+    const ks = Object.keys(op), pt = x => (x > 0 ? '+' : '') + (x * 100).toFixed(1);
+    $('outTable').innerHTML = '<tr><th class="l">Index, in EUR</th><th>FV2, a year</th><th>Index, a year</th><th>Gap, points a year</th><th class="l">Window</th></tr>' +
+      ks.map(k => { const o = op[k]; return `<tr><td class="l">${k}</td><td>${pct(o.fv2_annual, 1)}</td><td>${pct(o.index_annual, 1)}</td><td class="${o.gap_annual < 0 ? 'neg' : 'pos'}">${pt(o.gap_annual)}</td><td class="l muted">${fdate(o.start)} to ${fdate(o.end)}</td></tr>`; }).join('');
+    const yrs = [...new Set(ks.flatMap(k => op[k].years.map(y => y.year)))].sort();
+    $('outYears').innerHTML = `<tr><th class="l">Index</th>${yrs.map(y => `<th>${y}</th>`).join('')}</tr>` +
+      ks.map(k => { const by = Object.fromEntries(op[k].years.map(y => [y.year, y])); return `<tr><td class="l">${k}</td>${yrs.map(y => by[y] ? `<td class="${by[y].gap < 0 ? 'neg' : 'pos'}">${pt(by[y].gap)}${by[y].partial ? '*' : ''}</td>` : '<td>–</td>').join('')}</tr>`; }).join('');
+    $('outNote').textContent = `${st.outperformance.source}. * part of a year (first and current year). Backtest before 13/11/2026, shadow record after.`;
+    $('outBox').hidden = false;
+  }
+  const sh0 = x => x == null ? '–' : Math.round(x * 100) + '%';
+  const ah = Object.entries(beh).filter(([k, v]) => v && v.ahead_months != null);
+  if (ah.length) $('aheadTable').innerHTML = '<tr><th class="l">Index, in EUR</th><th>Months ahead</th><th>Ahead in up months</th><th>Ahead in down months</th><th>Rolling 12 months ahead</th><th>Rolling 3 years ahead</th></tr>' +
+    ah.map(([k, v]) => `<tr><td class="l">${k}</td><td>${sh0(v.ahead_months)}</td><td>${sh0(v.ahead_in_up_months)}</td><td>${sh0(v.ahead_in_down_months)}</td><td>${sh0(v.ahead_rolling_12m)}</td><td>${sh0(v.ahead_rolling_36m)}</td></tr>`).join('');
   const fe = st.factor_exposure && st.factor_exposure.windows;
   if (fe && fe.length) {
     const w0 = fe[0], w1 = fe[1], by1 = w1 ? Object.fromEntries(w1.factors.map(f => [f.key, f])) : {};
