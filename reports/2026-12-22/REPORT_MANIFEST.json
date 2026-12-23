@@ -1,0 +1,17 @@
+{
+ "repo": "assetcontrolpro-ai/fv2-pit-universes",
+ "branch": "fv2-daily-reports",
+ "mode": "main",
+ "asof": "2026-12-22",
+ "verdict": "P1B_ÉCHEC (code 1)",
+ "created_utc": "2026-12-23T05:37:26Z",
+ "algorithm": "sha256",
+ "files": {
+  "LATEST.md": "2fa09f414008bfd372d8fa083c39a558beade4c5f2738b700bd67ec4f504028b",
+  "reports/2026-12-22/CHAIN_CHECK.json": "23320740a9afbe20c839ae414c0d03c1d5d14219864efe19e1219284de1e2e74",
+  "reports/2026-12-22/DAILY_STATE.json": "5426feeb77c45adc5ca30277a7c5dee732ba591ff57b3b9d7cb363a8ea3fd935",
+  "reports/2026-12-22/FAILURE.md": "5c13b52f4dce381937708b784084e2471ae94a3e73f5a33aa2549184ab5b9012",
+  "reports/2026-12-22/P1_SUMMARY.json": "70304d2b1e4686de142805e66e643998d84f1e711bde3c3a27a98ecb50f312d4"
+ },
+ "verify": "sha256 de chaque fichier = valeur ci-dessous ; puis ots verify <manifeste>.ots ou opentimestamps.org"
+}
