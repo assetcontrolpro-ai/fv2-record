@@ -3,7 +3,7 @@
  "mode": "public",
  "asof": "2026-12-22",
  "status": "FAILED",
- "created_utc": "2026-12-23T05:37:44Z",
+ "created_utc": "2026-12-23T21:15:13Z",
  "algorithm": "sha256",
  "files": {
   ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -12,7 +12,7 @@
   "assets/app.js": "8f71c5778c3e6f504309a9f3a91ab3ffd08c46ea006ab0ca82ab1c1428464731",
   "assets/style.css": "aed445f6547beea8efcc5ecb04b8dfedd4dd0b0d5eec75f646c4318ede488f93",
   "assets/trades.json": "d3a3bfe91df212fc44724838663d67745d38fc06a89c76b95f87703cf28164ec",
-  "data/journal.csv": "2282e0384c29156a7a592e917caff32e8449bfaf3920510112e5f6977c3845c3",
+  "data/journal.csv": "9bf755a6a82f831ce30b1ee8df8b1206b458ac47ed4c3b3c4c5c59cd40001f8c",
   "engines/FROZEN_ENGINES_SHA256.json": "9f164b12fb8759c46870dd76ba241580f1f79e13d2916878b65a69b1099e1337",
   "index.html": "a2330e3639ccdc39ff9adaee48760b5f33c4845e22dce4ec684b813150f20902",
   "method.html": "368f1be2d069a830497a3851e7423eb5acc6bd747f97c51686961d79a4109aa5",

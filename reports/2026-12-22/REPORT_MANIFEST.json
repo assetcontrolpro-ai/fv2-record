@@ -4,14 +4,15 @@
  "mode": "main",
  "asof": "2026-12-22",
  "verdict": "P1B_ÉCHEC (code 1)",
- "created_utc": "2026-12-23T05:37:26Z",
+ "created_utc": "2026-12-23T21:14:59Z",
  "algorithm": "sha256",
  "files": {
-  "LATEST.md": "2fa09f414008bfd372d8fa083c39a558beade4c5f2738b700bd67ec4f504028b",
+  "LATEST.md": "6bc0c146b2cfc038e901114f40e7f51efd7b99ab7f7f3ddeb944d135e36ab6ea",
   "reports/2026-12-22/CHAIN_CHECK.json": "23320740a9afbe20c839ae414c0d03c1d5d14219864efe19e1219284de1e2e74",
-  "reports/2026-12-22/DAILY_STATE.json": "5426feeb77c45adc5ca30277a7c5dee732ba591ff57b3b9d7cb363a8ea3fd935",
-  "reports/2026-12-22/FAILURE.md": "5c13b52f4dce381937708b784084e2471ae94a3e73f5a33aa2549184ab5b9012",
-  "reports/2026-12-22/P1_SUMMARY.json": "70304d2b1e4686de142805e66e643998d84f1e711bde3c3a27a98ecb50f312d4"
+  "reports/2026-12-22/DAILY_STATE.json": "311f0e4730c6667547dab18c6a95dab9d38a1c63498e66d61484d7fa2591bf0d",
+  "reports/2026-12-22/FAILURE.md": "ca732a1a943e3a8c37d38d049d2c0b118c500de6fd5a50658c2e6c1eada19b71",
+  "reports/2026-12-22/P1B_REPORT.json": "67c1502da37e0854325e9387f21bf8f2cc0a525836b4203978d1e4179fe77b3f",
+  "reports/2026-12-22/P1_SUMMARY.json": "0afedd9163d604b193408560764ec82dd3fcd290bad4af889f746a67a6e72f7e"
  },
  "verify": "sha256 de chaque fichier = valeur ci-dessous ; puis ots verify <manifeste>.ots ou opentimestamps.org"
 }
