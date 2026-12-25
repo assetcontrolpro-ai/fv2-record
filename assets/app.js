@@ -58,7 +58,8 @@ async function pageOverview() {
   const o1 = baseOpts('Index, 100 = 29/11/2019 (log scale)', true);
   o1.plugins.tooltip.callbacks.label = c => `${c.dataset.label}: ${c.parsed.y == null ? '–' : c.parsed.y.toFixed(1)}`;
   const navCh = new Chart($('navChart'), { type: 'line', data: { labels, datasets: ds }, options: o1, plugins: [freezeLine(st.freeze)] });
-  csv('data/indices.csv').then(ix => {   // indice au choix du lecteur, même base 100, même échelle
+  const ixP = csv('data/indices.csv').catch(() => null);   // indices (ETF Yahoo, EUR), partagés par les deux graphiques
+  ixP.then(ix => {   // indice au choix du lecteur, même base 100, même échelle
     if (!ix || !ix.length) return;
     const names_ = Object.keys(ix[0]).filter(k => k !== 'date'); if (!names_.length) return;
     const byDate = Object.fromEntries(ix.map(r => [r.date, r]));
@@ -78,10 +79,27 @@ async function pageOverview() {
     const o2 = baseOpts('Index, 100 = 13/11/2026');
     o2.scales.x.ticks.callback = function (v) { const l = this.getLabelForValue(v); return l ? l.slice(8, 10) + '/' + l.slice(5, 7) : l; };
     o2.plugins.tooltip.callbacks.afterLabel = c => c.datasetIndex === 0 ? (sub[c.dataIndex].phase === 'LIVE' ? 'published before the next session' : sub[c.dataIndex].phase === 'RECONSTRUCTED' ? 'booked after the session' : '') : '';
-    new Chart($('liveChart'), { type: 'line', data: { labels: sub.map(r => r.date), datasets: [
+    const liveCh = new Chart($('liveChart'), { type: 'line', data: { labels: sub.map(r => r.date), datasets: [
       { label: 'FV2 (filled dot = published live)', data: sub.map(r => r.fv2 / f0 * 100), borderColor: css('--accent'), borderWidth: 2,
         pointRadius: 3.5, pointBackgroundColor: sub.map(r => r.phase === 'LIVE' ? css('--accent') : css('--bg')), pointBorderColor: css('--accent') },
       { label: '€STR', data: sub.map(r => r.estr / e0 * 100), borderColor: css('--grey2'), borderDash: [4, 3], borderWidth: 1.2, pointRadius: 0 }] }, options: o2 });
+    ixP.then(ix => {   // même indice au choix, rebasé à 100 au gel (première cote disponible à partir du gel)
+      if (!ix || !ix.length) return;
+      const names_ = Object.keys(ix[0]).filter(k => k !== 'date'); if (!names_.length) return;
+      const byDate = Object.fromEntries(ix.map(r => [r.date, r])), dates = sub.map(r => r.date);
+      const val = (d, n) => byDate[d] && byDate[d][n] != null && byDate[d][n] !== '' ? +byDate[d][n] : null;
+      const series = n => { const b0 = dates.map(d => val(d, n)).find(v => v != null); return b0 ? dates.map(d => { const v = val(d, n); return v == null ? null : v / b0 * 100; }) : null; };
+      const sel = $('liveSel'); sel.innerHTML = '<option value="">none</option>' + names_.map(n => `<option value="${n}">${n}</option>`).join('');
+      const show = n => {
+        liveCh.data.datasets = liveCh.data.datasets.filter(d => !d._bench);
+        const s = n ? series(n) : null;
+        if (s) liveCh.data.datasets.push({ _bench: true, label: n, data: s, borderColor: css('--grey'), borderWidth: 1.4, pointRadius: 0, spanGaps: true, order: 2 });
+        $('liveSrc').hidden = !s; liveCh.update();
+      };
+      sel.addEventListener('change', e => show(e.target.value));
+      const def = names_.includes('MSCI World') ? 'MSCI World' : names_[0]; sel.value = def; show(def);
+      $('livePick').hidden = false;
+    });
   }
   // exposure
   if (ex.length) {

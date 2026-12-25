@@ -11,8 +11,9 @@
 
 <div class="group">Live record · rules frozen on 13/11/2026</div>
 <div class="cards" id="live"></div>
+<p class="small" id="livePick" hidden><label for="liveSel">Compare with an index:</label> <select id="liveSel"><option value="">none</option></select></p>
 <div class="chart short"><canvas id="liveChart" aria-label="FV2 since the freeze"></canvas></div>
-<p class="src">A filled dot is a session whose value was published before the next session. A hollow dot was booked after the session, for example the sessions between the freeze and the start of daily publication.</p>
+<p class="src">A filled dot is a session whose value was published before the next session. A hollow dot was booked after the session, for example the sessions between the freeze and the start of daily publication.<span id="liveSrc" hidden> Index: matching ETF with dividends reinvested, in EUR, from Yahoo Finance, 100 on the freeze date.</span></p>
 
 <div class="group">Backtest · 02/12/2019 to 13/11/2026</div>
 <div class="cards" id="bt"></div>
