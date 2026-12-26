@@ -38,26 +38,31 @@ const freezeLine = (label) => ({
 });
 
 async function pageOverview() {
-  const [st, nav, ex, mon, jr] = await Promise.all([json('data/stats.json'), csv('data/nav.csv'), csv('data/exposure.csv'), csv('data/monthly.csv'), csv('data/journal.csv')]);
+  const [st, nav, ex, mon, jr, ro, vj, nv] = await Promise.all([json('data/stats.json'), csv('data/nav.csv'), csv('data/exposure.csv'), csv('data/monthly.csv'),
+    csv('data/journal.csv'), csv('data/rolling.csv'), json('data/versions.json').catch(() => null), csv('data/nav_versions.csv').catch(() => [])]);
   if (!st) { $('status').textContent = 'Data not available.'; return; }
-  const w = st.windows, b = w.backtest, sf = w.since_freeze, lv = w.live;
   const lastRun = jr.length ? jr[jr.length - 1] : null;
   $('status').innerHTML = `<span>Data as of ${fdate(st.as_of)}</span><span>Rules frozen ${fdate(st.freeze)}</span><span>First live session ${fdate(st.first_live_session)}</span>` +
     (lastRun ? `<span>Last run: ${lastRun.status.toLowerCase()}, published ${lastRun.published_utc} UTC</span>` : '');
-  $('live').innerHTML = card('Since the freeze', pct(sf && sf.cumulative, 2), `${sf ? sf.sessions : 0} sessions · €STR ${pct(sf && sf.cash_cumulative, 2)}`) +
-    card('Since the first live session', lv ? pct(lv.cumulative, 2) : '–', lv ? `${lv.sessions} sessions from ${fdate(st.first_live_session)}` : 'no live session yet') +
-    card('Drawdown since the freeze', pct(sf && sf.max_drawdown, 2, false), `current ${pct(sf && sf.current_drawdown, 2, false)}`) +
-    card('Equities / JAAA / cash', st.exposure_latest ? `${Math.round(st.exposure_latest.equities * 100)} / ${Math.round(st.exposure_latest.jaaa * 100)} / ${Math.round(st.exposure_latest.cash * 100)}` : '–', `% of NAV on ${fdate(st.exposure_latest && st.exposure_latest.date)}`);
-  $('bt').innerHTML = card('Annualised return', pct(b.annualised, 1), `${fdate(b.start)} to ${fdate(b.end)}`) + card('Volatility', pct(b.volatility, 1, false), 'monthly returns') +
-    card('Sharpe over €STR', num(b.sharpe), 'monthly') + card('Maximum drawdown', pct(b.max_drawdown, 2, false), '') + card('Positive months', Math.round(b.positive_months * 100) + '%', `worst month ${pct(b.worst_month, 2)}`);
-  // NAV chart
-  const labels = nav.map(r => r.date), cols = Object.keys(nav[0]).filter(k => !['date', 'phase', 'fv2_calm_short_variant'].includes(k));
-  const color = { fv2: css('--accent'), estr: css('--grey2') }, names = { fv2: 'FV2', estr: '€STR' };
-  const ds = cols.map(k => ({ label: names[k] || k, data: nav.map(r => r[k]), borderColor: color[k] || css('--grey'), borderWidth: k === 'fv2' ? 2 : 1.2,
-    borderDash: k === 'estr' ? [4, 3] : [], pointRadius: 0, spanGaps: false, order: k === 'fv2' ? 0 : 1 }));
+  // versions (25/12/2026) : le modèle tel qu'il tourne par défaut, versions avec levier au choix du lecteur
+  const labels = nav.map(r => r.date), phaseOf = Object.fromEntries(nav.map(r => [r.date, r.phase]));
+  const monPhase = Object.fromEntries(mon.map(r => [r.month, r.phase]));
+  const V = { x100: { key: 'x100', leverage: 1, label: '×1', windows: st.windows, annual: st.annual, drawdowns: st.drawdowns || [], behaviour: st.behaviour || {},
+    outperformance: st.outperformance, monthly: mon.map(r => ({ month: r.month, ret: r.return, phase: r.phase })), rolling: ro, nav: nav.map(r => r.fv2) } };
+  if (vj && vj.versions && nv.length) {
+    const byD = Object.fromEntries(nv.map(r => [r.date, r]));
+    vj.versions.forEach(v => { V[v.key] = Object.assign({}, v, { monthly: v.monthly.map(m => ({ month: m.month, ret: m.ret, phase: monPhase[m.month] || 'BACKTEST' })),
+      nav: labels.map(d => byD[d] && byD[d][v.key] != null ? +byD[d][v.key] : null) }); });
+    $('verSel').innerHTML = Object.values(V).map(v => `<option value="${v.key}">${v.leverage === 1 ? 'FV2 as run, unlevered (default)' : `Illustrative, every position ${v.label} (borrowing at €STR + 0.5%)`}</option>`).join('');
+    $('verPick').hidden = false;
+  }
+  // graphiques créés une fois, données remplacées à chaque changement de version
+  const color = { fv2: css('--accent'), estr: css('--grey2') };
   const o1 = baseOpts('Index, 100 = 29/11/2019 (log scale)', true);
   o1.plugins.tooltip.callbacks.label = c => `${c.dataset.label}: ${c.parsed.y == null ? '–' : c.parsed.y.toFixed(1)}`;
-  const navCh = new Chart($('navChart'), { type: 'line', data: { labels, datasets: ds }, options: o1, plugins: [freezeLine(st.freeze)] });
+  const navCh = new Chart($('navChart'), { type: 'line', data: { labels, datasets: [
+    { label: 'FV2', data: V.x100.nav, borderColor: color.fv2, borderWidth: 2, pointRadius: 0, order: 0 },
+    { label: '€STR', data: nav.map(r => r.estr), borderColor: color.estr, borderWidth: 1.2, borderDash: [4, 3], pointRadius: 0, order: 1 }] }, options: o1, plugins: [freezeLine(st.freeze)] });
   const ixP = csv('data/indices.csv').catch(() => null);   // indices (ETF Yahoo, EUR), partagés par les deux graphiques
   ixP.then(ix => {   // indice au choix du lecteur, même base 100, même échelle
     if (!ix || !ix.length) return;
@@ -72,15 +77,14 @@ async function pageOverview() {
       navCh.update();
     });
   }).catch(() => {});
-  // since the freeze
-  const i0 = labels.indexOf(st.freeze);
+  const i0 = labels.indexOf(st.freeze); let liveCh = null;
+  const sub = i0 >= 0 ? nav.slice(i0) : [];
   if (i0 >= 0) {
-    const sub = nav.slice(i0), f0 = sub[0].fv2, e0 = sub[0].estr;
-    const o2 = baseOpts('Index, 100 = 13/11/2026');
+    const e0 = sub[0].estr, o2 = baseOpts('Index, 100 = 13/11/2026');
     o2.scales.x.ticks.callback = function (v) { const l = this.getLabelForValue(v); return l ? l.slice(8, 10) + '/' + l.slice(5, 7) : l; };
     o2.plugins.tooltip.callbacks.afterLabel = c => c.datasetIndex === 0 ? (sub[c.dataIndex].phase === 'LIVE' ? 'published before the next session' : sub[c.dataIndex].phase === 'RECONSTRUCTED' ? 'booked after the session' : '') : '';
-    const liveCh = new Chart($('liveChart'), { type: 'line', data: { labels: sub.map(r => r.date), datasets: [
-      { label: 'FV2 (filled dot = published live)', data: sub.map(r => r.fv2 / f0 * 100), borderColor: css('--accent'), borderWidth: 2,
+    liveCh = new Chart($('liveChart'), { type: 'line', data: { labels: sub.map(r => r.date), datasets: [
+      { label: 'FV2 (filled dot = published live)', data: [], borderColor: css('--accent'), borderWidth: 2,
         pointRadius: 3.5, pointBackgroundColor: sub.map(r => r.phase === 'LIVE' ? css('--accent') : css('--bg')), pointBorderColor: css('--accent') },
       { label: '€STR', data: sub.map(r => r.estr / e0 * 100), borderColor: css('--grey2'), borderDash: [4, 3], borderWidth: 1.2, pointRadius: 0 }] }, options: o2 });
     ixP.then(ix => {   // même indice au choix, rebasé à 100 au gel (première cote disponible à partir du gel)
@@ -101,6 +105,75 @@ async function pageOverview() {
       $('livePick').hidden = false;
     });
   }
+  const roll = {};
+  if (ro.length) {
+    const mk = (id, yt, fmt) => { const o = baseOpts(yt); o.plugins.legend.display = false; o.plugins.tooltip.callbacks.label = c => fmt(c.parsed.y);
+      return new Chart($(id), { type: 'line', data: { labels: ro.map(r => r.month), datasets: [{ data: [], borderColor: css('--accent'), borderWidth: 2, pointRadius: 0 }] }, options: o }); };
+    roll.ret = mk('rollRet', '%', v => v.toFixed(1) + '%'); roll.sh = mk('rollSharpe', 'Sharpe', v => v.toFixed(2));
+  }
+  const paint = key => {
+    const v = V[key] || V.x100, lev = v.leverage !== 1;
+    const w = v.windows, b = w.backtest, sf = w.since_freeze, lv = w.live, xp = v.exposure;
+    $('verBanner').hidden = !lev;
+    if (lev) $('verBanner').innerHTML = `<b>Illustrative version: every position ${v.label}.</b> Same holdings and same decisions as FV2, every weight ${v.leverage} times larger; the extra exposure is financed first by the cash the model holds, then borrowed at €STR + 0.5% a year. It is computed from the FV2 record, not run with orders. ` +
+      `Average invested share ${pct(xp.invested_average, 0, false)} of NAV, at most ${pct(xp.invested_max, 0, false)}; borrowing ${pct(xp.borrowed_average, 1, false)} of NAV on average, at most ${pct(xp.borrowed_max, 0, false)}, on ${pct(xp.borrowed_share_of_sessions, 0, false)} of sessions. ` +
+      `The Sharpe ratio is unchanged; returns, drawdowns and the worst month grow with the leverage. Invested share, allocation, attribution, factor exposure, turnover, composition and trades below are those of FV2 as run.`;
+    $('live').innerHTML = card('Since the freeze', pct(sf && sf.cumulative, 2), `${sf ? sf.sessions : 0} sessions · €STR ${pct(sf && sf.cash_cumulative, 2)}`) +
+      card('Since the first live session', lv ? pct(lv.cumulative, 2) : '–', lv ? `${lv.sessions} sessions from ${fdate(st.first_live_session)}` : 'no live session yet') +
+      card('Drawdown since the freeze', pct(sf && sf.max_drawdown, 2, false), `current ${pct(sf && sf.current_drawdown, 2, false)}`) +
+      (lev ? card('Invested / borrowed', `${Math.round(xp.invested_average * 100)}% / ${(xp.borrowed_average * 100).toFixed(1)}%`, `average, % of NAV · max ${Math.round(xp.invested_max * 100)}% / ${Math.round(xp.borrowed_max * 100)}%`)
+        : card('Equities / JAAA / cash', st.exposure_latest ? `${Math.round(st.exposure_latest.equities * 100)} / ${Math.round(st.exposure_latest.jaaa * 100)} / ${Math.round(st.exposure_latest.cash * 100)}` : '–', `% of NAV on ${fdate(st.exposure_latest && st.exposure_latest.date)}`));
+    $('bt').innerHTML = card('Annualised return', pct(b.annualised, 1), `${fdate(b.start)} to ${fdate(b.end)}`) + card('Volatility', pct(b.volatility, 1, false), 'monthly returns') +
+      card('Sharpe over €STR', num(b.sharpe), 'monthly') + card('Maximum drawdown', pct(b.max_drawdown, 2, false), '') + card('Positive months', Math.round(b.positive_months * 100) + '%', `worst month ${pct(b.worst_month, 2)}`);
+    $('btGroup').textContent = `Backtest · 02/12/2019 to 13/11/2026${lev ? ` · illustrative ${v.label}` : ''}`;
+    const nm = lev ? `FV2 ${v.label}` : 'FV2';
+    navCh.data.datasets[0].data = v.nav; navCh.data.datasets[0].label = nm; navCh.update();
+    if (liveCh) { const s0 = v.nav[i0]; liveCh.data.datasets[0].data = v.nav.slice(i0).map(x => x == null ? null : x / s0 * 100); liveCh.data.datasets[0].label = `${nm} (filled dot = published live)`; liveCh.update(); }
+    if (roll.ret) {
+      const byM = Object.fromEntries(v.rolling.map(r => [r.month, r]));
+      roll.ret.data.datasets[0].data = ro.map(r => byM[r.month] ? byM[r.month].return_12m * 100 : null); roll.ret.update();
+      roll.sh.data.datasets[0].data = ro.map(r => byM[r.month] ? byM[r.month].sharpe_12m : null); roll.sh.update();
+    }
+    const dd = v.drawdowns || [];
+    if (dd.length) $('ddTable').innerHTML = '<tr><th>#</th><th class="l">Peak</th><th class="l">Trough</th><th class="l">Back to the peak</th><th>Depth</th><th>Days down</th><th>Days to recover</th></tr>' +
+      dd.map((d, i) => `<tr><td>${i + 1}</td><td class="l">${fdate(d.peak)}</td><td class="l">${fdate(d.trough)}</td><td class="l">${d.recovery ? fdate(d.recovery) : 'not yet'}</td><td class="neg">${pct(d.depth, 2, false)}</td><td>${d.days_to_trough}</td><td>${d.days_to_recover == null ? '–' : d.days_to_recover}</td></tr>`).join('');
+    if (ro.length || dd.length) $('riskSec').hidden = false;
+    // comportement face aux marchés
+    const beh = v.behaviour || {};
+    const rows = Object.keys(beh).filter(k => beh[k]).map(k => { const y = beh[k]; return `<tr><td class="l">${k}</td><td>${num(y.beta)}</td><td>${num(y.correlation)}</td><td>${num(y.information_ratio)}</td><td>${pct(y.up_capture, 0, false)}</td><td>${pct(y.down_capture, 0, false)}</td><td>${pct(y.fv2_avg_in_down_months, 2)}</td><td>${pct(y.fv2_positive_in_down_months, 0, false)}</td><td>${y.months}</td><td class="l">${y.start} to ${y.end}</td></tr>`; });
+    $('behTable').innerHTML = `<tr><th class="l">Index, in EUR</th><th>${nm} beta</th><th>Correlation</th><th>Information ratio</th><th>Up capture</th><th>Down capture</th><th>${nm} in index down months</th><th>Positive in those months</th><th>Months</th><th class="l">Window</th></tr>` + rows.join('');
+    const sp = beh['S&P 500'];
+    $('behNote').textContent = sp ? `In the ${sp.down_months} months when the S&P 500 fell in EUR, ${nm} averaged ${pct(sp.fv2_avg_in_down_months, 2)} and was positive in ${pct(sp.fv2_positive_in_down_months, 0, false)} of them. Monthly returns, dividends reinvested, over each index's own window.` : '';
+    const op = v.outperformance && v.outperformance.indices;
+    if (op && Object.keys(op).length) {
+      const ks = Object.keys(op), pt = x => (x > 0 ? '+' : '') + (x * 100).toFixed(1);
+      $('outTable').innerHTML = `<tr><th class="l">Index, in EUR</th><th>${nm}, a year</th><th>Index, a year</th><th>Gap, points a year</th><th class="l">Window</th></tr>` +
+        ks.map(k => { const o = op[k]; return `<tr><td class="l">${k}</td><td>${pct(o.fv2_annual, 1)}</td><td>${pct(o.index_annual, 1)}</td><td class="${o.gap_annual < 0 ? 'neg' : 'pos'}">${pt(o.gap_annual)}</td><td class="l muted">${fdate(o.start)} to ${fdate(o.end)}</td></tr>`; }).join('');
+      const yrs = [...new Set(ks.flatMap(k => op[k].years.map(y => y.year)))].sort();
+      $('outYears').innerHTML = `<tr><th class="l">Index</th>${yrs.map(y => `<th>${y}</th>`).join('')}</tr>` +
+        ks.map(k => { const by = Object.fromEntries(op[k].years.map(y => [y.year, y])); return `<tr><td class="l">${k}</td>${yrs.map(y => by[y] ? `<td class="${by[y].gap < 0 ? 'neg' : 'pos'}">${pt(by[y].gap)}${by[y].partial ? '*' : ''}</td>` : '<td>–</td>').join('')}</tr>`; }).join('');
+      $('outNote').textContent = `${v.outperformance.source}. * part of a year (first and current year). Backtest before 13/11/2026, shadow record after.`;
+      $('outBox').hidden = false;
+    }
+    const sh0 = x => x == null ? '–' : Math.round(x * 100) + '%';
+    const ah = Object.entries(beh).filter(([k, x]) => x && x.ahead_months != null);
+    if (ah.length) $('aheadTable').innerHTML = '<tr><th class="l">Index, in EUR</th><th>Months ahead</th><th>Ahead in up months</th><th>Ahead in down months</th><th>Rolling 12 months ahead</th><th>Rolling 3 years ahead</th></tr>' +
+      ah.map(([k, x]) => `<tr><td class="l">${k}</td><td>${sh0(x.ahead_months)}</td><td>${sh0(x.ahead_in_up_months)}</td><td>${sh0(x.ahead_in_down_months)}</td><td>${sh0(x.ahead_rolling_12m)}</td><td>${sh0(x.ahead_rolling_36m)}</td></tr>`).join('');
+    // années civiles et mois
+    $('annTable').innerHTML = `<tr><th class="l">Year</th><th>${nm}</th><th>Volatility</th><th>Sharpe</th><th>Max drawdown</th><th class="l">Record</th></tr>` +
+      v.annual.map(r => `<tr><td class="l">${r.year}${r.year === +st.as_of.slice(0, 4) ? ' to ' + fdate(r.end).slice(0, 5) : ''}</td><td class="${r.fv2 < 0 ? 'neg' : ''}"><b>${pct(r.fv2)}</b></td><td>${pct(r.volatility, 1, false)}</td><td>${num(r.sharpe_daily)}</td><td>${pct(r.max_drawdown, 1, false)}</td><td class="l">${r.phases.map(p => `<span class="tag ${p === 'LIVE' ? 'live' : ''}">${p.toLowerCase()}</span>`).join(' ')}</td></tr>`).join('');
+    const by = {}; v.monthly.forEach(r => { const [y, m] = r.month.split('-'); (by[y] = by[y] || {})[+m] = r; });
+    const mn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    $('monTable').innerHTML = `<tr><th class="l">Year</th>${mn.map(m => `<th>${m}</th>`).join('')}</tr>` + Object.keys(by).sort().map(y => `<tr><td class="l">${y}</td>${mn.map((_, i) => { const r = by[y][i + 1]; return r ? `<td class="${r.ret < 0 ? 'neg' : ''}" title="${(r.phase || '').toLowerCase()}">${(r.ret * 100).toFixed(1)}${r.phase === 'LIVE' ? '*' : ''}</td>` : '<td></td>'; }).join('')}</tr>`).join('');
+    $('monTitle').textContent = `Monthly returns (%)${lev ? `, illustrative ${v.label}` : ''}`;
+  };
+  const want = new URLSearchParams(location.search).get('version');
+  const start = V[want] ? want : 'x100';
+  if (!$('verPick').hidden) {
+    $('verSel').value = start;
+    $('verSel').addEventListener('change', e => { paint(e.target.value); const u = new URL(location.href); if (e.target.value === 'x100') u.searchParams.delete('version'); else u.searchParams.set('version', e.target.value); history.replaceState(null, '', u); });
+  }
+  paint(start);
   // exposure
   if (ex.length) {
     const o3 = baseOpts('% of NAV'); o3.scales.y.stacked = true; o3.scales.y.max = 100; o3.scales.y.min = 0;
@@ -112,25 +185,6 @@ async function pageOverview() {
   // allocation (published one month after the session)
   const al = await json('data/allocation.json');
   if (al) renderAllocation(al); else { $('snap').style.display = 'none'; $('allocChart').parentElement.style.display = 'none'; }
-  // behaviour
-  const beh = st.behaviour || {};
-  const rows = Object.keys(beh).filter(k => beh[k]).map(k => { const y = beh[k]; return `<tr><td class="l">${k}</td><td>${num(y.beta)}</td><td>${num(y.correlation)}</td><td>${num(y.information_ratio)}</td><td>${pct(y.up_capture, 0, false)}</td><td>${pct(y.down_capture, 0, false)}</td><td>${pct(y.fv2_avg_in_down_months, 2)}</td><td>${pct(y.fv2_positive_in_down_months, 0, false)}</td><td>${y.months}</td><td class="l">${y.start} to ${y.end}</td></tr>`; });
-  $('behTable').innerHTML = `<tr><th class="l">Index, in EUR</th><th>FV2 beta</th><th>Correlation</th><th>Information ratio</th><th>Up capture</th><th>Down capture</th><th>FV2 in index down months</th><th>FV2 positive in those months</th><th>Months</th><th class="l">Window</th></tr>` + rows.join('');
-  const op = st.outperformance && st.outperformance.indices;
-  if (op && Object.keys(op).length) {
-    const ks = Object.keys(op), pt = x => (x > 0 ? '+' : '') + (x * 100).toFixed(1);
-    $('outTable').innerHTML = '<tr><th class="l">Index, in EUR</th><th>FV2, a year</th><th>Index, a year</th><th>Gap, points a year</th><th class="l">Window</th></tr>' +
-      ks.map(k => { const o = op[k]; return `<tr><td class="l">${k}</td><td>${pct(o.fv2_annual, 1)}</td><td>${pct(o.index_annual, 1)}</td><td class="${o.gap_annual < 0 ? 'neg' : 'pos'}">${pt(o.gap_annual)}</td><td class="l muted">${fdate(o.start)} to ${fdate(o.end)}</td></tr>`; }).join('');
-    const yrs = [...new Set(ks.flatMap(k => op[k].years.map(y => y.year)))].sort();
-    $('outYears').innerHTML = `<tr><th class="l">Index</th>${yrs.map(y => `<th>${y}</th>`).join('')}</tr>` +
-      ks.map(k => { const by = Object.fromEntries(op[k].years.map(y => [y.year, y])); return `<tr><td class="l">${k}</td>${yrs.map(y => by[y] ? `<td class="${by[y].gap < 0 ? 'neg' : 'pos'}">${pt(by[y].gap)}${by[y].partial ? '*' : ''}</td>` : '<td>–</td>').join('')}</tr>`; }).join('');
-    $('outNote').textContent = `${st.outperformance.source}. * part of a year (first and current year). Backtest before 13/11/2026, shadow record after.`;
-    $('outBox').hidden = false;
-  }
-  const sh0 = x => x == null ? '–' : Math.round(x * 100) + '%';
-  const ah = Object.entries(beh).filter(([k, v]) => v && v.ahead_months != null);
-  if (ah.length) $('aheadTable').innerHTML = '<tr><th class="l">Index, in EUR</th><th>Months ahead</th><th>Ahead in up months</th><th>Ahead in down months</th><th>Rolling 12 months ahead</th><th>Rolling 3 years ahead</th></tr>' +
-    ah.map(([k, v]) => `<tr><td class="l">${k}</td><td>${sh0(v.ahead_months)}</td><td>${sh0(v.ahead_in_up_months)}</td><td>${sh0(v.ahead_in_down_months)}</td><td>${sh0(v.ahead_rolling_12m)}</td><td>${sh0(v.ahead_rolling_36m)}</td></tr>`).join('');
   const fe = st.factor_exposure && st.factor_exposure.windows;
   if (fe && fe.length) {
     const w0 = fe[0], w1 = fe[1], by1 = w1 ? Object.fromEntries(w1.factors.map(f => [f.key, f])) : {};
@@ -139,21 +193,10 @@ async function pageOverview() {
       w0.factors.map(f => { const g = by1[f.key]; return `<tr><td class="l">${f.label}</td><td class="l muted">${f.definition}</td><td>${num(f.beta)}</td><td>${tc(f.t)}</td>${w1 ? `<td>${g ? num(g.beta) : '–'}</td><td>${g ? tc(g.t) : '–'}</td>` : ''}</tr>`; }).join('') +
       `<tr><td class="l">Alpha, a year</td><td class="l muted">return not explained by the factors</td><td>${pct(w0.alpha_annual, 1)}</td><td>${tc(w0.alpha_t)}</td>${w1 ? `<td>${pct(w1.alpha_annual, 1)}</td><td>${tc(w1.alpha_t)}</td>` : ''}</tr>` +
       `<tr><td class="l">R²</td><td class="l muted">share of weekly variance explained</td><td>${num(w0.r2)}</td><td></td>${w1 ? `<td>${num(w1.r2)}</td><td></td>` : ''}</tr>`;
-    $('facNote').textContent = `${w0.weeks} weeks from ${fdate(w0.start)} to ${fdate(w0.end)}${w1 ? `; last 3 years: ${w1.weeks} weeks` : ''}. Newey-West t-statistics. Backtest before 13/11/2026, shadow record after.`;
+    $('facNote').textContent = `${w0.weeks} weeks from ${fdate(w0.start)} to ${fdate(w0.end)}${w1 ? `; last 3 years: ${w1.weeks} weeks` : ''}. Newey-West t-statistics. Backtest before 13/11/2026, shadow record after. FV2 as run, unlevered.`;
     $('facBox').hidden = false;
   }
   renderAttribution(st);
-  renderRisk(st).catch(e => console.error(e));
-  const sp = beh['S&P 500'];
-  if (sp) $('behNote').textContent = `In the ${sp.down_months} months when the S&P 500 fell in EUR, FV2 averaged ${pct(sp.fv2_avg_in_down_months, 2)} and was positive in ${pct(sp.fv2_positive_in_down_months, 0, false)} of them. Monthly returns, dividends reinvested, over each index's own window.`;
-  // annual
-  const bk = [];
-  $('annTable').innerHTML = `<tr><th class="l">Year</th><th>FV2</th><th>Volatility</th><th>Sharpe</th><th>Max drawdown</th>${bk.map(k => `<th>${k}</th>`).join('')}<th class="l">Record</th></tr>` +
-    st.annual.map(r => `<tr><td class="l">${r.year}${r.year === +st.as_of.slice(0, 4) ? ' to ' + fdate(r.end).slice(0, 5) : ''}</td><td class="${r.fv2 < 0 ? 'neg' : ''}"><b>${pct(r.fv2)}</b></td><td>${pct(r.volatility, 1, false)}</td><td>${num(r.sharpe_daily)}</td><td>${pct(r.max_drawdown, 1, false)}</td>${bk.map(k => `<td class="${r[k] < 0 ? 'neg' : ''}">${pct(r[k])}</td>`).join('')}<td class="l">${r.phases.map(p => `<span class="tag ${p === 'LIVE' ? 'live' : ''}">${p.toLowerCase()}</span>`).join(' ')}</td></tr>`).join('');
-  // monthly grid
-  const by = {}; mon.forEach(r => { const [y, m] = r.month.split('-'); (by[y] = by[y] || {})[+m] = r; });
-  const mn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  $('monTable').innerHTML = `<tr><th class="l">Year</th>${mn.map(m => `<th>${m}</th>`).join('')}</tr>` + Object.keys(by).sort().map(y => `<tr><td class="l">${y}</td>${mn.map((_, i) => { const r = by[y][i + 1]; return r ? `<td class="${r.return < 0 ? 'neg' : ''}" title="${r.phase.toLowerCase()}">${(r.return * 100).toFixed(1)}${r.phase === 'LIVE' ? '*' : ''}</td>` : '<td></td>'; }).join('')}</tr>`).join('');
 }
 
 const valueLabels = (fmt) => ({
@@ -257,19 +300,6 @@ function renderAttribution(st) {
       (to.portfolio_layers_of_nav != null ? ` Portfolio layers (sleeve weights, invested share, JAAA): ${Math.round(to.portfolio_layers_of_nav * 100)}% of NAV a year.` : '');
     $('toBox').hidden = false;
   }
-}
-
-async function renderRisk(st) {
-  const ro = await csv('data/rolling.csv'), dd = st.drawdowns || [];
-  if (!ro.length && !dd.length) return;
-  if (ro.length) {
-    const mk = (id, k, scale, yt, fmt) => { const o = baseOpts(yt); o.plugins.legend.display = false; o.plugins.tooltip.callbacks.label = c => fmt(c.parsed.y);
-      new Chart($(id), { type: 'line', data: { labels: ro.map(r => r.month), datasets: [{ data: ro.map(r => r[k] * scale), borderColor: css('--accent'), borderWidth: 2, pointRadius: 0 }] }, options: o }); };
-    mk('rollRet', 'return_12m', 100, '%', v => v.toFixed(1) + '%'); mk('rollSharpe', 'sharpe_12m', 1, 'Sharpe', v => v.toFixed(2));
-  }
-  if (dd.length) $('ddTable').innerHTML = '<tr><th>#</th><th class="l">Peak</th><th class="l">Trough</th><th class="l">Back to the peak</th><th>Depth</th><th>Days down</th><th>Days to recover</th></tr>' +
-    dd.map((d, i) => `<tr><td>${i + 1}</td><td class="l">${fdate(d.peak)}</td><td class="l">${fdate(d.trough)}</td><td class="l">${d.recovery ? fdate(d.recovery) : 'not yet'}</td><td class="neg">${pct(d.depth, 2, false)}</td><td>${d.days_to_trough}</td><td>${d.days_to_recover == null ? '–' : d.days_to_recover}</td></tr>`).join('');
-  $('riskSec').hidden = false;
 }
 
 const COUNTRY = { US: 'United States', JP: 'Japan', IT: 'Italy', DE: 'Germany', NL: 'Netherlands', GR: 'Greece', ES: 'Spain', TW: 'Taiwan', AT: 'Austria', GB: 'United Kingdom',

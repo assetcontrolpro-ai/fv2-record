@@ -7,7 +7,9 @@
 <nav><a href="index.html">Record</a><a href="method.html">Method</a><a href="proofs.html">Proofs and log</a></nav></div></header>
 <main>
 <div class="strip" id="status">Loading…</div>
-<p class="lead">FV2 combines seven rule-based engines (stock selection in the US, Europe, Japan and Asia-Pacific, US sector ETFs and gold) and sets the invested share of NAV between 0 and 100% from a risk budget. In calm markets it also holds a short position in equity index futures worth 5% of NAV. There is no leverage. Uninvested capital earns €STR, with up to 15% of NAV in USD AAA CLOs.</p>
+<p class="small" id="verPick" hidden><label for="verSel">Version shown:</label> <select id="verSel"></select></p>
+<p class="note" id="verBanner" hidden></p>
+<p class="lead">FV2 combines seven rule-based engines (stock selection in the US, Europe, Japan and Asia-Pacific, US sector ETFs and gold) and sets the invested share of NAV between 0 and 100% from a risk budget. In calm markets it also holds a short position in equity index futures worth 5% of NAV. FV2 itself uses no leverage; the levered versions offered in the selector are illustrations. Uninvested capital earns €STR, with up to 15% of NAV in USD AAA CLOs.</p>
 
 <div class="group">Live record · rules frozen on 13/11/2026</div>
 <div class="cards" id="live"></div>
@@ -15,7 +17,7 @@
 <div class="chart short"><canvas id="liveChart" aria-label="FV2 since the freeze"></canvas></div>
 <p class="src">A filled dot is a session whose value was published before the next session. A hollow dot was booked after the session, for example the sessions between the freeze and the start of daily publication.<span id="liveSrc" hidden> Index: matching ETF with dividends reinvested, in EUR, from Yahoo Finance, 100 on the freeze date.</span></p>
 
-<div class="group">Backtest · 02/12/2019 to 13/11/2026</div>
+<div class="group" id="btGroup">Backtest · 02/12/2019 to 13/11/2026</div>
 <div class="cards" id="bt"></div>
 
 <h2>FV2 since 2019</h2>
@@ -121,7 +123,7 @@
 <p class="small muted" id="toNote"></p>
 </div>
 
-<h2>Monthly returns (%)</h2>
+<h2 id="monTitle">Monthly returns (%)</h2>
 <div class="wrap"><table id="monTable"></table></div>
 <p class="small muted">* month containing live sessions.</p>
 

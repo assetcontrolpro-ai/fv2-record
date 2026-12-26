@@ -1,0 +1,31 @@
+{
+ "repo": "assetcontrolpro-ai/fv2-record",
+ "mode": "public",
+ "asof": "2026-12-25",
+ "status": "COMPLETE",
+ "created_utc": "2026-12-26T08:26:13Z",
+ "algorithm": "sha256",
+ "files": {
+  ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "README.md": "91b24a976b4f8842956e298533106ab7eafb6aa59ab2ddd4fec00cf5065ad38d",
+  "VERIFY.md": "84d21506ea31c9aa5c5e1481cc4249363dfd89a6e20aa7ad21153c137513a986",
+  "assets/app.js": "091c9451df0fea5c02dd8640fc646072fcd1294ecf140573cd98841bd2502aec",
+  "assets/style.css": "aed445f6547beea8efcc5ecb04b8dfedd4dd0b0d5eec75f646c4318ede488f93",
+  "assets/trades.json": "d3a3bfe91df212fc44724838663d67745d38fc06a89c76b95f87703cf28164ec",
+  "data/allocation.json": "e5273f9785fb864443f01a71395cc7d83a002d94e30ce052455d19cd13ac23d5",
+  "data/exposure.csv": "476b058750927307656a8e098876e00bf416e8beb93254fd26126b643665446b",
+  "data/indices.csv": "2ac57eff99c2203f3a84b9c1b07436f8554a262f207e5094ebe573e98c28b6b5",
+  "data/journal.csv": "0b61034149539d76907cea54bc63875425257a088897683c174764191ea24965",
+  "data/monthly.csv": "9be7970a9c59e97e963c1fb6961f9bfe6313b6740c8b381a4d7e23952e5181ad",
+  "data/nav.csv": "d067878254a3c48f9ebaadbce5b603c3c5c9b996557affb80081a7302782fb17",
+  "data/nav_versions.csv": "49b7f85fe8942b863b620f61d152b6df56ff1607dab9717e5bfe3e51452712e5",
+  "data/rolling.csv": "fe1e87465f3a3303c1041ce9169872b9998ef6cbc38c56ffa9153cfd5db1b688",
+  "data/stats.json": "41b66e770857d3facc9b5f747c542e67d1c37f9cded814b41f213db7684a701a",
+  "data/versions.json": "e8e44c88fb4fe7652dde7ecd5c42c62bdadc5dc9d8abf1b56cb9a68200f54612",
+  "engines/FROZEN_ENGINES_SHA256.json": "9f164b12fb8759c46870dd76ba241580f1f79e13d2916878b65a69b1099e1337",
+  "index.html": "379b4b6be1da85b452bd4a0427f32541dce0c4f7791406909c8f9c583513cee3",
+  "method.html": "7e0815c63cd4cb95e0f1e882a791d05a21a58459c133f724473ace33413c4481",
+  "proofs.html": "cb7cdbbaf4b5f075d71c82fbe8c3073422d7cc2d411937d889feb645ad604c1c"
+ },
+ "verify": "sha256 de chaque fichier = valeur ci-dessous ; puis ots verify <manifeste>.ots ou opentimestamps.org"
+}
