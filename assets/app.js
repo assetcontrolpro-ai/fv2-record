@@ -53,7 +53,8 @@ async function pageOverview() {
     const byD = Object.fromEntries(nv.map(r => [r.date, r]));
     vj.versions.forEach(v => { V[v.key] = Object.assign({}, v, { monthly: v.monthly.map(m => ({ month: m.month, ret: m.ret, phase: monPhase[m.month] || 'BACKTEST' })),
       nav: labels.map(d => byD[d] && byD[d][v.key] != null ? +byD[d][v.key] : null) }); });
-    $('verSel').innerHTML = Object.values(V).map(v => `<option value="${v.key}">${v.leverage === 1 ? 'FV2 as run, unlevered (default)' : `Illustrative, every position ${v.label} (borrowing at €STR + 0.5%)`}</option>`).join('');
+    $('verSel').innerHTML = ['x100', 'x125', 'x150'].filter(k => V[k]).map(k => `<option value="${k}">${V[k].leverage === 1 ? 'FV2 as run, unlevered (default)' : `Illustrative, leverage ×${V[k].leverage} (hedge fund financing)`}</option>`).join('');
+    $('feeSel').innerHTML = '<option value="">before fees (default)</option>' + (V.x100n ? '<option value="n">after fees (1.5% + 15%)</option>' : '');
     $('verPick').hidden = false;
   }
   // graphiques créés une fois, données remplacées à chaque changement de version
@@ -112,12 +113,14 @@ async function pageOverview() {
     roll.ret = mk('rollRet', '%', v => v.toFixed(1) + '%'); roll.sh = mk('rollSharpe', 'Sharpe', v => v.toFixed(2));
   }
   const paint = key => {
-    const v = V[key] || V.x100, lev = v.leverage !== 1;
+    const v = V[key] || V.x100, lev = v.leverage !== 1, net = !!v.net_of_fees;
     const w = v.windows, b = w.backtest, sf = w.since_freeze, lv = w.live, xp = v.exposure;
-    $('verBanner').hidden = !lev;
-    if (lev) $('verBanner').innerHTML = `<b>Illustrative version: every position ${v.label}.</b> Same holdings and same decisions as FV2, every weight ${v.leverage} times larger; the extra exposure is financed first by the cash the model holds, then borrowed at €STR + 0.5% a year. It is computed from the FV2 record, not run with orders. ` +
+    $('verBanner').hidden = !(lev || net);
+    $('verBanner').innerHTML = (lev ? `<b>Illustrative version, leverage ×${v.leverage}.</b> Same holdings and same decisions as FV2; equities, gold, sector ETFs, shorts and futures are ${v.leverage} times larger, JAAA keeps its weight. The extra exposure uses the model's cash first, which earns €STR − 0.25% a year; the rest is borrowed at max(€STR, 0) + 0.75% a year, and trading costs grow with the square root of order size. It is computed from the FV2 record, not run with orders. ` +
       `Average invested share ${pct(xp.invested_average, 0, false)} of NAV, at most ${pct(xp.invested_max, 0, false)}; borrowing ${pct(xp.borrowed_average, 1, false)} of NAV on average, at most ${pct(xp.borrowed_max, 0, false)}, on ${pct(xp.borrowed_share_of_sessions, 0, false)} of sessions. ` +
-      `The Sharpe ratio is unchanged; returns, drawdowns and the worst month grow with the leverage. Invested share, allocation, attribution, factor exposure, turnover, composition and trades below are those of FV2 as run.`;
+      `Returns, drawdowns and the worst month grow with the leverage; the Sharpe ratio barely moves. ` : '') +
+      (net ? `<b>${lev ? 'Also net' : 'Net'} of fees.</b> Figures are those of a fund share paying 1.5% a year management fee and 15% of the performance above a high-water mark that grows with €STR (floored at 0), accrued every session and paid at the end of each calendar year. ` : '') +
+      `Invested share, allocation, attribution, factor exposure, turnover, composition and trades below are those of FV2 as run, before fees.`;
     $('live').innerHTML = card('Since the freeze', pct(sf && sf.cumulative, 2), `${sf ? sf.sessions : 0} sessions · €STR ${pct(sf && sf.cash_cumulative, 2)}`) +
       card('Since the first live session', lv ? pct(lv.cumulative, 2) : '–', lv ? `${lv.sessions} sessions from ${fdate(st.first_live_session)}` : 'no live session yet') +
       card('Drawdown since the freeze', pct(sf && sf.max_drawdown, 2, false), `current ${pct(sf && sf.current_drawdown, 2, false)}`) +
@@ -125,8 +128,8 @@ async function pageOverview() {
         : card('Equities / JAAA / cash', st.exposure_latest ? `${Math.round(st.exposure_latest.equities * 100)} / ${Math.round(st.exposure_latest.jaaa * 100)} / ${Math.round(st.exposure_latest.cash * 100)}` : '–', `% of NAV on ${fdate(st.exposure_latest && st.exposure_latest.date)}`));
     $('bt').innerHTML = card('Annualised return', pct(b.annualised, 1), `${fdate(b.start)} to ${fdate(b.end)}`) + card('Volatility', pct(b.volatility, 1, false), 'monthly returns') +
       card('Sharpe over €STR', num(b.sharpe), 'monthly') + card('Maximum drawdown', pct(b.max_drawdown, 2, false), '') + card('Positive months', Math.round(b.positive_months * 100) + '%', `worst month ${pct(b.worst_month, 2)}`);
-    $('btGroup').textContent = `Backtest · 02/12/2019 to 13/11/2026${lev ? ` · illustrative ${v.label}` : ''}`;
-    const nm = lev ? `FV2 ${v.label}` : 'FV2';
+    $('btGroup').textContent = `Backtest · 02/12/2019 to 13/11/2026${lev ? ` · illustrative leverage ×${v.leverage}` : ''}${net ? ' · net of fees' : ''}`;
+    const nm = 'FV2' + (lev ? ` ×${v.leverage}` : '') + (net ? ' net' : '');
     navCh.data.datasets[0].data = v.nav; navCh.data.datasets[0].label = nm; navCh.update();
     if (liveCh) { const s0 = v.nav[i0]; liveCh.data.datasets[0].data = v.nav.slice(i0).map(x => x == null ? null : x / s0 * 100); liveCh.data.datasets[0].label = `${nm} (filled dot = published live)`; liveCh.update(); }
     if (roll.ret) {
@@ -165,13 +168,15 @@ async function pageOverview() {
     const by = {}; v.monthly.forEach(r => { const [y, m] = r.month.split('-'); (by[y] = by[y] || {})[+m] = r; });
     const mn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     $('monTable').innerHTML = `<tr><th class="l">Year</th>${mn.map(m => `<th>${m}</th>`).join('')}</tr>` + Object.keys(by).sort().map(y => `<tr><td class="l">${y}</td>${mn.map((_, i) => { const r = by[y][i + 1]; return r ? `<td class="${r.ret < 0 ? 'neg' : ''}" title="${(r.phase || '').toLowerCase()}">${(r.ret * 100).toFixed(1)}${r.phase === 'LIVE' ? '*' : ''}</td>` : '<td></td>'; }).join('')}</tr>`).join('');
-    $('monTitle').textContent = `Monthly returns (%)${lev ? `, illustrative ${v.label}` : ''}`;
+    $('monTitle').textContent = `Monthly returns (%)${lev ? `, illustrative leverage ×${v.leverage}` : ''}${net ? ', net of fees' : ''}`;
   };
   const want = new URLSearchParams(location.search).get('version');
   const start = V[want] ? want : 'x100';
+  const cur = () => { const b0 = $('verSel').value || 'x100', f = $('feeSel').value; return V[b0 + f] ? b0 + f : b0; };
   if (!$('verPick').hidden) {
-    $('verSel').value = start;
-    $('verSel').addEventListener('change', e => { paint(e.target.value); const u = new URL(location.href); if (e.target.value === 'x100') u.searchParams.delete('version'); else u.searchParams.set('version', e.target.value); history.replaceState(null, '', u); });
+    $('verSel').value = start.replace(/n$/, ''); $('feeSel').value = /n$/.test(start) ? 'n' : '';
+    const go = () => { const k = cur(); paint(k); const u = new URL(location.href); if (k === 'x100') u.searchParams.delete('version'); else u.searchParams.set('version', k); history.replaceState(null, '', u); };
+    $('verSel').addEventListener('change', go); $('feeSel').addEventListener('change', go);
   }
   paint(start);
   // exposure
