@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "default": "x100",
  "method": "Levered versions: same positions as the flagship model; equities, gold, sector ETFs, shorts and futures scaled by the factor shown, JAAA kept at its weight. The extra exposure uses the model's cash first, which earns \u20acSTR \u2212 0.25% a year; the rest is borrowed at max(\u20acSTR, 0) + 0.75% a year. Trading costs grow with the square root of order size. Illustrative: not run with orders.",
  "fees": "Net of fees: a fund share paying 1.5% a year management fee and 15% of the performance above a high-water mark that grows with \u20acSTR (floored at 0), accrued every session and paid at the end of each calendar year. Gross figures are before any fee.",
@@ -14,62 +14,62 @@
      "start": "2019-11-29",
      "end": "2026-11-13",
      "sessions": 1853,
-     "cumulative": 1.5343769506891487,
+     "cumulative": 1.5343769506891491,
      "annualised": 0.14301914928923587,
      "max_drawdown": -0.05317795208183207,
-     "current_drawdown": -0.012862473128380403,
+     "current_drawdown": -0.012862473128380514,
      "cash_cumulative": 0.10317846936967201,
      "months": 84,
-     "volatility_daily_ann": 0.05418417486541733,
-     "volatility": 0.05758471770171138,
-     "sharpe": 2.0921514010143945,
+     "volatility_daily_ann": 0.05418417486541728,
+     "volatility": 0.057584717701711426,
+     "sharpe": 2.0921514010143936,
      "positive_months": 0.75,
      "best_month": 0.0661482740842072,
-     "worst_month": -0.01718312484969653,
+     "worst_month": -0.017183124849696974,
      "sharpe_note": null
     },
     "since_freeze": {
      "start": "2026-11-13",
-     "end": "2026-12-29",
-     "sessions": 34,
-     "cumulative": 0.009404578126397167,
+     "end": "2026-12-30",
+     "sessions": 35,
+     "cumulative": 0.009291009400791195,
      "annualised": null,
-     "max_drawdown": -0.010705892649344295,
-     "current_drawdown": 0.0,
-     "cash_cumulative": 0.003170545409589165,
+     "max_drawdown": -0.010705892649344184,
+     "current_drawdown": -0.00011251061077699465,
+     "cash_cumulative": 0.00324572746879781,
      "months": 1,
-     "volatility_daily_ann": 0.03730223532845574,
+     "volatility_daily_ann": 0.03676451705914785,
      "sharpe_note": "Sharpe not published before 12 monthly observations"
     },
     "live": {
      "start": "2026-12-06",
-     "end": "2026-12-29",
-     "sessions": 17,
-     "cumulative": 0.0034866934080328704,
+     "end": "2026-12-30",
+     "sessions": 18,
+     "cumulative": 0.00337379050725084,
      "annualised": null,
      "max_drawdown": -0.009252487878610105,
-     "current_drawdown": 0.0,
-     "cash_cumulative": 0.001606315958831539,
+     "current_drawdown": -0.00011251061077699465,
+     "cash_cumulative": 0.0016813807877329445,
      "months": 0,
      "volatility_daily_ann": null,
      "sharpe_note": "Sharpe not published before 12 monthly observations"
     },
     "full": {
      "start": "2019-11-29",
-     "end": "2026-12-29",
-     "sessions": 1887,
-     "cumulative": 1.5582116967236455,
-     "annualised": 0.14181358699427205,
+     "end": "2026-12-30",
+     "sessions": 1888,
+     "cumulative": 1.5579238707631506,
+     "annualised": 0.14173694745745768,
      "max_drawdown": -0.05317795208183207,
-     "current_drawdown": -0.0035788611354177213,
-     "cash_cumulative": 0.10667614680168946,
+     "current_drawdown": -0.003690969086342477,
+     "cash_cumulative": 0.10675908603069129,
      "months": 85,
-     "volatility_daily_ann": 0.05392197649849792,
-     "volatility": 0.057243273479876046,
-     "sharpe": 2.0941025640535256,
+     "volatility_daily_ann": 0.05390815688331731,
+     "volatility": 0.0572438460008789,
+     "sharpe": 2.0935911372925187,
      "positive_months": 0.7529411764705882,
      "best_month": 0.0661482740842072,
-     "worst_month": -0.01718312484969653,
+     "worst_month": -0.017183124849696974,
      "sharpe_note": null
     }
    },
@@ -123,41 +123,41 @@
      "fv2": 0.12161759128001082,
      "max_drawdown": -0.036948663975999496,
      "end": "2023-12-29",
-     "volatility": 0.04976369218567953,
-     "sharpe_daily": 1.6267839248377096,
+     "volatility": 0.04976369218567944,
+     "sharpe_daily": 1.626783924837728,
      "phases": [
       "BACKTEST"
      ]
     },
     {
      "year": 2024,
-     "fv2": 0.15570927511144572,
+     "fv2": 0.1557092751114464,
      "max_drawdown": -0.039653808706337945,
      "end": "2024-12-31",
-     "volatility": 0.05198440287642659,
-     "sharpe_daily": 1.9314920734399819,
+     "volatility": 0.05198440287642651,
+     "sharpe_daily": 1.9314920734399983,
      "phases": [
       "BACKTEST"
      ]
     },
     {
      "year": 2025,
-     "fv2": 0.1365988192018568,
+     "fv2": 0.13659881920185657,
      "max_drawdown": -0.013450690741309002,
      "end": "2025-12-31",
-     "volatility": 0.03873859286358191,
-     "sharpe_daily": 2.3330799686697192,
+     "volatility": 0.03873859286358174,
+     "sharpe_daily": 2.3330799686697503,
      "phases": [
       "BACKTEST"
      ]
     },
     {
      "year": 2026,
-     "fv2": 0.1857324238265008,
-     "max_drawdown": -0.026087112815508906,
-     "end": "2026-12-29",
-     "volatility": 0.05905632715947938,
-     "sharpe_daily": 2.3658538220950023,
+     "fv2": 0.18559901634727782,
+     "max_drawdown": -0.026087112815509017,
+     "end": "2026-12-30",
+     "volatility": 0.0589520295368828,
+     "sharpe_daily": 2.358425487066918,
      "phases": [
       "BACKTEST",
       "LIVE",
@@ -212,13 +212,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.19798775850328904,
-     "correlation": 0.505970450039329,
-     "information_ratio": 0.007751017016193952,
-     "up_capture": 0.5115019382616918,
-     "down_capture": 0.006083132489494334,
+     "beta": 0.1982028342868982,
+     "correlation": 0.5062841275355973,
+     "information_ratio": 0.011649026695669985,
+     "up_capture": 0.5124287788202043,
+     "down_capture": 0.006083131030555174,
      "down_months": 27,
-     "fv2_avg_in_down_months": -0.00020971250135340917,
+     "fv2_avg_in_down_months": -0.0002097125013534215,
      "fv2_positive_in_down_months": 0.5185185185185185,
      "ahead_months": 0.47058823529411764,
      "ahead_in_up_months": 0.2413793103448276,
@@ -230,13 +230,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.18867400546081847,
-     "correlation": 0.5128136496225331,
-     "information_ratio": -0.12510801373601732,
-     "up_capture": 0.4542206861405286,
-     "down_capture": -0.03184524424057602,
+     "beta": 0.18890559104443644,
+     "correlation": 0.5131862548036848,
+     "information_ratio": -0.12024693668821583,
+     "up_capture": 0.45525117753530225,
+     "down_capture": -0.031845259105773,
      "down_months": 30,
-     "fv2_avg_in_down_months": 0.0010200753991947199,
+     "fv2_avg_in_down_months": 0.0010200753991947272,
      "fv2_positive_in_down_months": 0.5,
      "ahead_months": 0.47058823529411764,
      "ahead_in_up_months": 0.23636363636363636,
@@ -248,13 +248,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.15620848869920853,
-     "correlation": 0.39651661215200956,
-     "information_ratio": 0.21695048894897018,
-     "up_capture": 0.4522381007156413,
-     "down_capture": -0.13570138784583186,
+     "beta": 0.15645614884453116,
+     "correlation": 0.39710156441676,
+     "information_ratio": 0.22004719498771624,
+     "up_capture": 0.45328381498116976,
+     "down_capture": -0.1357013669088469,
      "down_months": 33,
-     "fv2_avg_in_down_months": 0.004305833144781306,
+     "fv2_avg_in_down_months": 0.004305833144781303,
      "fv2_positive_in_down_months": 0.6060606060606061,
      "ahead_months": 0.47058823529411764,
      "ahead_in_up_months": 0.19230769230769232,
@@ -266,10 +266,10 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.31602888805718105,
-     "correlation": 0.5273710984280034,
-     "information_ratio": 0.6462683054845217,
-     "up_capture": 0.8087016588251753,
+     "beta": 0.31637381396597686,
+     "correlation": 0.527677420786061,
+     "information_ratio": 0.6497754456312387,
+     "up_capture": 0.8098724051883123,
      "down_capture": 0.016091369767205908,
      "down_months": 30,
      "fv2_avg_in_down_months": -0.0003277801910580062,
@@ -284,16 +284,16 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.4030728642538185,
-     "correlation": 0.47250538812183857,
-     "information_ratio": 1.3770025344533103,
-     "up_capture": 1.1974160544372332,
+     "beta": 0.4108062440490722,
+     "correlation": 0.477859484020322,
+     "information_ratio": 1.4413696612793125,
+     "up_capture": 1.2326660831215077,
      "down_capture": 0.003966788227845561,
      "down_months": 31,
      "fv2_avg_in_down_months": -6.0437814292650436e-05,
      "fv2_positive_in_down_months": 0.45161290322580644,
-     "ahead_months": 0.6352941176470588,
-     "ahead_in_up_months": 0.5,
+     "ahead_months": 0.6470588235294118,
+     "ahead_in_up_months": 0.5185185185185185,
      "ahead_in_down_months": 0.8709677419354839,
      "ahead_rolling_12m": 1.0,
      "ahead_rolling_36m": 1.0
@@ -303,10 +303,10 @@
     "indices": {
      "MSCI World": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.14181,
-      "index_annual": 0.13056,
-      "gap_annual": 0.01126,
+      "end": "2026-12-30",
+      "fv2_annual": 0.14174,
+      "index_annual": 0.12994,
+      "gap_annual": 0.0118,
       "years": [
        {
         "year": 2019,
@@ -318,7 +318,7 @@
        {
         "year": 2020,
         "fv2": 0.17476,
-        "index": 0.05453,
+        "index": 0.05452,
         "gap": 0.12023,
         "partial": false
        },
@@ -359,19 +359,19 @@
        },
        {
         "year": 2026,
-        "fv2": 0.18573,
-        "index": 0.19102,
-        "gap": -0.00528,
+        "fv2": 0.1856,
+        "index": 0.18684,
+        "gap": -0.00124,
         "partial": true
        }
       ]
      },
      "S&P 500": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.14181,
-      "index_annual": 0.14928,
-      "gap_annual": -0.00747,
+      "end": "2026-12-30",
+      "fv2_annual": 0.14174,
+      "index_annual": 0.14846,
+      "gap_annual": -0.00672,
       "years": [
        {
         "year": 2019,
@@ -424,19 +424,19 @@
        },
        {
         "year": 2026,
-        "fv2": 0.18573,
-        "index": 0.20125,
-        "gap": -0.01552,
+        "fv2": 0.1856,
+        "index": 0.1956,
+        "gap": -0.01,
         "partial": true
        }
       ]
      },
      "STOXX Europe 600": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.14181,
-      "index_annual": 0.09958,
-      "gap_annual": 0.04223,
+      "end": "2026-12-30",
+      "fv2_annual": 0.14174,
+      "index_annual": 0.09928,
+      "gap_annual": 0.04246,
       "years": [
        {
         "year": 2019,
@@ -448,7 +448,7 @@
        {
         "year": 2020,
         "fv2": 0.17476,
-        "index": -0.01803,
+        "index": -0.01804,
         "gap": 0.19279,
         "partial": false
        },
@@ -489,9 +489,9 @@
        },
        {
         "year": 2026,
-        "fv2": 0.18573,
-        "index": 0.15013,
-        "gap": 0.0356,
+        "fv2": 0.1856,
+        "index": 0.14821,
+        "gap": 0.03739,
         "partial": true
        }
       ]
@@ -678,19 +678,19 @@
     },
     {
      "month": "2023-08",
-     "ret": 0.004867043359630729
+     "ret": 0.0048670433596311735
     },
     {
      "month": "2023-09",
-     "ret": 0.0018205697054693992
+     "ret": 0.0018205697054689551
     },
     {
      "month": "2023-10",
-     "ret": -0.01718312484969653
+     "ret": -0.017183124849696974
     },
     {
      "month": "2023-11",
-     "ret": 0.05794277101848633
+     "ret": 0.05794277101848677
     },
     {
      "month": "2023-12",
@@ -710,15 +710,15 @@
     },
     {
      "month": "2024-04",
-     "ret": -0.010891937125430573
+     "ret": -0.01089193712543024
     },
     {
      "month": "2024-05",
-     "ret": 0.010487899835393666
+     "ret": 0.010487899835393444
     },
     {
      "month": "2024-06",
-     "ret": 0.011629464842460635
+     "ret": 0.011629464842460857
     },
     {
      "month": "2024-07",
@@ -774,7 +774,7 @@
     },
     {
      "month": "2025-08",
-     "ret": -0.007173008294810379
+     "ret": -0.007173008294810046
     },
     {
      "month": "2025-09",
@@ -782,15 +782,15 @@
     },
     {
      "month": "2025-10",
-     "ret": 0.028290320709533967
+     "ret": 0.028290320709533745
     },
     {
      "month": "2025-11",
-     "ret": 0.0007148339509828183
+     "ret": 0.0007148339509830404
     },
     {
      "month": "2025-12",
-     "ret": 0.0027101198312975416
+     "ret": 0.0027101198312973196
     },
     {
      "month": "2026-01",
@@ -826,7 +826,7 @@
     },
     {
      "month": "2026-09",
-     "ret": 0.004184898429870243
+     "ret": 0.004184898429870021
     },
     {
      "month": "2026-10",
@@ -838,7 +838,7 @@
     },
     {
      "month": "2026-12",
-     "ret": 0.009279753634789056
+     "ret": 0.009166198953262983
     }
    ],
    "rolling": [
@@ -1282,9 +1282,9 @@
     },
     {
      "month": "2026-12",
-     "return_12m": 0.18573,
-     "volatility_12m": 0.07775,
-     "sharpe_12m": 1.9508
+     "return_12m": 0.1856,
+     "volatility_12m": 0.07776,
+     "sharpe_12m": 1.94803
     }
    ]
   },
@@ -1314,43 +1314,43 @@
     },
     "since_freeze": {
      "start": "2026-11-13",
-     "end": "2026-12-29",
-     "sessions": 34,
-     "cumulative": 0.012607721040249764,
+     "end": "2026-12-30",
+     "sessions": 35,
+     "cumulative": 0.012346228892842426,
      "annualised": null,
      "max_drawdown": -0.015416881804813598,
-     "current_drawdown": 0.0,
-     "cash_cumulative": 0.003170545409589165,
+     "current_drawdown": -0.00025823637522615073,
+     "cash_cumulative": 0.00324572746879781,
      "months": 1,
-     "volatility_daily_ann": 0.052687390987460926,
+     "volatility_daily_ann": 0.05193450124337833,
      "sharpe_note": "Sharpe not published before 12 monthly observations"
     },
     "live": {
      "start": "2026-12-06",
-     "end": "2026-12-29",
-     "sessions": 17,
-     "cumulative": 0.004528972330954284,
+     "end": "2026-12-30",
+     "sessions": 18,
+     "cumulative": 0.004269566410329828,
      "annualised": null,
      "max_drawdown": -0.013400392447613152,
-     "current_drawdown": 0.0,
-     "cash_cumulative": 0.001606315958831539,
+     "current_drawdown": -0.00025823637522615073,
+     "cash_cumulative": 0.0016813807877329445,
      "months": 0,
      "volatility_daily_ann": null,
      "sharpe_note": "Sharpe not published before 12 monthly observations"
     },
     "full": {
      "start": "2019-11-29",
-     "end": "2026-12-29",
-     "sessions": 1887,
-     "cumulative": 3.132986842593983,
-     "annualised": 0.22182296964302584,
+     "end": "2026-12-30",
+     "sessions": 1888,
+     "cumulative": 3.131919555052894,
+     "annualised": 0.2216838573450035,
      "max_drawdown": -0.07543101381370954,
-     "current_drawdown": -0.005769113004984283,
-     "cash_cumulative": 0.10667614680168946,
+     "current_drawdown": -0.0060258595853797114,
+     "cash_cumulative": 0.10675908603069129,
      "months": 85,
-     "volatility_daily_ann": 0.07747435102255304,
-     "volatility": 0.08380837831882162,
-     "sharpe": 2.268579755693138,
+     "volatility_daily_ann": 0.07745472052428524,
+     "volatility": 0.08381038782375508,
+     "sharpe": 2.267932901561095,
      "positive_months": 0.8,
      "best_month": 0.09827380956337706,
      "worst_month": -0.02540179662652886,
@@ -1437,11 +1437,11 @@
     },
     {
      "year": 2026,
-     "fv2": 0.2829355576469914,
+     "fv2": 0.282604257018936,
      "max_drawdown": -0.03661624431508226,
-     "end": "2026-12-29",
-     "volatility": 0.08550512713758861,
-     "sharpe_daily": 2.5105719927220433,
+     "end": "2026-12-30",
+     "volatility": 0.0853554550668733,
+     "sharpe_daily": 2.502160791210285,
      "phases": [
       "BACKTEST",
       "LIVE",
@@ -1496,11 +1496,11 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.2883041329138374,
-     "correlation": 0.5032394822824723,
-     "information_ratio": 0.5631903683545757,
-     "up_capture": 0.7696668768628128,
-     "down_capture": -0.008651710254631068,
+     "beta": 0.2886430978233212,
+     "correlation": 0.5035894030926322,
+     "information_ratio": 0.5673259296727461,
+     "up_capture": 0.7710131853637437,
+     "down_capture": -0.008651708179660319,
      "down_months": 27,
      "fv2_avg_in_down_months": 0.0002982627456523544,
      "fv2_positive_in_down_months": 0.5925925925925926,
@@ -1514,11 +1514,11 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.2740512894437908,
-     "correlation": 0.5087640087597048,
-     "information_ratio": 0.3991229861341496,
-     "up_capture": 0.683138201350833,
-     "down_capture": -0.06587761578116468,
+     "beta": 0.2744230800831931,
+     "correlation": 0.5091922589568667,
+     "information_ratio": 0.40428540773570354,
+     "up_capture": 0.6846433796811996,
+     "down_capture": -0.06587764653249799,
      "down_months": 30,
      "fv2_avg_in_down_months": 0.002110209446292895,
      "fv2_positive_in_down_months": 0.5666666666666667,
@@ -1532,11 +1532,11 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.230398515945667,
-     "correlation": 0.39944923948809347,
-     "information_ratio": 0.7320633692218736,
-     "up_capture": 0.6822781311868402,
-     "down_capture": -0.21717118876886968,
+     "beta": 0.23075404807751163,
+     "correlation": 0.40003253518175086,
+     "information_ratio": 0.7357850457876737,
+     "up_capture": 0.6837269163433828,
+     "down_capture": -0.21717115526213876,
      "down_months": 33,
      "fv2_avg_in_down_months": 0.006890886803272138,
      "fv2_positive_in_down_months": 0.6666666666666666,
@@ -1550,10 +1550,10 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.4577672676397284,
-     "correlation": 0.5217606250547062,
-     "information_ratio": 1.3940804869016434,
-     "up_capture": 1.2118368794786143,
+     "beta": 0.4582871225316476,
+     "correlation": 0.5220794388322852,
+     "information_ratio": 1.3975353122607315,
+     "up_capture": 1.2135145985175113,
      "down_capture": -0.012739248051740348,
      "down_months": 30,
      "fv2_avg_in_down_months": 0.0002594976823442822,
@@ -1568,16 +1568,16 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.5705272709771844,
-     "correlation": 0.4568110871754172,
-     "information_ratio": 1.991061705584443,
-     "up_capture": 1.779010008169773,
+     "beta": 0.5826586340396477,
+     "correlation": 0.4629225263124106,
+     "information_ratio": 2.0468351000904836,
+     "up_capture": 1.8312617496885997,
      "down_capture": -0.06766649794376331,
      "down_months": 31,
      "fv2_avg_in_down_months": 0.0010309638432047905,
      "fv2_positive_in_down_months": 0.4838709677419355,
-     "ahead_months": 0.6941176470588235,
-     "ahead_in_up_months": 0.6481481481481481,
+     "ahead_months": 0.7058823529411765,
+     "ahead_in_up_months": 0.6666666666666666,
      "ahead_in_down_months": 0.7741935483870968,
      "ahead_rolling_12m": 1.0,
      "ahead_rolling_36m": 1.0
@@ -1587,10 +1587,10 @@
     "indices": {
      "MSCI World": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.22182,
-      "index_annual": 0.13056,
-      "gap_annual": 0.09127,
+      "end": "2026-12-30",
+      "fv2_annual": 0.22168,
+      "index_annual": 0.12994,
+      "gap_annual": 0.09174,
       "years": [
        {
         "year": 2019,
@@ -1602,7 +1602,7 @@
        {
         "year": 2020,
         "fv2": 0.2864,
-        "index": 0.05453,
+        "index": 0.05452,
         "gap": 0.23188,
         "partial": false
        },
@@ -1643,19 +1643,19 @@
        },
        {
         "year": 2026,
-        "fv2": 0.28294,
-        "index": 0.19102,
-        "gap": 0.09192,
+        "fv2": 0.2826,
+        "index": 0.18684,
+        "gap": 0.09577,
         "partial": true
        }
       ]
      },
      "S&P 500": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.22182,
-      "index_annual": 0.14928,
-      "gap_annual": 0.07254,
+      "end": "2026-12-30",
+      "fv2_annual": 0.22168,
+      "index_annual": 0.14846,
+      "gap_annual": 0.07323,
       "years": [
        {
         "year": 2019,
@@ -1708,19 +1708,19 @@
        },
        {
         "year": 2026,
-        "fv2": 0.28294,
-        "index": 0.20125,
-        "gap": 0.08168,
+        "fv2": 0.2826,
+        "index": 0.1956,
+        "gap": 0.08701,
         "partial": true
        }
       ]
      },
      "STOXX Europe 600": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.22182,
-      "index_annual": 0.09958,
-      "gap_annual": 0.12224,
+      "end": "2026-12-30",
+      "fv2_annual": 0.22168,
+      "index_annual": 0.09928,
+      "gap_annual": 0.1224,
       "years": [
        {
         "year": 2019,
@@ -1732,7 +1732,7 @@
        {
         "year": 2020,
         "fv2": 0.2864,
-        "index": -0.01803,
+        "index": -0.01804,
         "gap": 0.30444,
         "partial": false
        },
@@ -1773,9 +1773,9 @@
        },
        {
         "year": 2026,
-        "fv2": 0.28294,
-        "index": 0.15013,
-        "gap": 0.1328,
+        "fv2": 0.2826,
+        "index": 0.14821,
+        "gap": 0.1344,
         "partial": true
        }
       ]
@@ -2122,7 +2122,7 @@
     },
     {
      "month": "2026-12",
-     "ret": 0.012735331687848683
+     "ret": 0.012473806586730252
     }
    ],
    "rolling": [
@@ -2566,17 +2566,17 @@
     },
     {
      "month": "2026-12",
-     "return_12m": 0.28294,
-     "volatility_12m": 0.115,
-     "sharpe_12m": 2.04294
+     "return_12m": 0.2826,
+     "volatility_12m": 0.11502,
+     "sharpe_12m": 2.03952
     }
    ],
    "exposure": {
-    "invested_average": 0.6317660756736222,
+    "invested_average": 0.6317253111698224,
     "invested_max": 1.25,
-    "borrowed_average": 0.028767788260201377,
+    "borrowed_average": 0.0287525510842161,
     "borrowed_max": 0.25,
-    "borrowed_share_of_sessions": 0.17064122946475888,
+    "borrowed_share_of_sessions": 0.1705508474576271,
     "borrowed_latest": 0.0
    },
    "ledger_match_max_abs": 1.1000073557110648e-09
@@ -2591,62 +2591,62 @@
      "start": "2019-11-29",
      "end": "2026-11-13",
      "sessions": 1853,
-     "cumulative": 2.1210297536509164,
-     "annualised": 0.17774610598569707,
+     "cumulative": 2.1210297536509044,
+     "annualised": 0.1777461059856964,
      "max_drawdown": -0.06614850908453196,
-     "current_drawdown": -0.019897971220226185,
+     "current_drawdown": -0.01989797122022663,
      "cash_cumulative": 0.10317846936967201,
      "months": 84,
-     "volatility_daily_ann": 0.06743487783979858,
-     "volatility": 0.0723369517242775,
-     "sharpe": 2.0931122765857935,
+     "volatility_daily_ann": 0.06743487783979855,
+     "volatility": 0.07233695172427732,
+     "sharpe": 2.09311227658579,
      "positive_months": 0.7738095238095238,
      "best_month": 0.08347783964880806,
-     "worst_month": -0.0223014756629194,
+     "worst_month": -0.022301475662919623,
      "sharpe_note": null
     },
     "since_freeze": {
      "start": "2026-11-13",
-     "end": "2026-12-29",
-     "sessions": 34,
-     "cumulative": 0.009747645713731767,
+     "end": "2026-12-30",
+     "sessions": 35,
+     "cumulative": 0.00949261569338189,
      "annualised": null,
-     "max_drawdown": -0.01381578101180947,
-     "current_drawdown": 0.0,
-     "cash_cumulative": 0.003170545409589165,
+     "max_drawdown": -0.013815781011809691,
+     "current_drawdown": -0.00025256807622398014,
+     "cash_cumulative": 0.00324572746879781,
      "months": 1,
-     "volatility_daily_ann": 0.04602558796370781,
+     "volatility_daily_ann": 0.04536700614552616,
      "sharpe_note": "Sharpe not published before 12 monthly observations"
     },
     "live": {
      "start": "2026-12-06",
-     "end": "2026-12-29",
-     "sessions": 17,
-     "cumulative": 0.003331149465102934,
+     "end": "2026-12-30",
+     "sessions": 18,
+     "cumulative": 0.0030777400468666727,
      "annualised": null,
-     "max_drawdown": -0.011967148993991428,
-     "current_drawdown": 0.0,
-     "cash_cumulative": 0.001606315958831539,
+     "max_drawdown": -0.01196714899399165,
+     "current_drawdown": -0.00025256807622398014,
+     "cash_cumulative": 0.0016813807877329445,
      "months": 0,
      "volatility_daily_ann": null,
      "sharpe_note": "Sharpe not published before 12 monthly observations"
     },
     "full": {
      "start": "2019-11-29",
-     "end": "2026-12-29",
-     "sessions": 1887,
-     "cumulative": 2.1514524459515214,
-     "annualised": 0.17593438678278273,
+     "end": "2026-12-30",
+     "sessions": 1888,
+     "cumulative": 2.150656489669923,
+     "annualised": 0.1758188322816716,
      "max_drawdown": -0.06614850908453196,
-     "current_drawdown": -0.01034428388037123,
-     "cash_cumulative": 0.10667614680168946,
+     "current_drawdown": -0.010594239320716348,
+     "cash_cumulative": 0.10675908603069129,
      "months": 85,
-     "volatility_daily_ann": 0.06710474126994789,
-     "volatility": 0.07192989663007149,
-     "sharpe": 2.092106330373379,
+     "volatility_daily_ann": 0.06708771102603003,
+     "volatility": 0.0719317209960729,
+     "sharpe": 2.0913775378453865,
      "positive_months": 0.7764705882352941,
      "best_month": 0.08347783964880806,
-     "worst_month": -0.0223014756629194,
+     "worst_month": -0.022301475662919623,
      "sharpe_note": null
     }
    },
@@ -2697,44 +2697,44 @@
     },
     {
      "year": 2023,
-     "fv2": 0.1456509126675738,
-     "max_drawdown": -0.046362586684742024,
+     "fv2": 0.1456509126675718,
+     "max_drawdown": -0.046362586684742135,
      "end": "2023-12-29",
-     "volatility": 0.06174157679076248,
-     "sharpe_daily": 1.6532185246458189,
+     "volatility": 0.06174157679076237,
+     "sharpe_daily": 1.6532185246457973,
      "phases": [
       "BACKTEST"
      ]
     },
     {
      "year": 2024,
-     "fv2": 0.18555631381535242,
+     "fv2": 0.18555631381535198,
      "max_drawdown": -0.04964987221070205,
      "end": "2024-12-31",
-     "volatility": 0.06482314028848053,
-     "sharpe_daily": 1.9234089160015932,
+     "volatility": 0.06482314028848049,
+     "sharpe_daily": 1.9234089160015881,
      "phases": [
       "BACKTEST"
      ]
     },
     {
      "year": 2025,
-     "fv2": 0.16831939283113262,
+     "fv2": 0.16831939283113173,
      "max_drawdown": -0.017552992925949806,
      "end": "2025-12-31",
-     "volatility": 0.04800145595037599,
-     "sharpe_daily": 2.3844568149782575,
+     "volatility": 0.04800145595037601,
+     "sharpe_daily": 2.3844568149782206,
      "phases": [
       "BACKTEST"
      ]
     },
     {
      "year": 2026,
-     "fv2": 0.2276235432022109,
-     "max_drawdown": -0.03315806220436479,
-     "end": "2026-12-29",
-     "volatility": 0.0739183927657651,
-     "sharpe_daily": 2.339350406009194,
+     "fv2": 0.22731348468557533,
+     "max_drawdown": -0.033158062204365124,
+     "end": "2026-12-30",
+     "volatility": 0.07378887319901774,
+     "sharpe_daily": 2.3307778571983233,
      "phases": [
       "BACKTEST",
       "LIVE",
@@ -2789,13 +2789,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.2485678945025083,
-     "correlation": 0.5055299302386974,
-     "information_ratio": 0.25108760406444697,
-     "up_capture": 0.6340379192190563,
-     "down_capture": 0.019820679939434264,
+     "beta": 0.24884946038611794,
+     "correlation": 0.5058590317793094,
+     "information_ratio": 0.2550250515965842,
+     "up_capture": 0.635125801651933,
+     "down_capture": 0.019820675185769753,
      "down_months": 27,
-     "fv2_avg_in_down_months": -0.000683306565458288,
+     "fv2_avg_in_down_months": -0.0006833065654583004,
      "fv2_positive_in_down_months": 0.5555555555555556,
      "ahead_months": 0.49411764705882355,
      "ahead_in_up_months": 0.27586206896551724,
@@ -2807,13 +2807,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.23626839271350975,
-     "correlation": 0.5110556084808229,
-     "information_ratio": 0.10274374412782687,
-     "up_capture": 0.5631825653389393,
-     "down_capture": -0.027265027310665515,
+     "beta": 0.23657769964706718,
+     "correlation": 0.5114608098882995,
+     "information_ratio": 0.1076779756792665,
+     "up_capture": 0.5644039652531321,
+     "down_capture": -0.027265040037839562,
      "down_months": 30,
-     "fv2_avg_in_down_months": 0.0008733606628315497,
+     "fv2_avg_in_down_months": 0.0008733606628315201,
      "fv2_positive_in_down_months": 0.5333333333333333,
      "ahead_months": 0.49411764705882355,
      "ahead_in_up_months": 0.2727272727272727,
@@ -2825,13 +2825,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.19858099870572432,
-     "correlation": 0.40114566099624827,
-     "information_ratio": 0.44566163108374945,
-     "up_capture": 0.5606792147678019,
-     "down_capture": -0.1572550413007989,
+     "beta": 0.1988824086971422,
+     "correlation": 0.4017171363525278,
+     "information_ratio": 0.44901514043546736,
+     "up_capture": 0.5618955527524931,
+     "down_capture": -0.15725501703836103,
      "down_months": 33,
-     "fv2_avg_in_down_months": 0.004989735033411679,
+     "fv2_avg_in_down_months": 0.004989735033411663,
      "fv2_positive_in_down_months": 0.6666666666666666,
      "ahead_months": 0.5058823529411764,
      "ahead_in_up_months": 0.25,
@@ -2843,13 +2843,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.3944569932192931,
-     "correlation": 0.5238467178669319,
-     "information_ratio": 0.9891625157504232,
-     "up_capture": 1.0008581622284376,
-     "down_capture": 0.03557011263609794,
+     "beta": 0.3948886330569523,
+     "correlation": 0.5241444208477709,
+     "information_ratio": 0.9925282510926848,
+     "up_capture": 1.002210924614579,
+     "down_capture": 0.03557011263609903,
      "down_months": 30,
-     "fv2_avg_in_down_months": -0.0007245609593520312,
+     "fv2_avg_in_down_months": -0.0007245609593520534,
      "fv2_positive_in_down_months": 0.5333333333333333,
      "ahead_months": 0.5764705882352941,
      "ahead_in_up_months": 0.41818181818181815,
@@ -2861,16 +2861,16 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.4925510169426485,
-     "correlation": 0.4595041613393338,
-     "information_ratio": 1.6494792474540938,
-     "up_capture": 1.4692688156087612,
-     "down_capture": 0.0037174691690268014,
+     "beta": 0.502798438307643,
+     "correlation": 0.46544186862384596,
+     "information_ratio": 1.7087634996796985,
+     "up_capture": 1.512372625065976,
+     "down_capture": 0.0037174691690277416,
      "down_months": 31,
-     "fv2_avg_in_down_months": -5.663919986934141e-05,
+     "fv2_avg_in_down_months": -5.663919986935574e-05,
      "fv2_positive_in_down_months": 0.41935483870967744,
-     "ahead_months": 0.6823529411764706,
-     "ahead_in_up_months": 0.5925925925925926,
+     "ahead_months": 0.6941176470588235,
+     "ahead_in_up_months": 0.6111111111111112,
      "ahead_in_down_months": 0.8387096774193549,
      "ahead_rolling_12m": 1.0,
      "ahead_rolling_36m": 1.0
@@ -2880,10 +2880,10 @@
     "indices": {
      "MSCI World": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.17593,
-      "index_annual": 0.13056,
-      "gap_annual": 0.04538,
+      "end": "2026-12-30",
+      "fv2_annual": 0.17582,
+      "index_annual": 0.12994,
+      "gap_annual": 0.04588,
       "years": [
        {
         "year": 2019,
@@ -2895,7 +2895,7 @@
        {
         "year": 2020,
         "fv2": 0.22712,
-        "index": 0.05453,
+        "index": 0.05452,
         "gap": 0.17259,
         "partial": false
        },
@@ -2936,19 +2936,19 @@
        },
        {
         "year": 2026,
-        "fv2": 0.22762,
-        "index": 0.19102,
-        "gap": 0.03661,
+        "fv2": 0.22731,
+        "index": 0.18684,
+        "gap": 0.04048,
         "partial": true
        }
       ]
      },
      "S&P 500": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.17593,
-      "index_annual": 0.14928,
-      "gap_annual": 0.02665,
+      "end": "2026-12-30",
+      "fv2_annual": 0.17582,
+      "index_annual": 0.14846,
+      "gap_annual": 0.02736,
       "years": [
        {
         "year": 2019,
@@ -3001,19 +3001,19 @@
        },
        {
         "year": 2026,
-        "fv2": 0.22762,
-        "index": 0.20125,
-        "gap": 0.02637,
+        "fv2": 0.22731,
+        "index": 0.1956,
+        "gap": 0.03172,
         "partial": true
        }
       ]
      },
      "STOXX Europe 600": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.17593,
-      "index_annual": 0.09958,
-      "gap_annual": 0.07635,
+      "end": "2026-12-30",
+      "fv2_annual": 0.17582,
+      "index_annual": 0.09928,
+      "gap_annual": 0.07654,
       "years": [
        {
         "year": 2019,
@@ -3025,7 +3025,7 @@
        {
         "year": 2020,
         "fv2": 0.22712,
-        "index": -0.01803,
+        "index": -0.01804,
         "gap": 0.24515,
         "partial": false
        },
@@ -3066,9 +3066,9 @@
        },
        {
         "year": 2026,
-        "fv2": 0.22762,
-        "index": 0.15013,
-        "gap": 0.07749,
+        "fv2": 0.22731,
+        "index": 0.14821,
+        "gap": 0.07911,
         "partial": true
        }
       ]
@@ -3255,23 +3255,23 @@
     },
     {
      "month": "2023-08",
-     "ret": 0.0048563910595771365
+     "ret": 0.004856391059576914
     },
     {
      "month": "2023-09",
-     "ret": 0.000726048874439611
+     "ret": 0.0007260488744393889
     },
     {
      "month": "2023-10",
-     "ret": -0.0223014756629194
+     "ret": -0.022301475662919623
     },
     {
      "month": "2023-11",
-     "ret": 0.07230756150812323
+     "ret": 0.07230756150812234
     },
     {
      "month": "2023-12",
-     "ret": 0.03497141461748754
+     "ret": 0.03497141461748732
     },
     {
      "month": "2024-01",
@@ -3279,11 +3279,11 @@
     },
     {
      "month": "2024-02",
-     "ret": 0.01189633987667671
+     "ret": 0.011896339876676487
     },
     {
      "month": "2024-03",
-     "ret": 0.014439188254268043
+     "ret": 0.01443918825426782
     },
     {
      "month": "2024-04",
@@ -3295,7 +3295,7 @@
     },
     {
      "month": "2024-06",
-     "ret": 0.01352180887349741
+     "ret": 0.013521808873497188
     },
     {
      "month": "2024-07",
@@ -3311,19 +3311,19 @@
     },
     {
      "month": "2024-10",
-     "ret": 0.024563643942046465
+     "ret": 0.024563643942046243
     },
     {
      "month": "2024-11",
-     "ret": 0.02228509502772158
+     "ret": 0.022285095027721802
     },
     {
      "month": "2024-12",
-     "ret": 0.013754413096973783
+     "ret": 0.013754413096974005
     },
     {
      "month": "2025-01",
-     "ret": 0.018679676624014707
+     "ret": 0.018679676624014485
     },
     {
      "month": "2025-02",
@@ -3335,11 +3335,11 @@
     },
     {
      "month": "2025-04",
-     "ret": 0.020294374543252447
+     "ret": 0.02029437454325267
     },
     {
      "month": "2025-05",
-     "ret": 0.02374194871914126
+     "ret": 0.023741948719141037
     },
     {
      "month": "2025-06",
@@ -3351,11 +3351,11 @@
     },
     {
      "month": "2025-08",
-     "ret": -0.008584080865483346
+     "ret": -0.008584080865483457
     },
     {
      "month": "2025-09",
-     "ret": 0.03849116186638368
+     "ret": 0.03849116186638324
     },
     {
      "month": "2025-10",
@@ -3371,15 +3371,15 @@
     },
     {
      "month": "2026-01",
-     "ret": 0.06671773405111892
+     "ret": 0.06671773405111847
     },
     {
      "month": "2026-02",
-     "ret": 0.027371724282755583
+     "ret": 0.02737172428275536
     },
     {
      "month": "2026-03",
-     "ret": -0.0050647885937833426
+     "ret": -0.005064788593783454
     },
     {
      "month": "2026-04",
@@ -3387,7 +3387,7 @@
     },
     {
      "month": "2026-05",
-     "ret": 0.046730744968898064
+     "ret": 0.04673074496889762
     },
     {
      "month": "2026-06",
@@ -3395,7 +3395,7 @@
     },
     {
      "month": "2026-07",
-     "ret": -0.018257753516076503
+     "ret": -0.018257753516076725
     },
     {
      "month": "2026-08",
@@ -3407,15 +3407,15 @@
     },
     {
      "month": "2026-10",
-     "ret": -0.006625929184636337
+     "ret": -0.006625929184636448
     },
     {
      "month": "2026-11",
-     "ret": 0.002502055990792451
+     "ret": 0.002502055990792673
     },
     {
      "month": "2026-12",
-     "ret": 0.010329295474190703
+     "ret": 0.010074118547679811
     }
    ],
    "rolling": [
@@ -3859,17 +3859,17 @@
     },
     {
      "month": "2026-12",
-     "return_12m": 0.22762,
-     "volatility_12m": 0.09876,
-     "sharpe_12m": 1.9095
+     "return_12m": 0.22731,
+     "volatility_12m": 0.09878,
+     "sharpe_12m": 1.90564
     }
    ],
    "exposure": {
-    "invested_average": 0.6317660756736222,
+    "invested_average": 0.6317253111698224,
     "invested_max": 1.25,
-    "borrowed_average": 0.028767788260201377,
+    "borrowed_average": 0.0287525510842161,
     "borrowed_max": 0.25,
-    "borrowed_share_of_sessions": 0.17064122946475888,
+    "borrowed_share_of_sessions": 0.1705508474576271,
     "borrowed_latest": 0.0
    }
   },
@@ -3883,15 +3883,15 @@
      "start": "2019-11-29",
      "end": "2026-11-13",
      "sessions": 1853,
-     "cumulative": 4.204000632194969,
-     "annualised": 0.2675590690587717,
+     "cumulative": 4.204000632194971,
+     "annualised": 0.2675590690587719,
      "max_drawdown": -0.09002802927419395,
-     "current_drawdown": -0.025449445906944423,
+     "current_drawdown": -0.025449445906944645,
      "cash_cumulative": 0.10317846936967201,
      "months": 84,
-     "volatility_daily_ann": 0.09305440001332216,
-     "volatility": 0.10144817448349794,
-     "sharpe": 2.2466096378510803,
+     "volatility_daily_ann": 0.09305440001332219,
+     "volatility": 0.1014481744834979,
+     "sharpe": 2.2466096378510807,
      "positive_months": 0.7976190476190477,
      "best_month": 0.11845007537936625,
      "worst_month": -0.03144246501326342,
@@ -3899,43 +3899,43 @@
     },
     "since_freeze": {
      "start": "2026-11-13",
-     "end": "2026-12-29",
-     "sessions": 34,
-     "cumulative": 0.013109703447891974,
+     "end": "2026-12-30",
+     "sessions": 35,
+     "cumulative": 0.01269007706581049,
      "annualised": null,
-     "max_drawdown": -0.018857737366585137,
-     "current_drawdown": 0.0,
-     "cash_cumulative": 0.003170545409589165,
+     "max_drawdown": -0.018857737366584915,
+     "current_drawdown": -0.00041419639023621,
+     "cash_cumulative": 0.00324572746879781,
      "months": 1,
-     "volatility_daily_ann": 0.06252517144715676,
+     "volatility_daily_ann": 0.06163666965704577,
      "sharpe_note": "Sharpe not published before 12 monthly observations"
     },
     "live": {
      "start": "2026-12-06",
-     "end": "2026-12-29",
-     "sessions": 17,
-     "cumulative": 0.0044081666499704575,
+     "end": "2026-12-30",
+     "sessions": 18,
+     "cumulative": 0.003992144413020204,
      "annualised": null,
      "max_drawdown": -0.016412439825365333,
-     "current_drawdown": 0.0,
-     "cash_cumulative": 0.001606315958831539,
+     "current_drawdown": -0.00041419639023621,
+     "cash_cumulative": 0.0016813807877329445,
      "months": 0,
      "volatility_daily_ann": null,
      "sharpe_note": "Sharpe not published before 12 monthly observations"
     },
     "full": {
      "start": "2019-11-29",
-     "end": "2026-12-29",
-     "sessions": 1887,
-     "cumulative": 4.272223537225687,
-     "annualised": 0.26454976797762786,
+     "end": "2026-12-30",
+     "sessions": 1888,
+     "cumulative": 4.270039801268052,
+     "annualised": 0.26436115855918896,
      "max_drawdown": -0.09002802927419395,
-     "current_drawdown": -0.012673377147805698,
-     "cash_cumulative": 0.10667614680168946,
+     "current_drawdown": -0.013082324270975443,
+     "cash_cumulative": 0.10675908603069129,
      "months": 85,
-     "volatility_daily_ann": 0.0925884172051884,
-     "volatility": 0.10089017377327707,
-     "sharpe": 2.2455410055669516,
+     "volatility_daily_ann": 0.09256512285839363,
+     "volatility": 0.10089396601341465,
+     "sharpe": 2.24473926243696,
      "positive_months": 0.8,
      "best_month": 0.11845007537936625,
      "worst_month": -0.03144246501326342,
@@ -4000,33 +4000,33 @@
     },
     {
      "year": 2024,
-     "fv2": 0.2673161551601211,
-     "max_drawdown": -0.0687241150058272,
+     "fv2": 0.2673161551601213,
+     "max_drawdown": -0.06872411500582709,
      "end": "2024-12-31",
-     "volatility": 0.09033959500518722,
-     "sharpe_daily": 2.0807642010876237,
+     "volatility": 0.09033959500518739,
+     "sharpe_daily": 2.0807642010876166,
      "phases": [
       "BACKTEST"
      ]
     },
     {
      "year": 2025,
-     "fv2": 0.25239771666052335,
-     "max_drawdown": -0.023512648167401395,
+     "fv2": 0.2523977166605236,
+     "max_drawdown": -0.023512648167401173,
      "end": "2025-12-31",
-     "volatility": 0.0665847085586508,
-     "sharpe_daily": 2.6413551981484886,
+     "volatility": 0.06658470855865063,
+     "sharpe_daily": 2.641355198148491,
      "phases": [
       "BACKTEST"
      ]
     },
     {
      "year": 2026,
-     "fv2": 0.3361847883105753,
-     "max_drawdown": -0.044264943139840196,
-     "end": "2026-12-29",
-     "volatility": 0.10248547394227929,
-     "sharpe_daily": 2.478358535305089,
+     "fv2": 0.33563134539456807,
+     "max_drawdown": -0.044264943139840085,
+     "end": "2026-12-30",
+     "volatility": 0.10230707976830132,
+     "sharpe_daily": 2.4691744958023443,
      "phases": [
       "BACKTEST",
       "LIVE",
@@ -4081,13 +4081,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.3467119677045754,
-     "correlation": 0.502725874945743,
-     "information_ratio": 0.8339754766935873,
-     "up_capture": 0.9137670070527641,
-     "down_capture": 0.004757751945693159,
+     "beta": 0.3471294450173156,
+     "correlation": 0.5030828542517644,
+     "information_ratio": 0.8380463528140542,
+     "up_capture": 0.9153070060805256,
+     "down_capture": 0.0047577508046241805,
      "down_months": 27,
-     "fv2_avg_in_down_months": -0.00016402076776619764,
+     "fv2_avg_in_down_months": -0.00016402076776618943,
      "fv2_positive_in_down_months": 0.5925925925925926,
      "ahead_months": 0.5529411764705883,
      "ahead_in_up_months": 0.3793103448275862,
@@ -4099,13 +4099,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.3289940230870478,
-     "correlation": 0.5073540202444484,
-     "information_ratio": 0.6622075723484374,
-     "up_capture": 0.8111475111418535,
-     "down_capture": -0.0634219627760876,
+     "beta": 0.32945735450613434,
+     "correlation": 0.5078003797452795,
+     "information_ratio": 0.667358803987327,
+     "up_capture": 0.8128808660345814,
+     "down_capture": -0.06342199238113455,
      "down_months": 30,
-     "fv2_avg_in_down_months": 0.002031549311030186,
+     "fv2_avg_in_down_months": 0.002031549311030182,
      "fv2_positive_in_down_months": 0.5666666666666667,
      "ahead_months": 0.5411764705882353,
      "ahead_in_up_months": 0.36363636363636365,
@@ -4117,13 +4117,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.27930996040869405,
-     "correlation": 0.40225821889608904,
-     "information_ratio": 0.9723531576098765,
-     "up_capture": 0.8099484095581554,
-     "down_capture": -0.24471473744153,
+     "beta": 0.2797276305369021,
+     "correlation": 0.40282825008635775,
+     "information_ratio": 0.9762979419290841,
+     "up_capture": 0.8115946558753957,
+     "down_capture": -0.244714699685182,
      "down_months": 33,
-     "fv2_avg_in_down_months": 0.0077648493078736015,
+     "fv2_avg_in_down_months": 0.007764849307873585,
      "fv2_positive_in_down_months": 0.6666666666666666,
      "ahead_months": 0.5647058823529412,
      "ahead_in_up_months": 0.34615384615384615,
@@ -4135,13 +4135,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.5484521989283223,
-     "correlation": 0.5192827731654328,
-     "information_ratio": 1.6549775388706196,
-     "up_capture": 1.4377988170047544,
-     "down_capture": 0.005964422776508482,
+     "beta": 0.5490749877383494,
+     "correlation": 0.5195929531608235,
+     "information_ratio": 1.657961146863267,
+     "up_capture": 1.4396973463523208,
+     "down_capture": 0.005964422776508663,
      "down_months": 30,
-     "fv2_avg_in_down_months": -0.00012149491718343268,
+     "fv2_avg_in_down_months": -0.00012149491718343638,
      "fv2_positive_in_down_months": 0.5333333333333333,
      "ahead_months": 0.6470588235294118,
      "ahead_in_up_months": 0.5636363636363636,
@@ -4153,16 +4153,16 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.67383776846976,
-     "correlation": 0.4481817254561515,
-     "information_ratio": 2.1077859880454706,
-     "up_capture": 2.0990383768366834,
-     "down_capture": -0.07280450224090111,
+     "beta": 0.6889071095336198,
+     "correlation": 0.4546607366507255,
+     "information_ratio": 2.155741629482927,
+     "up_capture": 2.1605463130378197,
+     "down_capture": -0.07280450224090135,
      "down_months": 31,
-     "fv2_avg_in_down_months": 0.001109246254997141,
+     "fv2_avg_in_down_months": 0.0011092462549971444,
      "fv2_positive_in_down_months": 0.4838709677419355,
-     "ahead_months": 0.6823529411764706,
-     "ahead_in_up_months": 0.6481481481481481,
+     "ahead_months": 0.6941176470588235,
+     "ahead_in_up_months": 0.6666666666666666,
      "ahead_in_down_months": 0.7419354838709677,
      "ahead_rolling_12m": 1.0,
      "ahead_rolling_36m": 1.0
@@ -4172,10 +4172,10 @@
     "indices": {
      "MSCI World": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.26455,
-      "index_annual": 0.13056,
-      "gap_annual": 0.13399,
+      "end": "2026-12-30",
+      "fv2_annual": 0.26436,
+      "index_annual": 0.12994,
+      "gap_annual": 0.13442,
       "years": [
        {
         "year": 2019,
@@ -4187,7 +4187,7 @@
        {
         "year": 2020,
         "fv2": 0.35299,
-        "index": 0.05453,
+        "index": 0.05452,
         "gap": 0.29846,
         "partial": false
        },
@@ -4228,19 +4228,19 @@
        },
        {
         "year": 2026,
-        "fv2": 0.33618,
-        "index": 0.19102,
-        "gap": 0.14517,
+        "fv2": 0.33563,
+        "index": 0.18684,
+        "gap": 0.1488,
         "partial": true
        }
       ]
      },
      "S&P 500": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.26455,
-      "index_annual": 0.14928,
-      "gap_annual": 0.11527,
+      "end": "2026-12-30",
+      "fv2_annual": 0.26436,
+      "index_annual": 0.14846,
+      "gap_annual": 0.11591,
       "years": [
        {
         "year": 2019,
@@ -4293,19 +4293,19 @@
        },
        {
         "year": 2026,
-        "fv2": 0.33618,
-        "index": 0.20125,
-        "gap": 0.13493,
+        "fv2": 0.33563,
+        "index": 0.1956,
+        "gap": 0.14003,
         "partial": true
        }
       ]
      },
      "STOXX Europe 600": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.26455,
-      "index_annual": 0.09958,
-      "gap_annual": 0.16497,
+      "end": "2026-12-30",
+      "fv2_annual": 0.26436,
+      "index_annual": 0.09928,
+      "gap_annual": 0.16508,
       "years": [
        {
         "year": 2019,
@@ -4317,7 +4317,7 @@
        {
         "year": 2020,
         "fv2": 0.35299,
-        "index": -0.01803,
+        "index": -0.01804,
         "gap": 0.37102,
         "partial": false
        },
@@ -4358,9 +4358,9 @@
        },
        {
         "year": 2026,
-        "fv2": 0.33618,
-        "index": 0.15013,
-        "gap": 0.18605,
+        "fv2": 0.33563,
+        "index": 0.14821,
+        "gap": 0.18743,
         "partial": true
        }
       ]
@@ -4571,11 +4571,11 @@
     },
     {
      "month": "2024-02",
-     "ret": 0.016765852610732157
+     "ret": 0.0167658526107326
     },
     {
      "month": "2024-03",
-     "ret": 0.02035580174806295
+     "ret": 0.02035580174806273
     },
     {
      "month": "2024-04",
@@ -4583,7 +4583,7 @@
     },
     {
      "month": "2024-05",
-     "ret": 0.017333044538241804
+     "ret": 0.017333044538242026
     },
     {
      "month": "2024-06",
@@ -4591,11 +4591,11 @@
     },
     {
      "month": "2024-07",
-     "ret": 0.026118333038439356
+     "ret": 0.026118333038439134
     },
     {
      "month": "2024-08",
-     "ret": -0.010102218245495287
+     "ret": -0.010102218245495065
     },
     {
      "month": "2024-09",
@@ -4603,7 +4603,7 @@
     },
     {
      "month": "2024-10",
-     "ret": 0.03493433583305561
+     "ret": 0.034934335833055385
     },
     {
      "month": "2024-11",
@@ -4611,7 +4611,7 @@
     },
     {
      "month": "2024-12",
-     "ret": 0.018726236561860565
+     "ret": 0.018726236561860343
     },
     {
      "month": "2025-01",
@@ -4619,7 +4619,7 @@
     },
     {
      "month": "2025-02",
-     "ret": 0.00024725663124058883
+     "ret": 0.0002472566312408109
     },
     {
      "month": "2025-03",
@@ -4631,7 +4631,7 @@
     },
     {
      "month": "2025-05",
-     "ret": 0.034224709401032394
+     "ret": 0.03422470940103217
     },
     {
      "month": "2025-06",
@@ -4643,7 +4643,7 @@
     },
     {
      "month": "2025-08",
-     "ret": -0.010573854993661702
+     "ret": -0.010573854993661813
     },
     {
      "month": "2025-09",
@@ -4651,11 +4651,11 @@
     },
     {
      "month": "2025-10",
-     "ret": 0.04886051220162346
+     "ret": 0.048860512201623685
     },
     {
      "month": "2025-11",
-     "ret": 0.0015905985400945788
+     "ret": 0.0015905985400943567
     },
     {
      "month": "2025-12",
@@ -4663,7 +4663,7 @@
     },
     {
      "month": "2026-01",
-     "ret": 0.09550291969904579
+     "ret": 0.09550291969904556
     },
     {
      "month": "2026-02",
@@ -4671,11 +4671,11 @@
     },
     {
      "month": "2026-03",
-     "ret": -0.006812472106785927
+     "ret": -0.006812472106785816
     },
     {
      "month": "2026-04",
-     "ret": 0.09592167830920895
+     "ret": 0.09592167830920872
     },
     {
      "month": "2026-05",
@@ -4683,31 +4683,31 @@
     },
     {
      "month": "2026-06",
-     "ret": 0.015733863079233634
+     "ret": 0.015733863079233856
     },
     {
      "month": "2026-07",
-     "ret": -0.024172380844329933
+     "ret": -0.024172380844330044
     },
     {
      "month": "2026-08",
-     "ret": 0.00743830127930134
+     "ret": 0.007438301279301562
     },
     {
      "month": "2026-09",
-     "ret": 0.005403201914577549
+     "ret": 0.005403201914577105
     },
     {
      "month": "2026-10",
-     "ret": -0.008854733479909838
+     "ret": -0.008854733479909949
     },
     {
      "month": "2026-11",
-     "ret": 0.003169603319874259
+     "ret": 0.003169603319874481
     },
     {
      "month": "2026-12",
-     "ret": 0.01398404962940658
+     "ret": 0.013564061096293045
     }
    ],
    "rolling": [
@@ -5151,17 +5151,17 @@
     },
     {
      "month": "2026-12",
-     "return_12m": 0.33618,
-     "volatility_12m": 0.13932,
-     "sharpe_12m": 2.00406
+     "return_12m": 0.33563,
+     "volatility_12m": 0.13936,
+     "sharpe_12m": 1.99988
     }
    ],
    "exposure": {
-    "invested_average": 0.740028567986619,
+    "invested_average": 0.73997176052741,
     "invested_max": 1.5,
-    "borrowed_average": 0.07462912046208266,
+    "borrowed_average": 0.0745895923262447,
     "borrowed_max": 0.5,
-    "borrowed_share_of_sessions": 0.24165341812400637,
+    "borrowed_share_of_sessions": 0.24152542372881355,
     "borrowed_latest": 0.0
    },
    "ledger_match_max_abs": 1.3200087487907214e-09
@@ -5176,62 +5176,62 @@
      "start": "2019-11-29",
      "end": "2026-11-13",
      "sessions": 1853,
-     "cumulative": 2.860823709250387,
-     "annualised": 0.21431376155577508,
+     "cumulative": 2.8608237092503823,
+     "annualised": 0.21431376155577486,
      "max_drawdown": -0.07901267761265562,
      "current_drawdown": -0.026472869503335716,
      "cash_cumulative": 0.10317846936967201,
      "months": 84,
-     "volatility_daily_ann": 0.08076216108179878,
-     "volatility": 0.08721086889647782,
-     "sharpe": 2.101892122008591,
+     "volatility_daily_ann": 0.08076216108179879,
+     "volatility": 0.0872108688964779,
+     "sharpe": 2.1018921220085875,
      "positive_months": 0.7619047619047619,
      "best_month": 0.10109350185448163,
-     "worst_month": -0.027494565775650015,
+     "worst_month": -0.027494565775650237,
      "sharpe_note": null
     },
     "since_freeze": {
      "start": "2026-11-13",
-     "end": "2026-12-29",
-     "sessions": 34,
-     "cumulative": 0.01022067484895306,
+     "end": "2026-12-30",
+     "sessions": 35,
+     "cumulative": 0.009825303582521538,
      "annualised": null,
      "max_drawdown": -0.01691507407492876,
-     "current_drawdown": 0.0,
-     "cash_cumulative": 0.003170545409589165,
+     "current_drawdown": -0.0003913711887656435,
+     "cash_cumulative": 0.00324572746879781,
      "months": 1,
-     "volatility_daily_ann": 0.054887313082784425,
+     "volatility_daily_ann": 0.05410639077842717,
      "sharpe_note": "Sharpe not published before 12 monthly observations"
     },
     "live": {
      "start": "2026-12-06",
-     "end": "2026-12-29",
-     "sessions": 17,
-     "cumulative": 0.003233764729549282,
+     "end": "2026-12-30",
+     "sessions": 18,
+     "cumulative": 0.002841127938437049,
      "annualised": null,
      "max_drawdown": -0.014677923884824695,
-     "current_drawdown": 0.0,
-     "cash_cumulative": 0.001606315958831539,
+     "current_drawdown": -0.0003913711887656435,
+     "cash_cumulative": 0.0016813807877329445,
      "months": 0,
      "volatility_daily_ann": null,
      "sharpe_note": "Sharpe not published before 12 monthly observations"
     },
     "full": {
      "start": "2019-11-29",
-     "end": "2026-12-29",
-     "sessions": 1887,
-     "cumulative": 2.9002839330317647,
-     "annualised": 0.2118669089733629,
+     "end": "2026-12-30",
+     "sessions": 1888,
+     "cumulative": 2.898757474272364,
+     "annualised": 0.211709985938763,
      "max_drawdown": -0.07901267761265562,
-     "current_drawdown": -0.01652276524589502,
-     "cash_cumulative": 0.10667614680168946,
+     "current_drawdown": -0.016907669900384947,
+     "cash_cumulative": 0.10675908603069129,
      "months": 85,
-     "volatility_daily_ann": 0.08036483818489518,
-     "volatility": 0.08673925416751985,
-     "sharpe": 2.0990638113369586,
+     "volatility_daily_ann": 0.08034459362779929,
+     "volatility": 0.08674262531600273,
+     "sharpe": 2.0981890008963027,
      "positive_months": 0.7647058823529411,
      "best_month": 0.10109350185448163,
-     "worst_month": -0.027494565775650015,
+     "worst_month": -0.027494565775650237,
      "sharpe_note": null
     }
    },
@@ -5282,44 +5282,44 @@
     },
     {
      "year": 2023,
-     "fv2": 0.17081923030722734,
-     "max_drawdown": -0.05565878406171609,
+     "fv2": 0.1708192303072269,
+     "max_drawdown": -0.055658784061716426,
      "end": "2023-12-29",
-     "volatility": 0.07373300730787695,
-     "sharpe_daily": 1.6795713651992026,
+     "volatility": 0.07373300730787721,
+     "sharpe_daily": 1.6795713651991893,
      "phases": [
       "BACKTEST"
      ]
     },
     {
      "year": 2024,
-     "fv2": 0.21675053127408828,
-     "max_drawdown": -0.059565563170361324,
+     "fv2": 0.21675053127408805,
+     "max_drawdown": -0.05956556317036121,
      "end": "2024-12-31",
-     "volatility": 0.07770603203912982,
-     "sharpe_daily": 1.9245930802473112,
+     "volatility": 0.07770603203912985,
+     "sharpe_daily": 1.924593080247306,
      "phases": [
       "BACKTEST"
      ]
     },
     {
      "year": 2025,
-     "fv2": 0.20205085483783525,
+     "fv2": 0.20205085483783547,
      "max_drawdown": -0.02141111751912883,
      "end": "2025-12-31",
-     "volatility": 0.05732767439991412,
-     "sharpe_daily": 2.433332773733363,
+     "volatility": 0.05732767439991409,
+     "sharpe_daily": 2.4333327737333743,
      "phases": [
       "BACKTEST"
      ]
     },
     {
      "year": 2026,
-     "fv2": 0.2722151697751589,
-     "max_drawdown": -0.041033668555664926,
-     "end": "2026-12-29",
-     "volatility": 0.08887630219590553,
-     "sharpe_daily": 2.331858106890553,
+     "fv2": 0.27171726141179664,
+     "max_drawdown": -0.041033668555664704,
+     "end": "2026-12-30",
+     "volatility": 0.0887214766995781,
+     "sharpe_daily": 2.322521386834723,
      "phases": [
       "BACKTEST",
       "LIVE",
@@ -5374,13 +5374,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.2994848468843751,
-     "correlation": 0.5050919484384996,
-     "information_ratio": 0.49917135822954783,
-     "up_capture": 0.7591371787474301,
-     "down_capture": 0.031553123643001876,
+     "beta": 0.29983312141221086,
+     "correlation": 0.5054291666579763,
+     "information_ratio": 0.5031053061912472,
+     "up_capture": 0.7603915525022625,
+     "down_capture": 0.03155311607550396,
      "down_months": 27,
-     "fv2_avg_in_down_months": -0.001087775828672995,
+     "fv2_avg_in_down_months": -0.0010877758286730321,
      "fv2_positive_in_down_months": 0.5185185185185185,
      "ahead_months": 0.5411764705882353,
      "ahead_in_up_months": 0.3448275862068966,
@@ -5392,13 +5392,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.28415438923622943,
-     "correlation": 0.5096953286821244,
-     "information_ratio": 0.33875534594501966,
-     "up_capture": 0.674480118527743,
-     "down_capture": -0.02469010221531002,
+     "beta": 0.2845415512953804,
+     "correlation": 0.5101197535408195,
+     "information_ratio": 0.34372701838225506,
+     "up_capture": 0.675898476246337,
+     "down_capture": -0.024690113740521425,
      "down_months": 30,
-     "fv2_avg_in_down_months": 0.0007908799720037959,
+     "fv2_avg_in_down_months": 0.0007908799720037404,
      "fv2_positive_in_down_months": 0.5,
      "ahead_months": 0.5058823529411764,
      "ahead_in_up_months": 0.3090909090909091,
@@ -5410,13 +5410,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.2412758832031061,
-     "correlation": 0.4041747999989012,
-     "information_ratio": 0.6718868962267542,
-     "up_capture": 0.6716907570145367,
-     "down_capture": -0.1807777341229809,
+     "beta": 0.24163166650405193,
+     "correlation": 0.404735770380543,
+     "information_ratio": 0.6754779973084019,
+     "up_capture": 0.6730824637780618,
+     "down_capture": -0.1807777062312922,
      "down_months": 33,
-     "fv2_avg_in_down_months": 0.00573611494901968,
+     "fv2_avg_in_down_months": 0.005736114949019637,
      "fv2_positive_in_down_months": 0.6363636363636364,
      "ahead_months": 0.5411764705882353,
      "ahead_in_up_months": 0.3076923076923077,
@@ -5428,13 +5428,13 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.47338530737056633,
-     "correlation": 0.5213304527752765,
-     "information_ratio": 1.285003599005188,
-     "up_capture": 1.1969470790663055,
-     "down_capture": 0.0517940576961784,
+     "beta": 0.47390416305281785,
+     "correlation": 0.5216206157347166,
+     "information_ratio": 1.288075926536947,
+     "up_capture": 1.1984888026611416,
+     "down_capture": 0.051794057696180396,
      "down_months": 30,
-     "fv2_avg_in_down_months": -0.0010550417007955336,
+     "fv2_avg_in_down_months": -0.0010550417007955744,
      "fv2_positive_in_down_months": 0.5,
      "ahead_months": 0.5882352941176471,
      "ahead_in_up_months": 0.45454545454545453,
@@ -5446,16 +5446,16 @@
      "start": "2019-12",
      "end": "2026-12",
      "months": 85,
-     "beta": 0.5825547143609278,
-     "correlation": 0.4506804326112666,
-     "information_ratio": 1.8346237623791843,
-     "up_capture": 1.7469758190961484,
-     "down_capture": -0.0007713754448615605,
+     "beta": 0.5953183330392958,
+     "correlation": 0.4569920797973913,
+     "information_ratio": 1.8874516092416744,
+     "up_capture": 1.7981076746802978,
+     "down_capture": -0.0007713754448608553,
      "down_months": 31,
-     "fv2_avg_in_down_months": 1.1752642996970362e-05,
+     "fv2_avg_in_down_months": 1.1752642996959618e-05,
      "fv2_positive_in_down_months": 0.41935483870967744,
-     "ahead_months": 0.6823529411764706,
-     "ahead_in_up_months": 0.6296296296296297,
+     "ahead_months": 0.6941176470588235,
+     "ahead_in_up_months": 0.6481481481481481,
      "ahead_in_down_months": 0.7741935483870968,
      "ahead_rolling_12m": 1.0,
      "ahead_rolling_36m": 1.0
@@ -5465,10 +5465,10 @@
     "indices": {
      "MSCI World": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.21187,
-      "index_annual": 0.13056,
-      "gap_annual": 0.08131,
+      "end": "2026-12-30",
+      "fv2_annual": 0.21171,
+      "index_annual": 0.12994,
+      "gap_annual": 0.08177,
       "years": [
        {
         "year": 2019,
@@ -5480,7 +5480,7 @@
        {
         "year": 2020,
         "fv2": 0.28287,
-        "index": 0.05453,
+        "index": 0.05452,
         "gap": 0.22835,
         "partial": false
        },
@@ -5521,19 +5521,19 @@
        },
        {
         "year": 2026,
-        "fv2": 0.27222,
-        "index": 0.19102,
-        "gap": 0.0812,
+        "fv2": 0.27172,
+        "index": 0.18684,
+        "gap": 0.08488,
         "partial": true
        }
       ]
      },
      "S&P 500": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.21187,
-      "index_annual": 0.14928,
-      "gap_annual": 0.06258,
+      "end": "2026-12-30",
+      "fv2_annual": 0.21171,
+      "index_annual": 0.14846,
+      "gap_annual": 0.06325,
       "years": [
        {
         "year": 2019,
@@ -5586,19 +5586,19 @@
        },
        {
         "year": 2026,
-        "fv2": 0.27222,
-        "index": 0.20125,
-        "gap": 0.07096,
+        "fv2": 0.27172,
+        "index": 0.1956,
+        "gap": 0.07612,
         "partial": true
        }
       ]
      },
      "STOXX Europe 600": {
       "start": "2019-11-29",
-      "end": "2026-12-29",
-      "fv2_annual": 0.21187,
-      "index_annual": 0.09958,
-      "gap_annual": 0.11229,
+      "end": "2026-12-30",
+      "fv2_annual": 0.21171,
+      "index_annual": 0.09928,
+      "gap_annual": 0.11243,
       "years": [
        {
         "year": 2019,
@@ -5610,7 +5610,7 @@
        {
         "year": 2020,
         "fv2": 0.28287,
-        "index": -0.01803,
+        "index": -0.01804,
         "gap": 0.30091,
         "partial": false
        },
@@ -5651,9 +5651,9 @@
        },
        {
         "year": 2026,
-        "fv2": 0.27222,
-        "index": 0.15013,
-        "gap": 0.12208,
+        "fv2": 0.27172,
+        "index": 0.14821,
+        "gap": 0.12351,
         "partial": true
        }
       ]
@@ -5836,7 +5836,7 @@
     },
     {
      "month": "2023-07",
-     "ret": 0.013519391908913825
+     "ret": 0.013519391908913603
     },
     {
      "month": "2023-08",
@@ -5844,27 +5844,27 @@
     },
     {
      "month": "2023-09",
-     "ret": -0.0003024278101557698
+     "ret": -0.00030242781015610287
     },
     {
      "month": "2023-10",
-     "ret": -0.027494565775650015
+     "ret": -0.027494565775650237
     },
     {
      "month": "2023-11",
-     "ret": 0.08685755547676965
+     "ret": 0.0868575554767701
     },
     {
      "month": "2023-12",
-     "ret": 0.0417752290509954
+     "ret": 0.04177522905099562
     },
     {
      "month": "2024-01",
-     "ret": 0.019051728993335626
+     "ret": 0.019051728993335848
     },
     {
      "month": "2024-02",
-     "ret": 0.013722669359960138
+     "ret": 0.01372266935996036
     },
     {
      "month": "2024-03",
@@ -5872,7 +5872,7 @@
     },
     {
      "month": "2024-04",
-     "ret": -0.018266113550714058
+     "ret": -0.018266113550714502
     },
     {
      "month": "2024-05",
@@ -5884,23 +5884,23 @@
     },
     {
      "month": "2024-07",
-     "ret": 0.021650190310137596
+     "ret": 0.021650190310137374
     },
     {
      "month": "2024-08",
-     "ret": -0.009287784240001762
+     "ret": -0.009287784240001984
     },
     {
      "month": "2024-09",
-     "ret": 0.05569429728912123
+     "ret": 0.05569429728912101
     },
     {
      "month": "2024-10",
-     "ret": 0.029435750633659774
+     "ret": 0.029435750633659996
     },
     {
      "month": "2024-11",
-     "ret": 0.025669679979375637
+     "ret": 0.02566967997937608
     },
     {
      "month": "2024-12",
@@ -5920,7 +5920,7 @@
     },
     {
      "month": "2025-04",
-     "ret": 0.024143046398736212
+     "ret": 0.02414304639873599
     },
     {
      "month": "2025-05",
@@ -5944,7 +5944,7 @@
     },
     {
      "month": "2025-10",
-     "ret": 0.04143324719640562
+     "ret": 0.0414332471964054
     },
     {
      "month": "2025-11",
@@ -5952,35 +5952,35 @@
     },
     {
      "month": "2025-12",
-     "ret": 0.00405727713749604
+     "ret": 0.0040572771374967065
     },
     {
      "month": "2026-01",
-     "ret": 0.08027166482761516
+     "ret": 0.08027166482761472
     },
     {
      "month": "2026-02",
-     "ret": 0.03273966488829205
+     "ret": 0.03273966488829161
     },
     {
      "month": "2026-03",
-     "ret": -0.006791039005278998
+     "ret": -0.00679103900527922
     },
     {
      "month": "2026-04",
-     "ret": 0.08192621170138747
+     "ret": 0.08192621170138792
     },
     {
      "month": "2026-05",
-     "ret": 0.0563956192757491
+     "ret": 0.056395619275748876
     },
     {
      "month": "2026-06",
-     "ret": 0.012894922688134969
+     "ret": 0.012894922688134747
     },
     {
      "month": "2026-07",
-     "ret": -0.022191492484772812
+     "ret": -0.022191492484773034
     },
     {
      "month": "2026-08",
@@ -5992,7 +5992,7 @@
     },
     {
      "month": "2026-10",
-     "ret": -0.008618956783033371
+     "ret": -0.008618956783033038
     },
     {
      "month": "2026-11",
@@ -6000,7 +6000,7 @@
     },
     {
      "month": "2026-12",
-     "ret": 0.01146559041955908
+     "ret": 0.011069731929040705
     }
    ],
    "rolling": [
@@ -6444,17 +6444,17 @@
     },
     {
      "month": "2026-12",
-     "return_12m": 0.27222,
-     "volatility_12m": 0.11991,
-     "sharpe_12m": 1.89271
+     "return_12m": 0.27172,
+     "volatility_12m": 0.11994,
+     "sharpe_12m": 1.88814
     }
    ],
    "exposure": {
-    "invested_average": 0.740028567986619,
+    "invested_average": 0.73997176052741,
     "invested_max": 1.5,
-    "borrowed_average": 0.07462912046208266,
+    "borrowed_average": 0.0745895923262447,
     "borrowed_max": 0.5,
-    "borrowed_share_of_sessions": 0.24165341812400637,
+    "borrowed_share_of_sessions": 0.24152542372881355,
     "borrowed_latest": 0.0
    }
   }

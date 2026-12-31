@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-29",
- "generated_utc": "2026-12-30T06:14:37Z",
+ "as_of": "2026-12-30",
+ "generated_utc": "2026-12-31T06:01:56Z",
  "model": "FV2 flagship (B7, overlay band 10 points, calm-market index short 5%)",
  "currency": "EUR",
  "freeze": "2026-11-13",
@@ -26,43 +26,43 @@
   },
   "since_freeze": {
    "start": "2026-11-13",
-   "end": "2026-12-29",
-   "sessions": 34,
-   "cumulative": 0.012250783000000043,
+   "end": "2026-12-30",
+   "sessions": 35,
+   "cumulative": 0.012150290000000119,
    "annualised": null,
    "max_drawdown": -0.011929523329057945,
-   "current_drawdown": 0.0,
-   "cash_cumulative": 0.003170545409589165,
+   "current_drawdown": -9.927678169063814e-05,
+   "cash_cumulative": 0.00324572746879781,
    "months": 1,
-   "volatility_daily_ann": 0.0429158315734389,
+   "volatility_daily_ann": 0.0422980989881429,
    "sharpe_note": "Sharpe not published before 12 monthly observations"
   },
   "live": {
    "start": "2026-12-06",
-   "end": "2026-12-29",
-   "sessions": 17,
-   "cumulative": 0.004717978278678148,
+   "end": "2026-12-30",
+   "sessions": 18,
+   "cumulative": 0.0046182331112880615,
    "annualised": null,
    "max_drawdown": -0.010354025001624079,
-   "current_drawdown": 0.0,
-   "cash_cumulative": 0.001606315958831539,
+   "current_drawdown": -9.927678169063814e-05,
+   "cash_cumulative": 0.0016813807877329445,
    "months": 0,
    "volatility_daily_ann": null,
    "sharpe_note": "Sharpe not published before 12 monthly observations"
   },
   "full": {
    "start": "2019-11-29",
-   "end": "2026-12-29",
-   "sessions": 1887,
-   "cumulative": 2.253301395412509,
-   "annualised": 0.18122703602865187,
+   "end": "2026-12-30",
+   "sessions": 1888,
+   "cumulative": 2.2529784181201027,
+   "annualised": 0.18113446924643983,
    "max_drawdown": -0.06061844045631959,
-   "current_drawdown": 0.0,
-   "cash_cumulative": 0.10667614680168946,
+   "current_drawdown": -9.927678169063814e-05,
+   "cash_cumulative": 0.10675908603069129,
    "months": 85,
-   "volatility_daily_ann": 0.062391845291151084,
-   "volatility": 0.06680578632614481,
-   "sharpe": 2.315400839447849,
+   "volatility_daily_ann": 0.0623758849091103,
+   "volatility": 0.06680635093786534,
+   "sharpe": 2.314987055218141,
    "positive_months": 0.8,
    "best_month": 0.07833059372691742,
    "worst_month": -0.019432039145286906,
@@ -74,11 +74,11 @@
    "start": "2019-12",
    "end": "2026-12",
    "months": 85,
-   "beta": 0.2300333800129515,
-   "correlation": 0.5037186799754853,
-   "information_ratio": 0.2837246169724788,
-   "up_capture": 0.627996995047856,
-   "down_capture": -0.024433577244729617,
+   "beta": 0.23029405997183508,
+   "correlation": 0.5040553653086265,
+   "information_ratio": 0.28784637786376277,
+   "up_capture": 0.6291557092920613,
+   "down_capture": -0.024433571384737014,
    "down_months": 27,
    "fv2_avg_in_down_months": 0.0008423335526315204,
    "fv2_positive_in_down_months": 0.5925925925925926,
@@ -93,11 +93,11 @@
    "start": "2019-12",
    "end": "2026-12",
    "months": 85,
-   "beta": 0.21921918663396733,
-   "correlation": 0.5105478479833848,
-   "information_ratio": 0.1337655359610543,
-   "up_capture": 0.5573221915215634,
-   "down_capture": -0.07073589874832277,
+   "beta": 0.21949953747203893,
+   "correlation": 0.5109458396774339,
+   "information_ratio": 0.13886837514042616,
+   "up_capture": 0.5586057363147366,
+   "down_capture": -0.07073593176747768,
    "down_months": 30,
    "fv2_avg_in_down_months": 0.0022658312684929647,
    "fv2_positive_in_down_months": 0.5666666666666667,
@@ -112,11 +112,11 @@
    "start": "2019-12",
    "end": "2026-12",
    "months": 85,
-   "beta": 0.18160435993898746,
-   "correlation": 0.3949913782555428,
-   "information_ratio": 0.47698130518459103,
-   "up_capture": 0.5570365187993763,
-   "down_capture": -0.19192826940892987,
+   "beta": 0.18189819163140136,
+   "correlation": 0.39559220420734337,
+   "information_ratio": 0.48042974885148854,
+   "up_capture": 0.5582920893060892,
+   "down_capture": -0.19192823979685786,
    "down_months": 33,
    "fv2_avg_in_down_months": 0.006089923743302895,
    "fv2_positive_in_down_months": 0.6666666666666666,
@@ -131,10 +131,10 @@
    "start": "2019-12",
    "end": "2026-12",
    "months": 85,
-   "beta": 0.36729927087771885,
-   "correlation": 0.5251942824972877,
-   "information_ratio": 1.0552758464607008,
-   "up_capture": 0.9896480045826571,
+   "beta": 0.3677168375519857,
+   "correlation": 0.5255239965884332,
+   "information_ratio": 1.059046458320566,
+   "up_capture": 0.9911130309965273,
    "down_capture": -0.035159361328113786,
    "down_months": 30,
    "fv2_avg_in_down_months": 0.0007161939810179207,
@@ -150,16 +150,16 @@
    "start": "2019-12",
    "end": "2026-12",
    "months": 85,
-   "beta": 0.4674549860639859,
-   "correlation": 0.46954084937476076,
-   "information_ratio": 1.7926022640692822,
-   "up_capture": 1.464680643594633,
+   "beta": 0.47664593779412895,
+   "correlation": 0.47508369328100664,
+   "information_ratio": 1.8562446498384941,
+   "up_capture": 1.5078480491479327,
    "down_capture": -0.06722533756849862,
    "down_months": 31,
    "fv2_avg_in_down_months": 0.0010242423427610915,
    "fv2_positive_in_down_months": 0.4838709677419355,
-   "ahead_months": 0.6941176470588235,
-   "ahead_in_up_months": 0.5925925925925926,
+   "ahead_months": 0.7058823529411765,
+   "ahead_in_up_months": 0.6111111111111112,
    "ahead_in_down_months": 0.8709677419354839,
    "ahead_rolling_12m": 1.0,
    "ahead_rolling_36m": 1.0,
@@ -235,54 +235,54 @@
     ]
    },
    {
-    "start": "2024-01-05",
+    "start": "2024-01-12",
     "end": "2026-12-25",
-    "weeks": 156,
+    "weeks": 155,
     "r2": 0.48,
-    "alpha_annual": 0.1105,
-    "alpha_t": 4.43,
+    "alpha_annual": 0.1099,
+    "alpha_t": 4.4,
     "factors": [
      {
       "key": "market",
       "label": "Global equities",
       "definition": "MSCI ACWI (ACWI) over \u20acSTR",
       "beta": 0.096,
-      "t": 1.92
+      "t": 1.91
      },
      {
       "key": "size",
       "label": "Size",
       "definition": "US small caps (IWM) minus S&P 500 (SPY)",
-      "beta": 0.01,
-      "t": 0.22
+      "beta": 0.011,
+      "t": 0.26
      },
      {
       "key": "value",
       "label": "Value",
       "definition": "US value (VLUE) minus S&P 500",
-      "beta": 0.036,
-      "t": 0.58
+      "beta": 0.034,
+      "t": 0.55
      },
      {
       "key": "momentum",
       "label": "Momentum",
       "definition": "US momentum (MTUM) minus S&P 500",
-      "beta": 0.115,
-      "t": 3.71
+      "beta": 0.116,
+      "t": 3.69
      },
      {
       "key": "quality",
       "label": "Quality",
       "definition": "US quality (QUAL) minus S&P 500",
-      "beta": 0.111,
-      "t": 1.2
+      "beta": 0.112,
+      "t": 1.21
      },
      {
       "key": "low_vol",
       "label": "Low volatility",
       "definition": "US minimum volatility (USMV) minus S&P 500",
-      "beta": -0.152,
-      "t": -2.52
+      "beta": -0.153,
+      "t": -2.54
      },
      {
       "key": "gold",
@@ -295,8 +295,8 @@
       "key": "usd",
       "label": "US dollar",
       "definition": "USD against EUR",
-      "beta": 0.076,
-      "t": 1.21
+      "beta": 0.075,
+      "t": 1.19
      }
     ]
    }
@@ -305,85 +305,85 @@
  },
  "attribution": {
   "start": "2019-12-03",
-  "end": "2026-12-29",
+  "end": "2026-12-30",
   "sleeves": [
    {
     "key": "C1",
     "label": "C1",
-    "contribution_per_year": 0.07062,
-    "contribution_total": 0.4994,
+    "contribution_per_year": 0.07053,
+    "contribution_total": 0.49895,
     "share_of_risk": 0.4062,
-    "share_of_risk_last_year": 0.3896,
+    "share_of_risk_last_year": 0.3879,
     "average_weight": 0.1802
    },
    {
     "key": "WESTERN_RT",
     "label": "Western RT",
-    "contribution_per_year": 0.01411,
-    "contribution_total": 0.09978,
+    "contribution_per_year": 0.01413,
+    "contribution_total": 0.09996,
     "share_of_risk": 0.1067,
-    "share_of_risk_last_year": 0.093,
+    "share_of_risk_last_year": 0.0934,
     "average_weight": 0.0231
    },
    {
     "key": "JAPAN_CORE",
     "label": "Japan Core",
-    "contribution_per_year": 0.01712,
-    "contribution_total": 0.12108,
+    "contribution_per_year": 0.01715,
+    "contribution_total": 0.12135,
     "share_of_risk": 0.1102,
-    "share_of_risk_last_year": 0.1611,
+    "share_of_risk_last_year": 0.1615,
     "average_weight": 0.0308
    },
    {
     "key": "JAPAN_RT",
     "label": "Japan RT",
-    "contribution_per_year": 0.01405,
-    "contribution_total": 0.09933,
-    "share_of_risk": 0.0858,
-    "share_of_risk_last_year": 0.1325,
+    "contribution_per_year": 0.01406,
+    "contribution_total": 0.0995,
+    "share_of_risk": 0.0857,
+    "share_of_risk_last_year": 0.1335,
     "average_weight": 0.0217
    },
    {
     "key": "APAC_RT",
     "label": "APAC RT",
-    "contribution_per_year": 0.01043,
-    "contribution_total": 0.07377,
+    "contribution_per_year": 0.01042,
+    "contribution_total": 0.07374,
     "share_of_risk": 0.0757,
-    "share_of_risk_last_year": 0.1547,
+    "share_of_risk_last_year": 0.1553,
     "average_weight": 0.0172
    },
    {
     "key": "LOWCORR",
     "label": "LowCorr",
-    "contribution_per_year": 0.01584,
-    "contribution_total": 0.11199,
+    "contribution_per_year": 0.01576,
+    "contribution_total": 0.11147,
     "share_of_risk": 0.1281,
-    "share_of_risk_last_year": 0.0099,
+    "share_of_risk_last_year": 0.0098,
     "average_weight": 0.0771
    },
    {
     "key": "GOLD",
     "label": "Gold",
-    "contribution_per_year": 0.0154,
-    "contribution_total": 0.10892,
+    "contribution_per_year": 0.01536,
+    "contribution_total": 0.1087,
     "share_of_risk": 0.0896,
-    "share_of_risk_last_year": 0.0862,
+    "share_of_risk_last_year": 0.0861,
     "average_weight": 0.0825
    },
    {
     "key": "JAAA",
     "label": "JAAA",
-    "contribution_per_year": 0.00859,
-    "contribution_total": 0.06073,
-    "share_of_risk": 0.0216,
-    "share_of_risk_last_year": 0.0061,
-    "average_weight": 0.0905
+    "contribution_per_year": 0.00865,
+    "contribution_total": 0.06118,
+    "share_of_risk": 0.0215,
+    "share_of_risk_last_year": 0.0055,
+    "average_weight": 0.0906
    },
    {
     "key": "CASH_ESTR",
     "label": "Cash at \u20acSTR",
     "contribution_per_year": 0.00695,
-    "contribution_total": 0.04916,
+    "contribution_total": 0.0492,
     "share_of_risk": -0.0015,
     "share_of_risk_last_year": -0.0057,
     "average_weight": 0.4713
@@ -403,7 +403,7 @@
     "contribution_per_year": -0.00359,
     "contribution_total": -0.02541,
     "share_of_risk": 0.0013,
-    "share_of_risk_last_year": -0.0014,
+    "share_of_risk_last_year": -0.0015,
     "average_weight": null
    }
   ],
@@ -515,16 +515,16 @@
    },
    {
     "year": 2026,
-    "total": 0.23057,
-    "C1": 0.04717,
-    "WESTERN_RT": 0.01978,
-    "JAPAN_CORE": 0.02402,
-    "JAPAN_RT": 0.02568,
-    "APAC_RT": 0.03083,
-    "LOWCORR": 0.01482,
-    "GOLD": 0.01495,
-    "JAAA": 0.01958,
-    "CASH_ESTR": 0.01305,
+    "total": 0.23045,
+    "C1": 0.04672,
+    "WESTERN_RT": 0.01997,
+    "JAPAN_CORE": 0.02429,
+    "JAPAN_RT": 0.02584,
+    "APAC_RT": 0.0308,
+    "LOWCORR": 0.01431,
+    "GOLD": 0.01473,
+    "JAAA": 0.02003,
+    "CASH_ESTR": 0.01309,
     "INDEX_SHORT": 0.00322,
     "OTHER": -0.00304
    }
@@ -575,7 +575,7 @@
  ],
  "sleeve_correlation": {
   "start": "2019-12-02",
-  "end": "2026-12-29",
+  "end": "2026-12-30",
   "weeks": 370,
   "labels": [
    "C1",
@@ -596,7 +596,7 @@
     0.27,
     0.25,
     0.28,
-    0.03,
+    0.04,
     -0.01,
     0.62
    ],
@@ -651,17 +651,17 @@
     0.24,
     0.16,
     1.0,
-    0.15,
+    0.16,
     0.2,
     0.48
    ],
    [
-    0.03,
+    0.04,
     0.17,
     0.14,
     0.16,
     0.12,
-    0.15,
+    0.16,
     1.0,
     0.06,
     0.34
@@ -695,16 +695,16 @@
    {
     "key": "C1",
     "label": "C1",
-    "turnover_per_year": 3.937,
+    "turnover_per_year": 3.936,
     "entries_per_year": 58.1,
     "median_holding_days": 43,
     "average_positions": 17.9,
-    "turnover_of_nav": 0.7094
+    "turnover_of_nav": 0.7093
    },
    {
     "key": "WESTERN_RT",
     "label": "Western RT",
-    "turnover_per_year": 2.508,
+    "turnover_per_year": 2.507,
     "entries_per_year": 11.7,
     "median_holding_days": 138,
     "average_positions": 5.0,
@@ -713,7 +713,7 @@
    {
     "key": "JAPAN_CORE",
     "label": "Japan Core",
-    "turnover_per_year": 3.553,
+    "turnover_per_year": 3.552,
     "entries_per_year": 16.8,
     "median_holding_days": 59,
     "average_positions": 4.0,
@@ -731,23 +731,23 @@
    {
     "key": "APAC_RT",
     "label": "APAC RT",
-    "turnover_per_year": 2.198,
+    "turnover_per_year": 2.197,
     "entries_per_year": 10.0,
     "median_holding_days": 122,
     "average_positions": 4.0,
     "turnover_of_nav": 0.0378
    }
   ],
-  "portfolio_layers_of_nav": 3.429
+  "portfolio_layers_of_nav": 3.428
  },
  "outperformance": {
   "indices": {
    "MSCI World": {
     "start": "2019-11-29",
-    "end": "2026-12-29",
-    "fv2_annual": 0.18123,
-    "index_annual": 0.13056,
-    "gap_annual": 0.05067,
+    "end": "2026-12-30",
+    "fv2_annual": 0.18113,
+    "index_annual": 0.12994,
+    "gap_annual": 0.05119,
     "years": [
      {
       "year": 2019,
@@ -759,7 +759,7 @@
      {
       "year": 2020,
       "fv2": 0.22387,
-      "index": 0.05453,
+      "index": 0.05452,
       "gap": 0.16934,
       "partial": false
      },
@@ -800,25 +800,25 @@
      },
      {
       "year": 2026,
-      "fv2": 0.23291,
-      "index": 0.19102,
-      "gap": 0.0419,
+      "fv2": 0.23279,
+      "index": 0.18684,
+      "gap": 0.04595,
       "partial": true
      }
     ]
    },
    "S&P 500": {
     "start": "2019-11-29",
-    "end": "2026-12-29",
-    "fv2_annual": 0.18123,
-    "index_annual": 0.14928,
-    "gap_annual": 0.03194,
+    "end": "2026-12-30",
+    "fv2_annual": 0.18113,
+    "index_annual": 0.14846,
+    "gap_annual": 0.03268,
     "years": [
      {
       "year": 2019,
       "fv2": 0.02536,
       "index": 0.01155,
-      "gap": 0.01381,
+      "gap": 0.0138,
       "partial": true
      },
      {
@@ -865,19 +865,19 @@
      },
      {
       "year": 2026,
-      "fv2": 0.23291,
-      "index": 0.20125,
-      "gap": 0.03166,
+      "fv2": 0.23279,
+      "index": 0.1956,
+      "gap": 0.03719,
       "partial": true
      }
     ]
    },
    "STOXX Europe 600": {
     "start": "2019-11-29",
-    "end": "2026-12-29",
-    "fv2_annual": 0.18123,
-    "index_annual": 0.09958,
-    "gap_annual": 0.08165,
+    "end": "2026-12-30",
+    "fv2_annual": 0.18113,
+    "index_annual": 0.09928,
+    "gap_annual": 0.08185,
     "years": [
      {
       "year": 2019,
@@ -889,7 +889,7 @@
      {
       "year": 2020,
       "fv2": 0.22387,
-      "index": -0.01803,
+      "index": -0.01804,
       "gap": 0.2419,
       "partial": false
      },
@@ -930,9 +930,9 @@
      },
      {
       "year": 2026,
-      "fv2": 0.23291,
-      "index": 0.15013,
-      "gap": 0.08278,
+      "fv2": 0.23279,
+      "index": 0.14821,
+      "gap": 0.08458,
       "partial": true
      }
     ]
@@ -1020,11 +1020,11 @@
   },
   {
    "year": 2026,
-   "fv2": 0.23291114611888863,
+   "fv2": 0.2327887466681915,
    "max_drawdown": -0.02874169919174041,
-   "end": "2026-12-29",
-   "volatility": 0.06853380821039289,
-   "sharpe_daily": 2.5748033342627066,
+   "end": "2026-12-30",
+   "volatility": 0.06841292285753789,
+   "sharpe_daily": 2.5675563360483458,
    "phases": [
     "BACKTEST",
     "LIVE",
@@ -1033,15 +1033,15 @@
   }
  ],
  "exposure_average": {
-  "equities": 0.4381940206851656,
-  "jaaa": 0.09054102036067901,
-  "cash": 0.47126495895415543
+  "equities": 0.4381268270663941,
+  "jaaa": 0.09058067319627805,
+  "cash": 0.4712924997373278
  },
  "exposure_latest": {
-  "date": "2026-12-29",
-  "equities": 0.3118935691770584,
-  "jaaa": 0.1649357312909926,
-  "cash": 0.523170699531949
+  "date": "2026-12-30",
+  "equities": 0.3113324684444921,
+  "jaaa": 0.1654055739716477,
+  "cash": 0.5232619575838601
  },
  "conventions": {
   "annualised": "calendar time",
