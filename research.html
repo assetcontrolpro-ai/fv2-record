@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FV2 Enhanced · research version</title><meta name="description" content="FV2 Enhanced: a research version of FV2 with hedging add-ons and leverage 1.5, tracked daily in shadow. Not the FV2 record. Personal research by Loïck Culo.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body data-page="research">
+<header><div class="in"><h1>FV2 · Systematic equity allocation</h1><span class="who">Loïck Culo · personal research</span>
+<nav><a href="index.html">Record</a><a href="research.html">Research version</a><a href="method.html">Method</a><a href="proofs.html">Proofs and log</a></nav></div></header>
+<main>
+<div class="strip" id="status">Loading…</div>
+
+<div class="note"><b>Research version, not the FV2 record.</b> FV2 Enhanced is a separate version of FV2, published for information. The FV2 record, with rules frozen on 13/11/2026, is on the <a href="index.html">Record</a> page and is not changed by anything on this page.
+<ul>
+<li><b>Designed after the fact.</b> The add-ons of this version were designed and tested in December 2026 on the same 2019-2026 history that is shown here. Its backtest is therefore in-sample and flatters it more than the FV2 backtest flatters FV2.</li>
+<li><b>Three periods.</b> Backtest from 02/12/2019 to 13/11/2026. Sessions from 14/11 to 31/12/2026 booked after the fact in the daily ledger, once the add-ons existed. The design was frozen on 31/12/2026: only sessions from 01/01/2027 are out of sample.</li>
+<li><b>Leverage 1.5.</b> Returns, drawdowns and losses are 1.5 times those of the unlevered version, minus financing. A one-day market gap of about −20% during a stress period, when the model is fully invested, could cost around −18% or more; no such day occurs in the history shown.</li>
+<li><b>Shadow only.</b> No orders, no capital. The version is computed every session by the same daily run as FV2 and booked in the same append-only ledger.</li>
+</ul></div>
+
+<p class="small"><label for="feeSel">Fees:</label> <select id="feeSel"><option value="enhn">after fees (1.5% + 15%, default)</option><option value="enh">before fees</option></select></p>
+<p class="lead">FV2 Enhanced keeps the seven frozen FV2 engines and adds three layers: a wider risk budget in stressed markets, four add-ons that each cover a different risk, and leverage of 1.5 under hedge fund financing. The add-ons are futures overlays; none changes an engine.</p>
+
+<div class="wrap"><table>
+<tr><th class="l">Layer</th><th class="l">What it does</th><th class="l">Risk it covers</th></tr>
+<tr><td class="l">Core</td><td class="l">The seven FV2 engines and overlay; the risk budget stays low in calm markets and can rise further than FV2's after a stress signal</td><td class="l">Equity risk premium, bought after stress</td></tr>
+<tr><td class="l">Calm-market small-cap short</td><td class="l">Short US and European small caps while markets are calm, switched off in stress</td><td class="l">Complacency</td></tr>
+<tr><td class="l">Volatility hedge</td><td class="l">Long short-term VIX futures on the equity sleeves outside C1, following the existing FV2 volatility hedge</td><td class="l">Liquidity crashes</td></tr>
+<tr><td class="l">Commodity macro</td><td class="l">Oil long or short from the shape of the futures curve; base metals long or short from the trend in real rates; stopped after a set 12-month loss</td><td class="l">Cycle and demand shocks</td></tr>
+<tr><td class="l">Duration</td><td class="l">Long or short 10-year Treasury futures, following whether bonds currently hedge equities or fall with them</td><td class="l">Rate shocks</td></tr>
+<tr><td class="l">Leverage 1.5</td><td class="l">The whole book scaled by 1.5; extra exposure uses cash first, then borrowing at hedge fund rates</td><td class="l">Scales return and risk</td></tr>
+</table></div>
+<p class="src">Rule parameters are not published, as for FV2.</p>
+
+<div class="group">Out of sample · design frozen on 31/12/2026</div>
+<div class="cards" id="oos"></div>
+
+<div class="group" id="btGroup">Backtest · 02/12/2019 to 13/11/2026 · in-sample for the add-ons</div>
+<div class="cards" id="bt"></div>
+
+<h2>FV2 Enhanced since 2019</h2>
+<p>FV2 Enhanced against the FV2 record and the euro short-term rate (€STR).</p>
+<p class="small" id="benchPick" hidden><label for="benchSel">Compare with an index:</label> <select id="benchSel"><option value="">none</option></select></p>
+<div class="chart"><canvas id="navChart" aria-label="FV2 Enhanced, FV2 and €STR since 2019"></canvas></div>
+<p class="src">Source: FV2 daily ledger; €STR from the ECB<span id="benchSrc" hidden>; indices: matching ETF with dividends reinvested, in EUR, from Yahoo Finance</span>. Base 100 on 02/12/2019. Dashed lines: FV2 rules frozen (13/11/2026) and FV2 Enhanced design frozen (31/12/2026).</p>
+
+<h2>Calendar years</h2>
+<div class="wrap"><table id="annTable"></table></div>
+<p class="small muted">Yearly volatility and Sharpe from daily returns over €STR. Backfilled: sessions booked after the fact, before the design was frozen.</p>
+
+<div id="outBox" hidden>
+<h2>Compared with equity indices</h2>
+<p>Annual return of FV2 Enhanced and of each index over the same sessions, in EUR, and the gap in points.</p>
+<div class="wrap"><table id="outTable"></table></div>
+<div class="sub">Gap by calendar year (FV2 Enhanced minus index, points)</div>
+<div class="wrap"><table id="outYears"></table></div>
+<p class="small muted" id="outNote"></p>
+</div>
+
+<div id="riskSec" hidden>
+<h2>Drawdowns and rolling risk</h2>
+<div class="two">
+<div><div class="sub">Rolling 12-month return</div><div class="chart short"><canvas id="rollRet" aria-label="Rolling 12-month return"></canvas></div></div>
+<div><div class="sub">Rolling 12-month Sharpe over €STR</div><div class="chart short"><canvas id="rollSharpe" aria-label="Rolling 12-month Sharpe"></canvas></div></div>
+</div>
+<div class="sub">Five deepest drawdowns</div>
+<div class="wrap"><table id="ddTable"></table></div>
+</div>
+
+<h2>Sensitivity to markets</h2>
+<p>Beta, correlation and captures against world, US and European equities, on monthly returns in EUR with dividends reinvested. A negative down capture means that FV2 Enhanced gained, on average, in the months when the index fell.</p>
+<div class="wrap"><table id="behTable"></table></div>
+<p class="small muted" id="behNote"></p>
+
+<h2 id="monTitle">Monthly returns (%)</h2>
+<div class="wrap"><table id="monTable"></table></div>
+<p class="small muted">* month containing out-of-sample sessions (from 01/01/2027). † month containing backfilled sessions.</p>
+</main>
+<footer><div class="in">FV2 Enhanced is a research version. All its performance up to 31/12/2026 is simulated or booked after the fact, with rules designed on the same history: it is not a track record. From 01/01/2027 it runs daily in shadow, without orders. No client or third-party money is managed. Nothing here is an offer, a solicitation or investment advice. Figures are in EUR, with leverage 1.5, net of modelled trading, borrow and financing costs, and after or before fees as selected. Views are the author's own and not those of any employer.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/app.js"></script>
+</body></html>

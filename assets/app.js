@@ -377,6 +377,95 @@ async function pageRecord() {
   }
 }
 
+// version de recherche FV2 Enhanced (01/01/2027) : page séparée, données data/research.json et data/nav_research.csv
+async function pageResearch() {
+  const [rj, rn, nav, jr] = await Promise.all([json('data/research.json'), csv('data/nav_research.csv'), csv('data/nav.csv'), csv('data/journal.csv')]);
+  if (!rj || !rn.length) { $('status').textContent = 'Research data not available yet.'; return; }
+  const lastRun = jr.length ? jr[jr.length - 1] : null;
+  $('status').innerHTML = `<span>Data as of ${fdate(rj.as_of)}</span><span>Last session booked ${fdate(rj.series_as_of)}</span><span>FV2 rules frozen ${fdate(rj.freeze)}</span><span>Enhanced design frozen ${fdate(rj.design_frozen)}</span>` +
+    (lastRun ? `<span>Last run: ${lastRun.status.toLowerCase()}, published ${lastRun.published_utc} UTC</span>` : '');
+  const V = Object.fromEntries(rj.versions.map(v => [v.key, v]));
+  const labels = rn.map(r => r.date);
+  const flag = Object.fromEntries(nav.map(r => [r.date, r.fv2])), f0 = flag[labels[0]];
+  const o1 = baseOpts('Index, 100 = 02/12/2019 (log scale)', true);
+  o1.plugins.tooltip.callbacks.label = c => `${c.dataset.label}: ${c.parsed.y == null ? '–' : c.parsed.y.toFixed(1)}`;
+  const navCh = new Chart($('navChart'), { type: 'line', data: { labels, datasets: [
+    { label: 'FV2 Enhanced', data: [], borderColor: css('--accent'), borderWidth: 2, pointRadius: 0, order: 0 },
+    { label: 'FV2 record, unlevered, before fees', data: labels.map(d => flag[d] != null && f0 ? flag[d] / f0 * 100 : null), borderColor: css('--grey'), borderWidth: 1.4, pointRadius: 0, spanGaps: true, order: 1 },
+    { label: '€STR', data: rn.map(r => r.estr), borderColor: css('--grey2'), borderWidth: 1.2, borderDash: [4, 3], pointRadius: 0, order: 2 }] },
+    options: o1, plugins: [{ id: 'freezes', afterDatasetsDraw(chart) {   // deux repères : gel des règles de FV2, conception figée de la version
+      const xs = [rj.freeze, rj.design_frozen].map(d => chart.data.labels.indexOf(d)).filter(i => i >= 0).map(i => chart.scales.x.getPixelForValue(i));
+      if (!xs.length) return;
+      const { top, bottom } = chart.chartArea, c = chart.ctx; c.save(); c.strokeStyle = css('--muted'); c.setLineDash([3, 3]);
+      xs.forEach(x => { c.beginPath(); c.moveTo(x, top); c.lineTo(x, bottom); c.stroke(); });
+      c.setLineDash([]); c.fillStyle = css('--muted'); c.font = '12px sans-serif'; c.textAlign = 'right';
+      c.fillText(`FV2 rules frozen ${fdate(rj.freeze)} · design frozen ${fdate(rj.design_frozen)}`, xs[0] - 6, top + 12); c.restore();
+    } }] });
+  csv('data/indices.csv').then(ix => {
+    if (!ix || !ix.length) return;
+    const names_ = Object.keys(ix[0]).filter(k => k !== 'date'); if (!names_.length) return;
+    const byDate = Object.fromEntries(ix.map(r => [r.date, r]));
+    const b0 = n => { const d = labels.find(x => byDate[x] && byDate[x][n] != null); return d ? +byDate[d][n] : null; };
+    $('benchSel').innerHTML = '<option value="">none</option>' + names_.map(n => `<option value="${n}">${n}</option>`).join('');
+    $('benchPick').hidden = false;
+    $('benchSel').addEventListener('change', e => {
+      const n = e.target.value; navCh.data.datasets = navCh.data.datasets.filter(d => !d._bench);
+      if (n) { const z = b0(n); navCh.data.datasets.push({ _bench: true, label: n, data: labels.map(d => byDate[d] && byDate[d][n] != null && z ? byDate[d][n] / z * 100 : null), borderColor: css('--s2'), borderWidth: 1.2, pointRadius: 0, spanGaps: true, order: 3 }); $('benchSrc').hidden = false; }
+      else $('benchSrc').hidden = true;
+      navCh.update();
+    });
+  }).catch(() => {});
+  const mk = (id, yt, fmt) => { const o = baseOpts(yt); o.plugins.legend.display = false; o.plugins.tooltip.callbacks.label = c => fmt(c.parsed.y);
+    return new Chart($(id), { type: 'line', data: { labels: [], datasets: [{ data: [], borderColor: css('--accent'), borderWidth: 2, pointRadius: 0 }] }, options: o }); };
+  const rRet = mk('rollRet', '%', v => v.toFixed(1) + '%'), rSh = mk('rollSharpe', 'Sharpe', v => v.toFixed(2));
+  const paint = key => {
+    const v = V[key] || V[rj.default], net = !!v.net_of_fees, w = v.windows, b = w.backtest, sf = w.since_freeze, sd = w.since_design;
+    const nm = 'FV2 Enhanced' + (net ? ' net' : '');
+    $('oos').innerHTML = card('Since the design freeze', sd ? pct(sd.cumulative, 2) : '–', sd ? `${sd.sessions} sessions from ${fdate(sd.start)}` : 'first out-of-sample session: 04/01/2027') +
+      card('Drawdown since the design freeze', sd ? pct(sd.max_drawdown, 2, false) : '–', sd ? `current ${pct(sd.current_drawdown, 2, false)}` : '') +
+      card('Since the FV2 freeze', pct(sf && sf.cumulative, 2), `${sf ? sf.sessions : 0} sessions from 13/11/2026, first ones backfilled`) +
+      card('€STR since the FV2 freeze', pct(sf && sf.cash_cumulative, 2), '');
+    $('bt').innerHTML = card('Annualised return', pct(b.annualised, 1), `${fdate(b.start)} to ${fdate(b.end)}`) + card('Volatility', pct(b.volatility, 1, false), 'monthly returns') +
+      card('Sharpe over €STR', num(b.sharpe), 'monthly') + card('Maximum drawdown', pct(b.max_drawdown, 2, false), '') + card('Positive months', Math.round(b.positive_months * 100) + '%', `worst month ${pct(b.worst_month, 2)}`);
+    $('btGroup').textContent = `Backtest · 02/12/2019 to 13/11/2026 · in-sample for the add-ons · leverage 1.5${net ? ' · net of fees' : ' · before fees'}`;
+    navCh.data.datasets[0].data = labels.map((d, i) => rn[i][key]); navCh.data.datasets[0].label = nm; navCh.update();
+    rRet.data.labels = v.rolling.map(r => r.month); rRet.data.datasets[0].data = v.rolling.map(r => r.return_12m * 100); rRet.update();
+    rSh.data.labels = v.rolling.map(r => r.month); rSh.data.datasets[0].data = v.rolling.map(r => r.sharpe_12m); rSh.update();
+    const dd = v.drawdowns || [];
+    $('ddTable').innerHTML = '<tr><th>#</th><th class="l">Peak</th><th class="l">Trough</th><th class="l">Back to the peak</th><th>Depth</th><th>Days down</th><th>Days to recover</th></tr>' +
+      dd.map((d, i) => `<tr><td>${i + 1}</td><td class="l">${fdate(d.peak)}</td><td class="l">${fdate(d.trough)}</td><td class="l">${d.recovery ? fdate(d.recovery) : 'not yet'}</td><td class="neg">${pct(d.depth, 2, false)}</td><td>${d.days_to_trough}</td><td>${d.days_to_recover == null ? '–' : d.days_to_recover}</td></tr>`).join('');
+    $('riskSec').hidden = false;
+    const beh = v.behaviour || {};
+    $('behTable').innerHTML = `<tr><th class="l">Index, in EUR</th><th>Beta</th><th>Correlation</th><th>Information ratio</th><th>Up capture</th><th>Down capture</th><th>${nm} in index down months</th><th>Positive in those months</th><th>Months</th><th class="l">Window</th></tr>` +
+      Object.keys(beh).filter(k => beh[k]).map(k => { const y = beh[k]; return `<tr><td class="l">${k}</td><td>${num(y.beta)}</td><td>${num(y.correlation)}</td><td>${num(y.information_ratio)}</td><td>${pct(y.up_capture, 0, false)}</td><td>${pct(y.down_capture, 0, false)}</td><td>${pct(y.fv2_avg_in_down_months, 2)}</td><td>${pct(y.fv2_positive_in_down_months, 0, false)}</td><td>${y.months}</td><td class="l">${y.start} to ${y.end}</td></tr>`; }).join('');
+    const mw = beh['MSCI World'];
+    $('behNote').textContent = mw ? `In the ${mw.down_months} months when the MSCI World fell in EUR, ${nm} averaged ${pct(mw.fv2_avg_in_down_months, 2)} and was positive in ${pct(mw.fv2_positive_in_down_months, 0, false)} of them. Mostly backtest, in-sample for the add-ons.` : '';
+    const op = v.outperformance && v.outperformance.indices;
+    if (op && Object.keys(op).length) {
+      const ks = Object.keys(op), pt = x => (x > 0 ? '+' : '') + (x * 100).toFixed(1);
+      $('outTable').innerHTML = `<tr><th class="l">Index, in EUR</th><th>${nm}, a year</th><th>Index, a year</th><th>Gap, points a year</th><th class="l">Window</th></tr>` +
+        ks.map(k => { const o = op[k]; return `<tr><td class="l">${k}</td><td>${pct(o.fv2_annual, 1)}</td><td>${pct(o.index_annual, 1)}</td><td class="${o.gap_annual < 0 ? 'neg' : 'pos'}">${pt(o.gap_annual)}</td><td class="l muted">${fdate(o.start)} to ${fdate(o.end)}</td></tr>`; }).join('');
+      const yrs = [...new Set(ks.flatMap(k => op[k].years.map(y => y.year)))].sort();
+      $('outYears').innerHTML = `<tr><th class="l">Index</th>${yrs.map(y => `<th>${y}</th>`).join('')}</tr>` +
+        ks.map(k => { const by = Object.fromEntries(op[k].years.map(y => [y.year, y])); return `<tr><td class="l">${k}</td>${yrs.map(y => by[y] ? `<td class="${by[y].gap < 0 ? 'neg' : 'pos'}">${pt(by[y].gap)}${by[y].partial ? '*' : ''}</td>` : '<td>–</td>').join('')}</tr>`; }).join('');
+      $('outNote').textContent = `${v.outperformance.source}. * part of a year.`;
+      $('outBox').hidden = false;
+    }
+    const tagOf = p => p === 'SHADOW' ? '<span class="tag live">out of sample</span>' : `<span class="tag">${p.toLowerCase()}</span>`;
+    $('annTable').innerHTML = `<tr><th class="l">Year</th><th>${nm}</th><th>Volatility</th><th>Sharpe</th><th>Max drawdown</th><th class="l">Record</th></tr>` +
+      v.annual.map(r => `<tr><td class="l">${r.year}${r.year === 2019 ? ' from 02/12' : ''}${r.end.slice(5) !== '12-31' && r.year >= 2026 ? ' to ' + fdate(r.end).slice(0, 5) : ''}</td><td class="${r.fv2 < 0 ? 'neg' : ''}"><b>${pct(r.fv2)}</b></td><td>${pct(r.volatility, 1, false)}</td><td>${num(r.sharpe_daily)}</td><td>${pct(r.max_drawdown, 1, false)}</td><td class="l">${r.phases.map(tagOf).join(' ')}</td></tr>`).join('');
+    const by = {}; v.monthly.forEach(r => { const [y, m] = r.month.split('-'); (by[y] = by[y] || {})[+m] = r; });
+    const mn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    $('monTable').innerHTML = `<tr><th class="l">Year</th>${mn.map(m => `<th>${m}</th>`).join('')}</tr>` + Object.keys(by).sort().map(y => `<tr><td class="l">${y}</td>${mn.map((_, i) => { const r = by[y][i + 1]; return r ? `<td class="${r.ret < 0 ? 'neg' : ''}" title="${(r.phase || '').toLowerCase()}">${(r.ret * 100).toFixed(1)}${r.phase === 'SHADOW' ? '*' : r.phase === 'BACKFILLED' ? '†' : ''}</td>` : '<td></td>'; }).join('')}</tr>`).join('');
+    $('monTitle').textContent = `Monthly returns (%), leverage 1.5${net ? ', net of fees' : ', before fees'}`;
+  };
+  const want = new URLSearchParams(location.search).get('version');
+  const start = V[want] ? want : rj.default;
+  $('feeSel').value = start;
+  $('feeSel').addEventListener('change', e => { const k = e.target.value; paint(k); const u = new URL(location.href); if (k === rj.default) u.searchParams.delete('version'); else u.searchParams.set('version', k); history.replaceState(null, '', u); });
+  paint(start);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const p = document.body.dataset.page;
   document.querySelectorAll('nav a').forEach(a => { if (a.getAttribute('href') === location.pathname.split('/').pop() || (p === 'overview' && a.getAttribute('href') === 'index.html')) a.classList.add('on'); });
@@ -384,4 +473,5 @@ document.addEventListener('DOMContentLoaded', () => {
   if (p === 'overview') json('assets/trades.json').then(renderTrades).catch(e => console.error(e));
   if (p === 'overview') renderComposition().catch(e => console.error(e));
   if (p === 'record') pageRecord().catch(e => console.error(e));
+  if (p === 'research') pageResearch().catch(e => { $('status').textContent = 'Could not load the data: ' + e; });
 });
